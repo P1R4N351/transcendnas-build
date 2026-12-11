@@ -5,9 +5,11 @@ AI-NOTICE:Project=truenas-scale-build
 AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 -->
 
-# TrueNAS 24.10.2.4 fork baseline
+# Archived TrueNAS 24.10.2.4 fork baseline
 
-This build recipe starts from the final shipped Electric Eel release. The upstream
+This document describes the archived 24.10.2.4 candidate, not the current Golden Gate build.
+
+The archived build recipe starts from the final shipped Electric Eel release. The upstream
 release commit is retained as `baseline/24.10.2.4` and
 `upstream-24.10.2.4`. The original ISO and update signatures should be verified
 against the iX Security Team key before using them as reference artifacts.

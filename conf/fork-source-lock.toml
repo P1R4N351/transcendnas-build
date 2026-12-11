@@ -6,9 +6,36 @@
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
 branch = "release/golden-gate-25.04.2.6-1"
-commit = "8d82e5922406581813042584028ab8f7caffca3d"
+commit = "4ef7e8e2d1569ae7af803830b982ba351828f962"
+baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
+modified_paths = [
+  "src/middlewared/middlewared/alembic/initial.sql",
+  "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
+  "src/middlewared/middlewared/plugins/nfs.py",
+]
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
 branch = "release/golden-gate-25.04.2.6-1"
 commit = "2269343ea52ba923f5e7360d491c8104a6f8d54c"
+baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
+modified_paths = [
+  "src/app/pages/services/components/service-nfs/service-nfs.component.html",
+  "src/app/pages/services/components/service-nfs/service-nfs.component.spec.ts",
+  "src/app/pages/services/components/service-nfs/service-nfs.component.ts",
+]
+
+[truenas_installer]
+repo = "https://github.com/pi0n00r/truenas-installer"
+branch = "release/golden-gate-25.04.2.6-1"
+commit = "aba6d58019a17251804c0d5e82b1693803b24604"
+baseline_commit = "390ee5aa69096cd35cbb11420dbc7b448595ca03"
+modified_paths = [
+  "README.md",
+  "truenas_installer/__main__.py",
+  "truenas_installer/dialog.py",
+  "truenas_installer/installer_menu.py",
+  "truenas_installer/profile.py",
+  "truenas_installer/server/api/install.py",
+  "tests/test_profile.py",
+]

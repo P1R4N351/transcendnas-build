@@ -8,6 +8,7 @@
 import sqlite3
 import subprocess
 import tomllib
+import runpy
 from pathlib import Path
 
 
@@ -39,11 +40,26 @@ def check_commit(name: str) -> Path:
     origin = subprocess.check_output(['git', '-C', str(source), 'remote', 'get-url', 'origin'], text=True).strip()
     if origin.removesuffix('.git') != LOCK[name]['repo']:
         raise SystemExit(f'{name}: unexpected source origin {origin}')
+    baseline = LOCK[name]['baseline_commit']
+    ancestor = subprocess.run(
+        ['git', '-C', str(source), 'merge-base', '--is-ancestor', baseline, actual],
+        check=False,
+    )
+    if ancestor.returncode:
+        raise SystemExit(f'{name}: official 25.04.2.6 commit is not an ancestor')
+    changed = set(subprocess.check_output(
+        ['git', '-C', str(source), 'diff', '--name-only', baseline, actual],
+        text=True,
+    ).splitlines())
+    expected_paths = set(LOCK[name]['modified_paths'])
+    if changed != expected_paths:
+        raise SystemExit(f'{name}: fork changes differ from source lock: {sorted(changed ^ expected_paths)}')
     return source
 
 
 middleware = check_commit('truenas')
 webui = check_commit('truenas_webui')
+installer = check_commit('truenas_installer')
 
 seed = middleware / 'src/middlewared/middlewared/alembic/initial.sql'
 db = sqlite3.connect(':memory:')
@@ -54,12 +70,38 @@ nfs = db.execute('''
            nfs_srv_rpcstatd_port, nfs_srv_rpclockd_port, nfs_srv_mountd_log
     FROM services_nfs
 ''').fetchone()
-if ssh != 'StrictModes no' or nfs != (1, 1, 892, 662, 4045, 'False'):
+if ssh != '' or nfs != (1, 1, 892, 662, 4045, 'False'):
     raise SystemExit(f'Unexpected factory SSH/NFS defaults: {ssh!r}, {nfs!r}')
 
 renderer = middleware / 'src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako'
-if 'StrictModes no' not in renderer.read_text():
-    raise SystemExit('Persistent SSH renderer default missing')
+if "strictmodes = strictmodes or 'yes'" not in renderer.read_text():
+    raise SystemExit('Default-on SSH StrictModes renderer missing')
+
+profile_file = installer / 'truenas_installer/profile.py'
+profile_text = profile_file.read_text()
+if 'services_nfs' in profile_text or 'nfs_srv_' in profile_text:
+    raise SystemExit('Nextcloud installer profile unexpectedly modifies NFS')
+installation_sql = runpy.run_path(str(profile_file))['installation_sql']
+if installation_sql('', optimize_for_nextcloud=False):
+    raise SystemExit('Default installer profile must make no SQL changes')
+db.executescript(installation_sql('', optimize_for_nextcloud=True))
+if db.execute('SELECT ssh_options FROM services_ssh').fetchone()[0] != 'StrictModes no':
+    raise SystemExit('Opt-in Nextcloud profile did not set SSH StrictModes')
+if db.execute('''
+    SELECT nfs_srv_allow_nonroot, nfs_srv_v4, nfs_srv_mountd_port,
+           nfs_srv_rpcstatd_port, nfs_srv_rpclockd_port, nfs_srv_mountd_log
+    FROM services_nfs
+''').fetchone() != nfs:
+    raise SystemExit('Nextcloud profile changed independent NFS defaults')
+console = (installer / 'truenas_installer/installer_menu.py').read_text()
+cli = (installer / 'truenas_installer/__main__.py').read_text()
+rpc = (installer / 'truenas_installer/server/api/install.py').read_text()
+if 'default_no=True' not in console or 'installation_sql(' not in console:
+    raise SystemExit('Console Nextcloud opt-in is not connected')
+if '"--nextcloud"' not in cli:
+    raise SystemExit('Command-line Nextcloud opt-in is not connected')
+if '"optimize_for_nextcloud"' not in rpc or 'installation_sql(' not in rpc:
+    raise SystemExit('Remote installer Nextcloud opt-in is not connected')
 
 ui = webui / 'src/app/pages'
 required = [
@@ -71,7 +113,7 @@ required = [
     ui / 'sharing/nfs/nfs-form/nfs-form.component.html',
     ui / 'sharing/smb/smb-form/smb-form.component.html',
     ui / 'apps/components/catalog-settings/apps-settings.component.html',
-    ui / 'vm/vm-list/vm-list.component.html',
+    ui / 'vm/vm-list.component.html',
     ui / 'data-protection/cloudsync/cloudsync-list/cloudsync-list.component.html',
 ]
 for path in required:
@@ -91,6 +133,12 @@ for method in ('query', 'create', 'update', 'delete'):
         raise SystemExit(f'Certificate Authority {method} UI operation missing')
 if 'certificateauthority.ca_sign_csr' not in ca_ui:
     raise SystemExit('Certificate Authority sign-CSR UI operation missing')
+pool_upgrade_ui = (ui / 'storage/components/dashboard-pool/dashboard-pool.component.ts').read_text()
+pool_upgrade_api = (middleware / 'src/middlewared/middlewared/plugins/pool_/pool_operations.py').read_text()
+if "dialogService.confirm({" not in pool_upgrade_ui or "this.api.call('pool.upgrade'" not in pool_upgrade_ui:
+    raise SystemExit('Confirmed pool feature upgrade option is missing from UI')
+if "async def upgrade(self, oid):" not in pool_upgrade_api or "'zfs.pool.upgrade'" not in pool_upgrade_api:
+    raise SystemExit('Pool feature upgrade API is missing')
 advanced = (ui / 'system/advanced/advanced-settings.component.html').read_text()
 if '<ix-self-encrypting-drive-card' not in advanced:
     raise SystemExit('SED card is not wired into advanced settings UI')

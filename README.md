@@ -1,66 +1,46 @@
-<p align="center">
- <a href="https://discord.gg/Q3St5fPETd"><img alt="Join Discord" src="https://badgen.net/discord/members/Q3St5fPETd/?icon=discord&label=Join%20the%20TrueNAS%20Community" /></a>
- <a href="https://www.truenas.com/community/"><img alt="Join Forums" src="https://badgen.net/badge/Forums/Post%20Now//purple" /></a> 
- <a href="https://jira.ixsystems.com"><img alt="File Issue" src="https://badgen.net/badge/Jira/File%20Issue//red?icon=jira" /></a>
-</p>
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:Project=truenas-scale-build
+AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+-->
 
-# truenas-build
+# Golden Gate build recipe
 
-A build framework for TrueNAS SCALE.
+Golden Gate is an experimental, public fork of the TrueNAS SCALE build recipe.
+Its first candidate is based on the shipped 25.04.2.6 Fangtooth source. The
+candidate is a source checkpoint, **not a qualified installer**. Read
+[GOLDEN-GATE.md](GOLDEN-GATE.md) for its source lock, feature scope, pool
+compatibility policy, and remaining release gates.
 
-Found an issue in the build for SCALE? Please report it on our [Jira bugtracker](https://jira.ixsystems.com).
+The long term project goal is an independently buildable and maintained storage
+appliance. This candidate still uses TrueNAS-hosted package repositories and
+other upstream source repositories. Its installer, update, recovery, and pool
+import paths have not passed an isolated boot test.
 
-## Requirements
+## Build environment
 
- - Debian 10 or later (VM or Bare-Metal)
- - 20GB of RAM
- - At least 15GB of free disk space
+The upstream framework specifies a Debian host with at least 20 GB RAM and
+15 GB free disk, with these prerequisites:
 
-In addition to the host, you will want to pre-install the following packages:
+```sh
+sudo apt install build-essential debootstrap git python3-pip python3-venv \
+  squashfs-tools unzip libjson-perl rsync libarchive-tools
+```
 
-* build-essential
-* debootstrap
-* libjson-perl
-* git
-* python3-pip
-* python3-venv
-* squashfs-tools
-* rsync
-* unzip
-* libarchive-tools
+Build on an isolated host with enough additional space for the source checkouts
+and package cache. The candidate build version defaults to
+`25.04.2.6-GoldenGate.1`.
 
-``` % sudo apt install build-essential debootstrap git python3-pip python3-venv squashfs-tools unzip libjson-perl rsync libarchive-tools```
+```sh
+make checkout
+make verify_fork_payload
+make verify_source_revisions
+make packages
+make update
+make iso
+```
 
-## Usage
-
-After the pre-requistes are installed, simply run "make" (as root or sudo) to perform a complete build which performs the following steps:
-
-``` make checkout ```
-
-Pulls in the latest target source repos from online. Re-run to update to latest sources at any time.
-
-``` make packages ```
-
-Builds all the *.deb packages from the checked out source repos and stages them for further stages. Re-running it will perform an incremental build, only re-building packages which have changed sources in source/<packagename>.
-
-``` make update ```
-
-Builds the stand-alone update file, used for online/offline updating or building ISO images.
-
-``` make iso ```
-
-Builds the ISO image for fresh installation.
-
-
-``` make clean ```
-
-Cleans up all the temporary files and returns to original state.
-
-
-## Overrides
-
-It is possible using make and environment variables to override which source repos get checked out during "make checkout" phase.
-
-TRUENAS_BRANCH_OVERRIDE - Can be used to override all source repos at once
-
-<NAME>_OVERRIDE - Can override specific repos, I.E. debootstrap_OVERRIDE="master"
+`make checkout` pins all 40 package sources to the release manifest and fork
+lock. The verification targets are also prerequisites of the package build.
+The source and build checks do not establish a bootable or safe-to-deploy ISO.

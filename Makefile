@@ -6,6 +6,7 @@
 # Makefile for building: TrueNAS SCALE
 #############################################################################
 PYTHON?=/usr/bin/python3
+export TRUENAS_VERSION ?= 25.04.2.6-GoldenGate.1
 COMMIT_HASH=$(shell git rev-parse --short HEAD)
 PACKAGES?=""
 REPO_CHANGED=$(shell if [ -d "./venv-$(COMMIT_HASH)" ]; then git status --porcelain | grep -c "scale_build/"; else echo "1"; fi)
@@ -31,20 +32,24 @@ clean: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build clean
 checkout: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build checkout
+	@${PYTHON} scripts/check-source-revisions.py --apply
+	@${PYTHON} scripts/verify-fork-payload.py
+verify_source_revisions:
+	@${PYTHON} scripts/check-source-revisions.py
 check_upstream_package_updates: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build check_upstream_package_updates
-iso: check
+iso: check verify_source_revisions
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build iso
 verify_fork_payload:
 	@${PYTHON} scripts/verify-fork-payload.py
 
-packages: check verify_fork_payload
+packages: check verify_fork_payload verify_source_revisions
 ifeq ($(PACKAGES),"")
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build packages
 else
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build packages --packages ${PACKAGES}
 endif
-update: check
+update: check verify_source_revisions
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build update
 validate_manifest: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build validate --no-validate-system_state
