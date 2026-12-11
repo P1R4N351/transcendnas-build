@@ -1,3 +1,7 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 #############################################################################
 # Makefile for building: TrueNAS SCALE
 #############################################################################
@@ -31,7 +35,10 @@ check_upstream_package_updates: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build check_upstream_package_updates
 iso: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build iso
-packages: check
+verify_fork_payload:
+	@${PYTHON} scripts/verify-fork-payload.py
+
+packages: check verify_fork_payload
 ifeq ($(PACKAGES),"")
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build packages
 else

@@ -1,3 +1,7 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 ---
 code_name: "Fangtooth"
 debian_release: "bookworm"
@@ -529,7 +533,7 @@ sources:
   repo: https://github.com/truenas/binaries
   branch: release/25.04.2.6
 - name: truenas_webui
-  repo: https://github.com/truenas/webui
+  repo: https://github.com/pi0n00r/truenas-webui
   predepscmd:
     - "apt -y install wget && apt -y install yarn --no-install-recommends"  # yarn recommends nodejs, which we don't want
   prebuildcmd:
@@ -537,7 +541,7 @@ sources:
     - "yarn install --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: release/25.04.2.6
+  branch: release/golden-gate-25.04.2.6-1
 - name: sedutil
   repo: https://github.com/truenas/sedutil
   branch: release/25.04.2.6
@@ -580,8 +584,8 @@ sources:
   repo: https://github.com/truenas/py-nvme
   branch: release/25.04.2.6
 - name: truenas
-  repo: https://github.com/truenas/middleware
-  branch: release/25.04.2.6
+  repo: https://github.com/pi0n00r/truenas-middleware
+  branch: release/golden-gate-25.04.2.6-1
   subdir: debian
   subpackages:
     - name: middlewared

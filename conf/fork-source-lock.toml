@@ -1,0 +1,14 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
+[truenas]
+repo = "https://github.com/pi0n00r/truenas-middleware"
+branch = "release/golden-gate-25.04.2.6-1"
+commit = "8d82e5922406581813042584028ab8f7caffca3d"
+
+[truenas_webui]
+repo = "https://github.com/pi0n00r/truenas-webui"
+branch = "release/golden-gate-25.04.2.6-1"
+commit = "2269343ea52ba923f5e7360d491c8104a6f8d54c"
