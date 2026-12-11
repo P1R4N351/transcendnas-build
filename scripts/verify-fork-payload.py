@@ -73,6 +73,17 @@ nfs = db.execute('''
 if ssh != '' or nfs != (1, 1, 892, 662, 4045, 'False'):
     raise SystemExit(f'Unexpected factory SSH/NFS defaults: {ssh!r}, {nfs!r}')
 
+nfs_model = (middleware / 'src/middlewared/middlewared/plugins/nfs.py').read_text()
+for setting in (
+    'nfs_srv_allow_nonroot = sa.Column(sa.Boolean(), default=True)',
+    'nfs_srv_mountd_port = sa.Column(sa.SmallInteger(), nullable=True, default=892)',
+    'nfs_srv_rpcstatd_port = sa.Column(sa.SmallInteger(), nullable=True, default=662)',
+    'nfs_srv_rpclockd_port = sa.Column(sa.SmallInteger(), nullable=True, default=4045)',
+    'nfs_srv_mountd_log = sa.Column(sa.Boolean(), default=False)',
+):
+    if setting not in nfs_model:
+        raise SystemExit(f'Golden Gate NFS model default missing: {setting}')
+
 renderer = middleware / 'src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako'
 if "strictmodes = strictmodes or 'yes'" not in renderer.read_text():
     raise SystemExit('Default-on SSH StrictModes renderer missing')
