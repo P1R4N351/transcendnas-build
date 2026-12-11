@@ -1,14 +1,27 @@
-<p align="center">
- <a href="https://discord.gg/Q3St5fPETd"><img alt="Join Discord" src="https://badgen.net/discord/members/Q3St5fPETd/?icon=discord&label=Join%20the%20TrueNAS%20Community" /></a>
- <a href="https://www.truenas.com/community/"><img alt="Join Forums" src="https://badgen.net/badge/Forums/Post%20Now//purple" /></a> 
- <a href="https://jira.ixsystems.com"><img alt="File Issue" src="https://badgen.net/badge/Jira/File%20Issue//red?icon=jira" /></a>
-</p>
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:Project=truenas-scale-build
+AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+-->
 
-# truenas-build
+# Golden Gate build source
+
+Golden Gate is an independent public fork. It is not affiliated with, endorsed
+by, or supported by iXsystems or the official TrueNAS project. Upstream names
+below identify source provenance. Any inherited TrueNAS or iXsystems branding
+in source or generated artifacts is temporary and pending removal; it does not
+indicate an association with either organization.
+
+This default branch retains the historical 24.10.2.4 build base. The active
+Golden Gate candidate and its build instructions are on
+[release/golden-gate-25.04.2.6-1](https://github.com/pi0n00r/truenas-scale-build/tree/release/golden-gate-25.04.2.6-1).
+
+## Historical upstream build notes
+
+### truenas-build
 
 A build framework for TrueNAS SCALE.
-
-Found an issue in the build for SCALE? Please report it on our [Jira bugtracker](https://jira.ixsystems.com).
 
 ## Requirements
 
