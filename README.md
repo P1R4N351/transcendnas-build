@@ -7,6 +7,12 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 
 # Golden Gate build recipe
 
+Golden Gate is an independent project. It is not affiliated with, endorsed by,
+or supported by iXsystems or the official TrueNAS project. References to them
+identify the upstream source. Any inherited TrueNAS or iXsystems branding in
+the source, installer, or interface is temporary and pending removal; it does
+not indicate an association with either organization.
+
 Golden Gate is an experimental, public fork of the TrueNAS SCALE build recipe.
 Its first candidate is based on the shipped 25.04.2.6 Fangtooth source. The
 candidate is a source checkpoint, **not a qualified installer**. Read
