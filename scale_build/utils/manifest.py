@@ -1,9 +1,15 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 import copy
 import functools
 import jsonschema
 import re
+import tomllib
 import yaml
 
+from pathlib import Path
 from urllib.parse import urlparse
 
 from scale_build.config import APT_BASE_CUSTOM, APT_INTERNAL_BUILD, SKIP_SOURCE_REPO_VALIDATION, TRAIN
@@ -248,10 +254,15 @@ def validate_manifest():
     if SKIP_SOURCE_REPO_VALIDATION:
         return
 
-    # We would like to make sure that each package source we build from is from our fork and not another one
+    fork_lock_path = Path(MANIFEST).with_name('fork-source-lock.toml')
+    fork_sources = tomllib.loads(fork_lock_path.read_text()) if fork_lock_path.exists() else {}
+
+    # A fork must match the exact repository recorded in the source lock.
     invalid_packages = []
     for package in manifest['sources']:
         repo_source = package['repo']
+        if fork_sources.get(package['name'], {}).get('repo') == repo_source:
+            continue
         if url := SSH_SOURCE_REGEX.findall(repo_source):
             hostname, repo_path = url[0]
         else:
@@ -267,7 +278,8 @@ def validate_manifest():
     if invalid_packages:
         raise CallError(
             f'{",".join(invalid_packages)!r} are using repos from unsupported git upstream. Scale-build only '
-            'accepts packages from github.com/truenas organization (To skip this for dev '
+            'accepts packages from github.com/truenas, github.com/ixsystems, or exact URLs in '
+            'conf/fork-source-lock.toml (To skip this for dev '
             'purposes, please set "SKIP_SOURCE_REPO_VALIDATION" in your environment).'
         )
 

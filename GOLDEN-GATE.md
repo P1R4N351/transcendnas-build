@@ -74,13 +74,15 @@ RAM and 15 GB free disk, install the build prerequisites in `README.md`, then:
 make checkout
 make verify_fork_payload
 make verify_source_revisions
-make packages
-make update
-make iso
+sudo env PARALLEL_BUILDS=1 make packages
+sudo make update
+sudo make iso
 ```
 
 `make packages` also runs both source checks. It fails if a source checkout
-has moved from its lock. The build still depends on TrueNAS-hosted APT
+has moved from its lock. The build tool accepts the three exact fork URLs
+recorded in `conf/fork-source-lock.toml` without disabling source validation.
+The build still depends on TrueNAS-hosted APT
 repositories and other upstream source repositories. Preserving the official
 installer and update artifacts plus this source checkpoint is useful, but an
 independent, reproducible build requires a qualified package mirror and

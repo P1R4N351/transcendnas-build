@@ -36,11 +36,14 @@ and package cache. The candidate build version defaults to
 make checkout
 make verify_fork_payload
 make verify_source_revisions
-make packages
-make update
-make iso
+sudo env PARALLEL_BUILDS=1 make packages
+sudo make update
+sudo make iso
 ```
 
 `make checkout` pins all 40 package sources to the release manifest and fork
 lock. The verification targets are also prerequisites of the package build.
+Package, update, and ISO targets require root; the pinned fork URLs are accepted
+only when they match `conf/fork-source-lock.toml`. The single-package setting
+limits memory use on a 20 GB builder.
 The source and build checks do not establish a bootable or safe-to-deploy ISO.
