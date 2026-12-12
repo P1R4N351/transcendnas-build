@@ -98,6 +98,13 @@ for setting in (
 ):
     if setting not in nfs_model:
         raise SystemExit(f'Golden Gate NFS model default missing: {setting}')
+if 'if await self.middleware.call("system.is_enterprise"):' in nfs_model.split('if data["expose_snapshots"]:', 1)[1]:
+    raise SystemExit('NFS snapshot export still has an edition gate')
+if 'export path is not the root directory of a dataset.' not in nfs_model:
+    raise SystemExit('NFS snapshot export dataset-root validation missing')
+general = (middleware / 'src/middlewared/middlewared/plugins/system_general/update.py').read_text()
+if "if data['ds_auth'] and not await self.middleware.call('system.is_enterprise'):" in general:
+    raise SystemExit('Directory service authentication still has an edition gate')
 
 renderer = middleware / 'src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako'
 if "strictmodes = strictmodes or 'yes'" not in renderer.read_text():

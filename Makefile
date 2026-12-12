@@ -6,7 +6,7 @@
 # Makefile for building: TrueNAS SCALE
 #############################################################################
 PYTHON?=/usr/bin/python3
-export TRUENAS_VERSION ?= 26.0.2-GoldenGate.3
+export TRUENAS_VERSION ?= 26.0.2-GoldenGate.4
 COMMIT_HASH=$(shell git rev-parse --short HEAD)
 PACKAGES?=""
 REPO_CHANGED=$(shell if [ -d "./venv-$(COMMIT_HASH)" ]; then git status --porcelain | grep -c "scale_build/"; else echo "1"; fi)
