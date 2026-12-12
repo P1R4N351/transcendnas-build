@@ -67,7 +67,7 @@ sudo apt install build-essential debootstrap git python3-pip python3-venv \
 
 Build on an isolated host with enough additional space for the source checkouts
 and package cache. The candidate build version defaults to
-`25.04.2.6-GoldenGate.1`.
+`26.0.2-GoldenGate.1` on the 26.0.2 integration branch.
 
 ```sh
 make checkout
