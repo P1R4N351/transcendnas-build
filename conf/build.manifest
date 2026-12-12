@@ -12,28 +12,32 @@ identity_file_path_default: "~/.ssh/id_rsa"
 # into the build chroots, or the final system images.
 ############################################################################
 apt-repos:
-  base-url: https://apt.sys.truenas.net/
-  base-url-internal: http://apt-mirror.tn.ixsystems.net/
-  url: halfmoon/nightlies/debian/
+  base-url: https://deb.debian.org/
+  base-url-internal: https://deb.debian.org/
+  url: debian/
+  key: /usr/share/keyrings/debian-archive-keyring.gpg
   distribution: trixie
-  components: main
+  components: "main contrib non-free non-free-firmware"
   additional:
-  - url: halfmoon/nightlies/debian-security/
+  - url: https://security.debian.org/debian-security/
     distribution: trixie-security
-    component: main
-  - url: halfmoon/nightlies/debian-backports/
+    component: "main contrib non-free non-free-firmware"
+  - url: debian/
     distribution: trixie-backports
     component: "main contrib non-free non-free-firmware"
-  - url: halfmoon/nightlies/debian-debug/
+  - url: https://apt.sys.truenas.net/halfmoon/nightlies/debian-debug/
     distribution: trixie-debug
     component: main
-  - url: halfmoon/nightlies/yarn/
+    key: keys/truenas.gpg
+  - url: https://apt.sys.truenas.net/halfmoon/nightlies/yarn/
     distribution: stable
     component: main
-  - url: halfmoon/nightlies/netdata/
+    key: keys/truenas.gpg
+  - url: https://apt.sys.truenas.net/halfmoon/nightlies/netdata/
     distribution: trixie
     component: main
-  - url: halfmoon/nightlies/docker/
+    key: keys/truenas.gpg
+  - url: https://apt.sys.truenas.net/halfmoon/nightlies/docker/
     distribution: trixie
     component: stable
     key: keys/docker.gpg

@@ -6,6 +6,7 @@
 import logging
 import os
 import shutil
+import tempfile
 
 from scale_build.clean import clean_packages
 from scale_build.utils.manifest import get_manifest, get_apt_repos
@@ -18,6 +19,16 @@ from .utils import get_apt_preferences
 
 
 logger = logging.getLogger(__name__)
+
+
+def materialize_keyring(key: str, destination: str) -> None:
+    source = key if os.path.isabs(key) else os.path.join(BUILDER_DIR, key)
+    with open(source, 'rb') as stream:
+        armored = stream.read(32).startswith(b'-----BEGIN PGP')
+    if armored:
+        run(['gpg', '--batch', '--yes', '--dearmor', '--output', destination, source])
+    else:
+        shutil.copyfile(source, destination)
 
 
 class BootstrapDir(CacheMixin, HashMixin):
@@ -33,22 +44,18 @@ class BootstrapDir(CacheMixin, HashMixin):
         finally:
             self.clean_setup()
 
-    def debootstrap_debian(self):
+    def _debootstrap_first_stage(self, foreign=False):
         manifest = get_manifest()
-        # Debootstrap needs binary format key, convert ASCII-armored to binary
-        keyring_path = os.path.join(BUILDER_DIR, 'keys/truenas.gpg')
-        binary_keyring = '/tmp/truenas-binary.gpg'
+        with tempfile.TemporaryDirectory(prefix='genasis-keyring-') as directory:
+            keyring = os.path.join(directory, 'archive.gpg')
+            materialize_keyring(manifest['apt-repos']['key'], keyring)
+            options = ['--foreign'] if foreign else []
+            run(['debootstrap', *self.deopts, *options, '--keyring', keyring,
+                 manifest['debian_release'], self.chroot_basedir,
+                 get_apt_repos(check_custom=True)['url']])
 
-        # Convert ASCII-armored key to binary format for debootstrap
-        run(['gpg', '--batch', '--yes', '--dearmor', '--output', binary_keyring, keyring_path])
-
-        run(
-            ['debootstrap'] + self.deopts + [
-                '--keyring', binary_keyring,
-                manifest['debian_release'],
-                self.chroot_basedir, get_apt_repos(check_custom=True)['url']
-            ]
-        )
+    def debootstrap_debian(self):
+        self._debootstrap_first_stage()
 
     def setup_impl(self):
         if self.mirror_cache_intact:
@@ -72,37 +79,30 @@ class BootstrapDir(CacheMixin, HashMixin):
         keyring_dir = os.path.join(self.chroot_basedir, 'etc/apt/keyrings')
         os.makedirs(keyring_dir, exist_ok=True)
 
-        # APT expects binary keyrings for .gpg files. The source key is armored.
-        truenas_key = os.path.join(keyring_dir, 'truenas-archive.gpg')
-        run(['gpg', '--batch', '--yes', '--dearmor', '--output', truenas_key,
-             os.path.join(BUILDER_DIR, 'keys/truenas.gpg')])
+        # Keep each repository bound to the key declared in the manifest.
+        archive_key = apt_repos['key']
+        archive_key_name = os.path.basename(archive_key)
+        materialize_keyring(archive_key, os.path.join(keyring_dir, archive_key_name))
 
         # Build sources.list with signed-by directives
         # Main repository
         apt_sources = [
-            'deb [signed-by=/etc/apt/keyrings/truenas-archive.gpg] '
+            f'deb [signed-by=/etc/apt/keyrings/{archive_key_name}] '
             f'{apt_repos["url"]} {apt_repos["distribution"]} {apt_repos["components"]}'
         ]
 
         # Add additional repos
         for repo in apt_repos['additional']:
             self.logger.debug('Adding additional repo: %r', repo['url'])
-            if repo.get('key'):
-                # Copy specific key to chroot keyrings
-                key_name = os.path.basename(repo['key'])
-                run(['gpg', '--batch', '--yes', '--dearmor', '--output',
-                     os.path.join(keyring_dir, key_name), os.path.join(BUILDER_DIR, repo['key'])])
-                # Add repo with its specific key
-                apt_sources.append(
-                    f'deb [signed-by=/etc/apt/keyrings/{key_name}] '
-                    f'{repo["url"]} {repo["distribution"]} {repo["component"]}'
-                )
-            else:
-                # Repo without specific key - uses TrueNAS key
-                apt_sources.append(
-                    f'deb [signed-by=/etc/apt/keyrings/truenas-archive.gpg] '
-                    f'{repo["url"]} {repo["distribution"]} {repo["component"]}'
-                )
+            key = repo.get('key', archive_key)
+            key_name = os.path.basename(key)
+            key_path = os.path.join(keyring_dir, key_name)
+            if not os.path.exists(key_path):
+                materialize_keyring(key, key_path)
+            apt_sources.append(
+                f'deb [signed-by=/etc/apt/keyrings/{key_name}] '
+                f'{repo["url"]} {repo["distribution"]} {repo["component"]}'
+            )
 
         # Write initial sources.list
         with open(apt_sources_path, 'w') as f:
@@ -170,21 +170,7 @@ class RootfsBootstrapDir(BootstrapDir):
         return 'basechroot-rootfs.squashfs'
 
     def debootstrap_debian(self):
-        manifest = get_manifest()
-        # Debootstrap needs binary format key, convert ASCII-armored to binary
-        keyring_path = os.path.join(BUILDER_DIR, 'keys/truenas.gpg')
-        binary_keyring = '/tmp/truenas-binary.gpg'
-
-        # Convert ASCII-armored key to binary format for debootstrap
-        run(['gpg', '--batch', '--yes', '--dearmor', '--output', binary_keyring, keyring_path])
-
-        run(
-            ['debootstrap'] + self.deopts + [
-                '--foreign', '--keyring', binary_keyring,
-                manifest['debian_release'],
-                self.chroot_basedir, get_apt_repos(check_custom=True)['url']
-            ]
-        )
+        self._debootstrap_first_stage(foreign=True)
         for reference_file in REFERENCE_FILES:
             shutil.copyfile(
                 os.path.join(REFERENCE_FILES_DIR, reference_file),

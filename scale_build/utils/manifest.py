@@ -90,6 +90,7 @@ MANIFEST_SCHEMA = {
                 'base-url': {'type': 'string', 'pattern': '.*/$'},
                 'base-url-internal': {'type': 'string', 'pattern': '.*/$'},
                 'url': {'type': 'string'},
+                'key': {'type': 'string'},
                 'distribution': {'type': 'string'},
                 'components': {'type': 'string'},
                 'additional': {
@@ -106,7 +107,7 @@ MANIFEST_SCHEMA = {
                     }
                 }
             },
-            'required': ['url', 'distribution', 'components', 'additional'],
+            'required': ['url', 'key', 'distribution', 'components', 'additional'],
         },
         'base-packages': {
             'type': 'array',
@@ -303,8 +304,17 @@ def get_apt_base_url(check_custom: bool) -> str:
 def get_apt_repos(check_custom: bool) -> dict:
     apt_repos = copy.deepcopy(get_manifest()['apt-repos'])
     base_url = get_apt_base_url(check_custom)
-    apt_repos['url'] = f'{base_url}{apt_repos["url"]}'
+
+    def resolve_url(value: str) -> str:
+        parsed = urlparse(value)
+        if parsed.scheme in ('http', 'https') and parsed.netloc:
+            return value
+        if parsed.scheme or value.startswith('/'):
+            raise CallError(f'Invalid APT repository URL: {value!r}')
+        return f'{base_url}{value}'
+
+    apt_repos['url'] = resolve_url(apt_repos['url'])
     for repo in apt_repos['additional']:
-        repo['url'] = f'{base_url}{repo["url"]}'
+        repo['url'] = resolve_url(repo['url'])
 
     return apt_repos
