@@ -5,12 +5,27 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "release/golden-gate-25.04.2.6-1"
-commit = "4ef7e8e2d1569ae7af803830b982ba351828f962"
+branch = "custom/25.04-remove-k8s-migration"
+commit = "a57a0819d76e2d0636e309d87061a8575050d74c"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/alembic/initial.sql",
+  "src/middlewared/middlewared/api/v25_04_0/__init__.py",
+  "src/middlewared/middlewared/api/v25_04_0/k8s_to_docker.py",
+  "src/middlewared/middlewared/api/v25_04_1/__init__.py",
+  "src/middlewared/middlewared/api/v25_04_1/k8s_to_docker.py",
+  "src/middlewared/middlewared/api/v25_04_2/__init__.py",
+  "src/middlewared/middlewared/api/v25_04_2/k8s_to_docker.py",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
+  "src/middlewared/middlewared/plugins/docker/backup.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_k8s_backups.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_utils.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/migrate.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/migrate_config_utils.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/secrets_utils.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/trigger_migration.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/utils.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/yaml.py",
   "src/middlewared/middlewared/plugins/nfs.py",
 ]
 
@@ -44,6 +59,12 @@ modified_paths = [
 
 [kernel]
 repo = "https://github.com/truenas/linux"
-branch = "release/25.10.0"
-commit = "9d42ce647ccf2b27baa8c76f7f9465814a8cd7d4"
-version = "6.12.33"
+branch = "release/25.10.8"
+commit = "d586e6d98d58c9f27f01b1cdf73c3bdb1d2c2e25"
+version = "6.12.113"
+
+[openzfs]
+repo = "https://github.com/truenas/zfs"
+branch = "release/25.10.8"
+commit = "592ca800dfcbd40b1f8e401fe1e76766110a4cb2"
+version = "2.3.9"

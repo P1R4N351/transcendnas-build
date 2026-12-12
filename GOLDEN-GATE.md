@@ -63,6 +63,14 @@ Turing and later GPUs. Source pinning does not establish that the driver,
 kernel, container runtime, or hardware work together; those checks remain
 release gates. No installer is qualified for a GPU-dependent deployment.
 
+The `26.0.2` integration candidate selects the shipped 25.10.8 Linux
+6.12.113 source at `d586e6d98d58c9f27f01b1cdf73c3bdb1d2c2e25`, paired
+with that release's OpenZFS 2.3.9 source at
+`592ca800dfcbd40b1f8e401fe1e76766110a4cb2`. This advances the kernel
+within the 25.10 line used by `26.0.1` and avoids mixing OpenZFS 2.3.9 with
+the earlier 6.12.33 kernel. The build must still prove production and debug
+module compatibility, boot, and pool behavior.
+
 ## Pool feature policy
 
 Golden Gate retains the normal **Upgrade Pool** UI and `pool.upgrade` API.
@@ -104,16 +112,14 @@ candidate with the legacy NVIDIA extension removed. It carries no ISO or
 installable package. The obsolete Kubernetes-to-Docker migration remains in
 this tag; the separately committed cleanup is reserved for a later release.
 
-`26.0.1` is staged as a second experimental, source-only release. It carries
-the 25.10 NVIDIA implementation and the pinned 6.12.33 kernel source; the
-isolated package and update-image build must pass before publication.
-`26.0.2` must incorporate the separate Kubernetes
-migration cleanup and OpenZFS 2.3.9 before it becomes the first release to
-carry an ISO. The OpenZFS update is staged on
-`custom/25.04-openzfs-2.3.9`. Kernel work for `26.0.2` includes comparing the
-25.04.2.6 baseline with a 25.10.x candidate, pinning the selected kernel and
-headers, building production and debug kernels and dependent modules, and
-checking initramfs, boot, and pool behavior. That release is
-not marked experimental; its ISO and subsequent package releases require
-their own installation and functionality validation. Source availability or
-a successful package build alone does not establish installed feature parity.
+`26.0.1` is the second experimental, source-only release. It carries the
+25.10 NVIDIA implementation and the pinned 6.12.33 kernel source. Its isolated
+package and update-image build passed, but it carries no ISO.
+
+`26.0.2` integrates the separate `custom/25.04-remove-k8s-migration`
+middleware branch and `custom/25.04-openzfs-2.3.9` source branch into one
+locked build. It is the first planned ISO release. It will not be marked
+experimental only after installation, pool, management, and appliance parity
+checks pass. Installable package releases follow separately after validation.
+Source availability or a successful package build alone does not establish
+installed feature parity.

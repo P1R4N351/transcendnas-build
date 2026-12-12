@@ -61,6 +61,20 @@ middleware = check_commit('truenas')
 webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
 check_manifest('kernel')
+check_manifest('openzfs')
+
+kernel_source = ROOT / 'sources/kernel/Makefile'
+kernel_makefile = kernel_source.read_text()
+kernel_version = '.'.join(
+    kernel_makefile.split(f'{field} = ', 1)[1].splitlines()[0]
+    for field in ('VERSION', 'PATCHLEVEL', 'SUBLEVEL')
+)
+if kernel_version != LOCK['kernel']['version']:
+    raise SystemExit(f'Locked kernel version differs from source: {kernel_version}')
+
+openzfs_meta = (ROOT / 'sources/openzfs/META').read_text()
+if f"Version:       {LOCK['openzfs']['version']}\n" not in openzfs_meta:
+    raise SystemExit('Locked OpenZFS version differs from source META')
 
 seed = middleware / 'src/middlewared/middlewared/alembic/initial.sql'
 db = sqlite3.connect(':memory:')

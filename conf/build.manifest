@@ -346,7 +346,7 @@ sources:
     - "./pull.sh"
 - name: kernel
   repo: https://github.com/truenas/linux
-  branch: release/25.10.0
+  branch: release/25.10.8
   batch_priority: 0
   supports_ccache: true
   env:
@@ -398,7 +398,7 @@ sources:
 - name: openzfs
   repo: https://github.com/truenas/zfs
   batch_priority: 0
-  branch: release/25.04.2.6
+  branch: release/25.10.8
   env:
     KVERS: "$(shell apt info linux-headers-truenas-production-amd64 | awk '/Source:/ { print $$2}' | sed 's/linux-//')"
     KSRC: "/usr/src/linux-headers-truenas-production-amd64"
@@ -585,7 +585,7 @@ sources:
   branch: release/25.04.2.6
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: release/golden-gate-25.04.2.6-1
+  branch: custom/25.04-remove-k8s-migration
   subdir: debian
   subpackages:
     - name: middlewared
