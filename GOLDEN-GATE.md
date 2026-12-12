@@ -21,7 +21,7 @@ The earlier Electric Eel source checkpoint is documented in
 | --- | --- | --- |
 | Middleware | `244b717370fe35fb9eefc3096acfbc25f12b57b6` | `4ef7e8e2d1569ae7af803830b982ba351828f962` |
 | WebUI | `c3992c3c3ea5339ce1caf10862a15735f9d03502` | `2269343ea52ba923f5e7360d491c8104a6f8d54c` |
-| Installer | `390ee5aa69096cd35cbb11420dbc7b448595ca03` | `aba6d58019a17251804c0d5e82b1693803b24604` |
+| Installer | `390ee5aa69096cd35cbb11420dbc7b448595ca03` | `502616cfe9273f0d7c0832c0992fb5a6895345c6` |
 | Build recipe | `a39b92aa6c4e9be69345d941eaa80726458df53e` | This branch |
 
 The middleware fork keeps separate branches for the independent NFS defaults
@@ -55,11 +55,13 @@ This establishes source-level continuity, not tested runtime parity. A booted
 installation must still prove configuration import, the relevant UI actions,
 application and VM operation, and pool import on a disposable replica.
 
-The legacy 25.04 NVIDIA 550.142 extension is omitted from this build candidate.
-The 25.10 release changed to NVIDIA open GPU kernel modules and newer drivers;
-porting and testing that path is separate work. GPU functionality is therefore
-not part of this candidate's verified parity. Do not use this candidate for an
-installation that depends on NVIDIA GPU support.
+The `26.0.0` source release omits the legacy 25.04 NVIDIA 550.142 extension.
+This `26.0.1` source branch pins the 25.10.0 Linux 6.12.33 kernel source at
+`9d42ce647ccf2b27baa8c76f7f9465814a8cd7d4` and ports the 25.10.8
+NVIDIA 580.173.02 open kernel module build path. The driver is for supported
+Turing and later GPUs. Source pinning does not establish that the driver,
+kernel, container runtime, or hardware work together; those checks remain
+release gates. No installer is qualified for a GPU-dependent deployment.
 
 ## Pool feature policy
 
@@ -102,9 +104,10 @@ candidate with the legacy NVIDIA extension removed. It carries no ISO or
 installable package. The obsolete Kubernetes-to-Docker migration remains in
 this tag; the separately committed cleanup is reserved for a later release.
 
-`26.0.1` will be a second experimental, source-only release after the NVIDIA
-implementation is brought forward from 25.10 and checked against its matching
-kernel and supported GPUs. `26.0.2` must incorporate the separate Kubernetes
+`26.0.1` is staged as a second experimental, source-only release. It carries
+the 25.10 NVIDIA implementation and the pinned 6.12.33 kernel source; the
+isolated package and update-image build must pass before publication.
+`26.0.2` must incorporate the separate Kubernetes
 migration cleanup and OpenZFS 2.3.9 before it becomes the first release to
 carry an ISO. The OpenZFS update is staged on
 `custom/25.04-openzfs-2.3.9`. Kernel work for `26.0.2` includes comparing the
