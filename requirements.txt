@@ -1,10 +1,15 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 certifi==2024.7.4
 chardet==4.0.0
 coloredlogs==15.0
 humanfriendly==9.1
 idna==3.7
 jsonschema==3.2.0
-packaging==21.3
+packaging==24.2
 pexpect==4.8.0
 ptyprocess==0.7.0
 pyparsing==3.0.9
