@@ -60,7 +60,7 @@ The build framework specifies a Debian 13 host with at least 20 GB RAM and
 15 GB free disk, with these prerequisites:
 
 ```sh
-sudo apt install build-essential debootstrap git python3-pip python3-venv \
+sudo apt install build-essential debootstrap git gnupg python3-pip python3-venv \
   squashfs-tools unzip libjson-perl rsync libarchive-tools
 ```
 
