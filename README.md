@@ -84,3 +84,12 @@ Package, update, and ISO targets require root; the pinned fork URLs are accepted
 only when they match `conf/fork-source-lock.toml`. The single-package setting
 limits memory use on a 20 GB builder.
 The source and build checks do not establish a bootable or safe-to-deploy ISO.
+
+## License scope
+
+The inherited build recipe remains under its existing GPLv3 terms in
+[LICENSE](LICENSE). The fleet-authored source locks, verification scripts,
+tests, and Golden Gate records carry AGPL-3.0-or-later notices; the license
+text is in [LICENSES/AGPL-3.0.txt](LICENSES/AGPL-3.0.txt). Files adapted from
+upstream retain their existing terms. Sources fetched by this recipe have
+their own licenses.

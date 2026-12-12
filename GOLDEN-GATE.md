@@ -1,6 +1,6 @@
 <!--
 AI-NOTICE:Schema-Version=0.1
-AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:License=AGPL-3.0-or-later
 AI-NOTICE:Project=truenas-scale-build
 AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 -->
@@ -21,7 +21,7 @@ The earlier Electric Eel source checkpoint is documented in
 | --- | --- | --- |
 | Middleware | `244b717370fe35fb9eefc3096acfbc25f12b57b6` | `4ef7e8e2d1569ae7af803830b982ba351828f962` |
 | WebUI | `c3992c3c3ea5339ce1caf10862a15735f9d03502` | `2269343ea52ba923f5e7360d491c8104a6f8d54c` |
-| Installer | `390ee5aa69096cd35cbb11420dbc7b448595ca03` | `aba6d58019a17251804c0d5e82b1693803b24604` |
+| Installer | `390ee5aa69096cd35cbb11420dbc7b448595ca03` | `502616cfe9273f0d7c0832c0992fb5a6895345c6` |
 | Build recipe | `a39b92aa6c4e9be69345d941eaa80726458df53e` | This branch |
 
 The middleware fork keeps separate branches for the independent NFS defaults

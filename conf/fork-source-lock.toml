@@ -1,5 +1,5 @@
 # AI-NOTICE:Schema-Version=0.1
-# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:License=AGPL-3.0-or-later
 # AI-NOTICE:Project=truenas-scale-build
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 
@@ -56,10 +56,12 @@ modified_paths = [
 [truenas_installer]
 repo = "https://github.com/pi0n00r/truenas-installer"
 branch = "release/golden-gate-25.04.2.6-1"
-commit = "aba6d58019a17251804c0d5e82b1693803b24604"
+commit = "502616cfe9273f0d7c0832c0992fb5a6895345c6"
 baseline_commit = "390ee5aa69096cd35cbb11420dbc7b448595ca03"
 modified_paths = [
+  "LICENSES/AGPL-3.0.txt",
   "README.md",
+  "debian/copyright",
   "truenas_installer/__main__.py",
   "truenas_installer/dialog.py",
   "truenas_installer/installer_menu.py",
