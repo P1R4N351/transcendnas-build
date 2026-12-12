@@ -107,8 +107,10 @@ implementation is brought forward from 25.10 and checked against its matching
 kernel and supported GPUs. `26.0.2` must incorporate the separate Kubernetes
 migration cleanup and OpenZFS 2.3.9 before it becomes the first release to
 carry an ISO. The OpenZFS update is staged on
-`custom/25.04-openzfs-2.3.9`; its modules and pool behavior still require
-qualification against the selected kernel. That release is
+`custom/25.04-openzfs-2.3.9`. Kernel work for `26.0.2` includes comparing the
+25.04.2.6 baseline with a 25.10.x candidate, pinning the selected kernel and
+headers, building production and debug kernels and dependent modules, and
+checking initramfs, boot, and pool behavior. That release is
 not marked experimental; its ISO and subsequent package releases require
 their own installation and functionality validation. Source availability or
 a successful package build alone does not establish installed feature parity.
