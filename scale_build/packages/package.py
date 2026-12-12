@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import contextlib
 import json
 import logging
@@ -22,7 +27,8 @@ from .utils import (
 
 logger = logging.getLogger(__name__)
 
-MANDATORY_EXPLICIT_DEPS = frozenset(['python3'])
+# Debian 13 supplies Python from its own repository, not a fork build source.
+MANDATORY_EXPLICIT_DEPS = frozenset()
 
 
 class Package(BootstrapMixin, BuildPackageMixin, BuildCleanMixin, CCacheMixin, GitPackageMixin, OverlayMixin):
