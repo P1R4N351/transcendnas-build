@@ -1,8 +1,3 @@
-# AI-NOTICE:Schema-Version=0.1
-# AI-NOTICE:License=GPL-3.0-only
-# AI-NOTICE:Project=truenas-scale-build
-# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
-
 import os
 
 
@@ -12,9 +7,5 @@ APT_ENV = {
     'LC_ALL': 'C',  # Makes some perl scripts happy during package builds
     'LANG': 'C',
     'DEB_BUILD_OPTIONS': f'parallel={os.cpu_count()}',  # Passed along to WAF for parallel build,
-    # Tune fork-built Debian packages for the Mini R's Goldmont Atom without
-    # raising the x86-64 instruction baseline needed by other supported systems.
-    'DEB_CFLAGS_APPEND': '-mtune=goldmont',
-    'DEB_CXXFLAGS_APPEND': '-mtune=goldmont',
     'DEBIAN_FRONTEND': 'noninteractive',  # Never go full interactive on any packages
 }
