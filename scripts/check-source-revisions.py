@@ -22,6 +22,13 @@ FORK_UPSTREAM = {
     'truenas_webui': 'https://github.com/truenas/webui',
     'truenas_installer': 'https://github.com/truenas/truenas-installer',
 }
+# Debian 13 supplies these components. Building the 25.04 Debian 12 forks
+# would replace Trixie's Python, OpenSSL, and util-linux with older binaries.
+RETIRED_FOR_TRIXIE = {
+    'https://github.com/truenas/openssl',
+    'https://github.com/truenas/python',
+    'https://github.com/truenas/util-linux',
+}
 
 
 def git(source: Path, *args: str) -> str:
@@ -57,6 +64,10 @@ def read_build_sources() -> dict[str, str]:
 def source_revisions() -> list[tuple[str, Path, str, str]]:
     official = read_official()
     sources = read_build_sources()
+    if not RETIRED_FOR_TRIXIE <= set(official):
+        raise SystemExit('A retired Debian 12 source is absent from the shipped manifest')
+    if any(url(repo) in RETIRED_FOR_TRIXIE for repo in sources.values()):
+        raise SystemExit('A retired Debian 12 source remains in the build manifest')
     used = {'https://github.com/truenas/truenas-build'}
     revisions = []
     for name, repo in sources.items():
@@ -85,8 +96,9 @@ def source_revisions() -> list[tuple[str, Path, str, str]]:
         if not resolved.startswith(revision):
             raise SystemExit(f'{name}: ambiguous or incorrect revision {revision}')
         revisions.append((name, source, repo, resolved))
-    if used != set(official):
-        raise SystemExit(f'Shipped source set differs: {sorted(set(official) ^ used)}')
+    expected = set(official) - RETIRED_FOR_TRIXIE
+    if used != expected:
+        raise SystemExit(f'Trixie source set differs: {sorted(expected ^ used)}')
     return revisions
 
 

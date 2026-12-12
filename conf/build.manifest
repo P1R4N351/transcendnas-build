@@ -3,8 +3,8 @@
 # AI-NOTICE:Project=truenas-scale-build
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 ---
-code_name: "Fangtooth"
-debian_release: "bookworm"
+code_name: "GoldenGate"
+debian_release: "trixie"
 identity_file_path_default: "~/.ssh/id_rsa"
 #
 # List of apt repositories that are used and setup inside the build environment
@@ -14,24 +14,27 @@ identity_file_path_default: "~/.ssh/id_rsa"
 apt-repos:
   base-url: https://apt.sys.truenas.net/
   base-url-internal: http://apt-mirror.tn.ixsystems.net/
-  url: fangtooth/nightlies/debian/
-  distribution: bookworm
+  url: halfmoon/nightlies/debian/
+  distribution: trixie
   components: main
   additional:
-  - url: fangtooth/nightlies/debian-security/
-    distribution: bookworm-security
+  - url: halfmoon/nightlies/debian-security/
+    distribution: trixie-security
     component: main
-  - url: fangtooth/nightlies/debian-backports/
-    distribution: bookworm-backports
+  - url: halfmoon/nightlies/debian-backports/
+    distribution: trixie-backports
     component: "main contrib non-free non-free-firmware"
-  - url: fangtooth/nightlies/debian-debug/
-    distribution: bookworm-debug
+  - url: halfmoon/nightlies/debian-debug/
+    distribution: trixie-debug
     component: main
-  - url: fangtooth/nightlies/yarn/
+  - url: halfmoon/nightlies/yarn/
     distribution: stable
     component: main
-  - url: fangtooth/nightlies/docker/
-    distribution: bookworm
+  - url: halfmoon/nightlies/netdata/
+    distribution: trixie
+    component: main
+  - url: halfmoon/nightlies/docker/
+    distribution: trixie
     component: stable
     key: keys/docker.gpg
 
@@ -40,8 +43,6 @@ apt-repos:
 # NOTE: Installed in the order listed
 ############################################################################
 base-packages:
-- name: libssl3
-  install_recommends: true
 - name: openssl
   install_recommends: true
 - name: dosfstools
@@ -190,13 +191,13 @@ base-prune:
 # Update build-epoch when you want to force the next build to be
 # non-incremental
 ############################################################################
-build-epoch: 13
+build-epoch: 14
 
 # Apt Preferences
 ############################################################################
 apt_preferences:
 - Package: "*"
-  Pin: "release n=bookworm"
+  Pin: "release n=trixie"
   Pin-Priority: 900
 - Package: "*"
   Pin: "origin \"\""
@@ -205,13 +206,7 @@ apt_preferences:
   Pin: "version 525.89*"
   Pin-Priority: 1000
 - Package: "*curl*"
-  Pin: "release n=bookworm-security"
-  Pin-Priority: 1000
-- Package: "*firmware*"
-  Pin: "release n=bookworm-backports"
-  Pin-Priority: 1000
-- Package: "golang*"
-  Pin: "release n=bookworm-backports"
+  Pin: "release n=trixie-security"
   Pin-Priority: 1000
 - Package: "*libcrypto*"
   Pin: "origin \"\""
@@ -223,25 +218,22 @@ apt_preferences:
   Pin: "origin \"\""
   Pin-Priority: 1050
 - Package: "*node*"
-  Pin: "release n=bookworm-security"
+  Pin: "release n=trixie-security"
   Pin-Priority: 1000
 - Package: "*policykit*"
-  Pin: "release n=bookworm-security"
+  Pin: "release n=trixie-security"
   Pin-Priority: 1000
 - Package: "*polkit*"
-  Pin: "release n=bookworm-security"
+  Pin: "release n=trixie-security"
   Pin-Priority: 1000
 - Package: "*ssh*"
-  Pin: "release n=bookworm-security"
+  Pin: "release n=trixie-security"
   Pin-Priority: 1000
 - Package: "*ssl*"
   Pin: "origin \"\""
   Pin-Priority: 1050
 - Package: "*tls*"
-  Pin: "release n=bookworm-security"
-  Pin-Priority: 1000
-- Package: "*zfs*"
-  Pin: "version 2.1.*"
+  Pin: "release n=trixie-security"
   Pin-Priority: 1000
 #
 # List of additional packages installed into TrueNAS SCALE, along with link
@@ -280,9 +272,6 @@ additional-packages:
   comment: requested by community (NAS-115638)
   install_recommends: true
 - name: ndctl
-  comment: requested by community (NAS-108490)
-  install_recommends: true
-- name: ipmctl
   comment: requested by community (NAS-108490)
   install_recommends: true
 - name: acpica-tools
@@ -327,6 +316,7 @@ iso-packages:
 - python3-truenas-installer
 - udhcpc
 - vim-tiny
+- systemd-resolved
 
 #
 # List of Git source repositories the build will checkout and perform a debian
@@ -337,13 +327,6 @@ iso-packages:
 # to be built
 ############################################################################
 sources:
-- name: openssl
-  repo: https://github.com/truenas/openssl
-  branch: release/25.04.2.6
-  generate_version: false
-  predepscmd:
-    - "apt install -y wget xz-utils"
-    - "./pull.sh"
 - name: kernel
   repo: https://github.com/truenas/linux
   branch: release/25.10.8
@@ -352,8 +335,6 @@ sources:
   env:
     EXTRAVERSION: "-production"
     PYTHON: "python3"
-  explicit_deps:
-   - python3
   predepscmd:
     - "apt install -y flex bison dwarves libssl-dev devscripts"
     # Install dependencies to build perf
@@ -420,7 +401,6 @@ sources:
   explicit_deps:
     - kernel
     - kernel-dbg
-    - openssl
   generate_version: false
   subpackages:
     - name: openzfs-dbg
@@ -447,7 +427,6 @@ sources:
       explicit_deps:
         - kernel
         - kernel-dbg
-        - openssl
       generate_version: false
 - name: truenas_samba
   repo: https://github.com/truenas/samba
@@ -474,7 +453,6 @@ sources:
     - "sh -x fetch.sh"
   explicit_deps:
     - openzfs
-    - python3
     - truenas_samba
     - truenas_sssd
 - name: avahi
@@ -648,25 +626,6 @@ sources:
     - "./pull.sh"
   deoptions: nocheck
   generate_version: false
-- name: util-linux
-  repo: https://github.com/truenas/util-linux
-  branch: release/25.04.2.6
-  debian_fork: true
-  predepscmd:
-    - "apt install -y wget xz-utils"
-    - "./pull.sh"
-  deoptions: nocheck
-  generate_version: false
-- name: python3
-  repo: https://github.com/truenas/python.git
-  branch: release/25.04.2.6
-  batch_priority: 0
-  deoptions: nocheck
-  generate_version: false
-  predepscmd:
-    - "apt install -y python3-docs-theme python3-sphinx texinfo wget"
-    - "wget https://www.python.org/ftp/python/3.11.9/Python-3.11.9.tar.xz"
-    - "tar --strip-components=1 -xvf Python-3.11.9.tar.xz"
 - name: truenas_audit_rules
   repo: https://github.com/truenas/audit_rules.git
   branch: release/25.04.2.6
