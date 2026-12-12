@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import logging
 import os
 import shutil
@@ -33,6 +38,7 @@ def umount_chroot_basedir():
     for command in (
         ['umount', '-f', PACKAGE_PATH],
         ['umount', '-f', os.path.join(CHROOT_BASEDIR, 'proc')],
+        ['umount', '-f', os.path.join(CHROOT_BASEDIR, 'sys/firmware/efi/efivars')],
         ['umount', '-f', os.path.join(CHROOT_BASEDIR, 'sys')],
     ):
         run(command, check=False, log=False)
