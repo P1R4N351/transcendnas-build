@@ -7,8 +7,8 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 
 # Golden Gate source checkpoint
 
-Golden Gate is a proposed independent TrueNAS SCALE build line. Its first
-candidate uses the **shipped 25.04.2.6 Fangtooth source** as the feature-parity
+Golden Gate is the first proposed build line for geNASis. Its candidate uses
+the **shipped 25.04.2.6 Fangtooth source** as the feature-parity
 floor. The shipped 24.10.2.4 Electric Eel source and installer are retained on
 separate immutable reference refs; they are not the build base for this
 candidate. The upstream `code_name: Fangtooth` remains in the manifest because
