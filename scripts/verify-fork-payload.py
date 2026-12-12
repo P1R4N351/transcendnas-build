@@ -170,6 +170,12 @@ if '<ix-self-encrypting-drive-card' not in advanced:
     raise SystemExit('SED card is not wired into advanced settings UI')
 if 'showSedCard' in advanced:
     raise SystemExit('SED card remains hidden behind an edition gate')
+disk_form = (ui / 'storage/modules/disks/components/disk-form/disk-form.component.html').read_text()
+disk_card = (ui / 'storage/modules/devices/components/hardware-disk-encryption/hardware-disk-encryption.component.html').read_text()
+if 'formControlName="passwd"' not in disk_form or 'showSedSection' in disk_form:
+    raise SystemExit('Per-disk SED form remains hidden behind an edition gate')
+if 'Manage SED Password' not in disk_card or 'hasSedSupport' in disk_card:
+    raise SystemExit('Per-disk SED card remains hidden behind an edition gate')
 ssh_ui = (ui / 'services/components/service-ssh/service-ssh.component.html').read_text()
 if 'formControlName="options"' not in ssh_ui:
     raise SystemExit('SSH auxiliary parameter UI missing')

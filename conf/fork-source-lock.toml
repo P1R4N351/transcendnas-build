@@ -32,7 +32,7 @@ modified_paths = [
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
 branch = "release/golden-gate-25.04.2.6-1"
-commit = "771b3fdd3b96b3ec2e264570d3c23dcb84411a09"
+commit = "53ed1018350ffccd65e67a12f6918245dbd2e4ae"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/pages/services/components/service-nfs/service-nfs.component.html",
@@ -41,6 +41,12 @@ modified_paths = [
   "src/app/pages/sharing/nfs/nfs-form/nfs-form.component.html",
   "src/app/pages/sharing/nfs/nfs-form/nfs-form.component.spec.ts",
   "src/app/pages/sharing/nfs/nfs-form/nfs-form.component.ts",
+  "src/app/pages/storage/modules/devices/components/hardware-disk-encryption/hardware-disk-encryption.component.html",
+  "src/app/pages/storage/modules/devices/components/hardware-disk-encryption/hardware-disk-encryption.component.spec.ts",
+  "src/app/pages/storage/modules/devices/components/hardware-disk-encryption/hardware-disk-encryption.component.ts",
+  "src/app/pages/storage/modules/disks/components/disk-form/disk-form.component.html",
+  "src/app/pages/storage/modules/disks/components/disk-form/disk-form.component.spec.ts",
+  "src/app/pages/storage/modules/disks/components/disk-form/disk-form.component.ts",
   "src/app/pages/system/advanced/access/access-card/access-card.component.html",
   "src/app/pages/system/advanced/access/access-card/access-card.component.ts",
   "src/app/pages/system/advanced/access/access-form/access-form.component.html",

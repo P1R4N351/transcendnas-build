@@ -13,15 +13,16 @@ floor. The shipped 24.10.2.4 Electric Eel source and installer are retained on
 separate immutable reference refs; they are not the build base for this
 candidate. The upstream `code_name: Fangtooth` remains in the manifest because
 the base source and package set remain 25.04.2.6. The 26.0.2 candidate build
-version is `26.0.2-GoldenGate.2`. The `.1` installer remains a test artifact;
-the `.2` candidate includes the subsequent WebUI parity fixes.
+version is `26.0.2-GoldenGate.3`. The `.1` installer remains a test artifact;
+the `.2` candidate adds the global SED WebUI parity fix, and `.3` adds the
+per-disk SED controls.
 The earlier Electric Eel source checkpoint is documented in
 [FORK-BASELINE-24.10.2.4.md](FORK-BASELINE-24.10.2.4.md).
 
 | Source | Official 25.04.2.6 commit | Golden Gate locked commit |
 | --- | --- | --- |
 | Middleware | `244b717370fe35fb9eefc3096acfbc25f12b57b6` | `a57a0819d76e2d0636e309d87061a8575050d74c` |
-| WebUI | `c3992c3c3ea5339ce1caf10862a15735f9d03502` | `771b3fdd3b96b3ec2e264570d3c23dcb84411a09` |
+| WebUI | `c3992c3c3ea5339ce1caf10862a15735f9d03502` | `53ed1018350ffccd65e67a12f6918245dbd2e4ae` |
 | Installer | `390ee5aa69096cd35cbb11420dbc7b448595ca03` | `502616cfe9273f0d7c0832c0992fb5a6895345c6` |
 | Build recipe | `a39b92aa6c4e9be69345d941eaa80726458df53e` | This branch |
 
@@ -29,7 +30,7 @@ The middleware fork keeps separate branches for the independent NFS defaults
 and SSH StrictModes option rendering. The installer fork keeps the optional
 Nextcloud SSH profile on its own branch; the WebUI fork keeps the NFS logging
 controls, directory service authentication, NFS snapshot export, and SED card
-visibility on separate branches. The build manifest selects the composite release
+visibility and per-disk controls on a separate branch. The build manifest selects the composite release
 branches and the separate Kubernetes cleanup branch; `conf/fork-source-lock.toml`
 pins their exact commits.
 `make verify_fork_payload` checks the upstream ancestry,
