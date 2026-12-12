@@ -346,7 +346,7 @@ sources:
     - "./pull.sh"
 - name: kernel
   repo: https://github.com/truenas/linux
-  branch: release/25.04.2.6
+  branch: release/25.10.0
   batch_priority: 0
   supports_ccache: true
   env:
@@ -675,3 +675,8 @@ sources:
   repo: https://github.com/truenas/nfs-utils.git
   branch: release/25.04.2.6
   generate_version: false
+
+# NVIDIA open GPU kernel module extension from the shipped 25.10.8 recipe.
+extensions:
+  nvidia:
+    current: "580.173.02"

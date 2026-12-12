@@ -60,6 +60,7 @@ def check_commit(name: str) -> Path:
 middleware = check_commit('truenas')
 webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
+check_manifest('kernel')
 
 seed = middleware / 'src/middlewared/middlewared/alembic/initial.sql'
 db = sqlite3.connect(':memory:')

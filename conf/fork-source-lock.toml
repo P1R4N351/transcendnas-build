@@ -39,3 +39,9 @@ modified_paths = [
   "truenas_installer/server/api/install.py",
   "tests/test_profile.py",
 ]
+
+[kernel]
+repo = "https://github.com/truenas/linux"
+branch = "release/25.10.0"
+commit = "9d42ce647ccf2b27baa8c76f7f9465814a8cd7d4"
+version = "6.12.33"
