@@ -13,18 +13,17 @@ identify the upstream source. Any inherited TrueNAS or iXsystems branding in
 the source, installer, or interface is temporary and pending removal; it does
 not indicate an association with either organization.
 
-Golden Gate is an experimental, public fork of the TrueNAS SCALE build recipe.
-The `26.0.0` source-only release is based on the shipped 25.04.2.6 Fangtooth
-source, with its legacy NVIDIA extension removed. The `26.0.1` source branch
-adds a pinned Linux 6.12.33 kernel and the 25.10 NVIDIA open-module build path.
-Neither is a qualified installer. Read
-[GOLDEN-GATE.md](GOLDEN-GATE.md) for its source lock, feature scope, pool
-compatibility policy, and remaining release gates.
+Golden Gate 26.0.2 is the first published installer. It combines the shipped
+25.04.2.6 source base with a pinned Linux 6.12.113 kernel, OpenZFS 2.3.9, and
+the open NVIDIA kernel module build path. Read [GOLDEN-GATE.md](GOLDEN-GATE.md)
+for the released source lock, feature scope, pool compatibility policy, and
+qualification results. The 26.1 branch moves the build base to Debian 13 and
+is under development; it is not a release.
 
 The long term project goal is an independently buildable and maintained storage
-appliance. This candidate still uses TrueNAS-hosted package repositories and
-other upstream source repositories. Its installer, update, recovery, and pool
-import paths have not passed an isolated boot test.
+appliance. The build still uses TrueNAS-hosted package repositories and other
+upstream source repositories. A successful 26.0.2 installer test does not
+qualify the Debian 13 candidate or physical appliance hardware.
 
 ## Nextcloud integration
 
@@ -57,7 +56,7 @@ and apply to every installation.
 
 ## Build environment
 
-The upstream framework specifies a Debian host with at least 20 GB RAM and
+The build framework specifies a Debian 13 host with at least 20 GB RAM and
 15 GB free disk, with these prerequisites:
 
 ```sh
@@ -66,8 +65,8 @@ sudo apt install build-essential debootstrap git python3-pip python3-venv \
 ```
 
 Build on an isolated host with enough additional space for the source checkouts
-and package cache. The candidate build version defaults to
-`26.0.2-GoldenGate.1` on the 26.0.2 integration branch.
+and package cache. The 26.1 candidate build version defaults to
+`26.1.0-GoldenGate.1`.
 
 ```sh
 make checkout
@@ -78,8 +77,10 @@ sudo make update
 sudo make iso
 ```
 
-`make checkout` pins all 40 package sources to the release manifest and fork
-lock. The verification targets are also prerequisites of the package build.
+`make checkout` is configured to pin 37 package sources to the shipped source
+manifest and fork lock. Debian 13 supplies Python, OpenSSL, and util-linux in
+place of the three older Debian 12 forks. The verification targets are also
+prerequisites of the package build.
 Package, update, and ISO targets require root; the pinned fork URLs are accepted
 only when they match `conf/fork-source-lock.toml`. The single-package setting
 limits memory use on a 20 GB builder.
