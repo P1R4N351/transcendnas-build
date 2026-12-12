@@ -567,7 +567,7 @@ sources:
   branch: release/25.04.2.6
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: custom/25.04-remove-k8s-migration
+  branch: backport/26.2-nas-141845
   subdir: debian
   subpackages:
     - name: middlewared
