@@ -38,12 +38,15 @@ modified_paths = [
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
 branch = "integration/golden-gate-community-features"
-commit = "d9caebdaad6488d080cfa582e6916f2d80d04fa6"
+commit = "33e645578527d8824491074f25e0de0c05346c08"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/pages/services/components/service-nfs/service-nfs.component.html",
   "src/app/pages/services/components/service-nfs/service-nfs.component.spec.ts",
   "src/app/pages/services/components/service-nfs/service-nfs.component.ts",
+  "src/app/pages/sharing/nfs/nfs-form/nfs-form.component.html",
+  "src/app/pages/sharing/nfs/nfs-form/nfs-form.component.spec.ts",
+  "src/app/pages/sharing/nfs/nfs-form/nfs-form.component.ts",
   "src/app/pages/system/advanced/access/access-card/access-card.component.html",
   "src/app/pages/system/advanced/access/access-card/access-card.component.ts",
   "src/app/pages/system/advanced/access/access-form/access-form.component.html",

@@ -15,7 +15,7 @@ feature-parity build. No candidate ISO or runtime qualification is claimed.
 | --- | --- | --- |
 | Remove Kubernetes-to-Docker app migration | `custom/25.04-remove-k8s-migration` | Keep database upgrade history for existing 25.04 configuration import. A private no-op method covers the legacy HA startup call without editing Enterprise EULA source. |
 | Directory service login in the WebUI and API | `custom/25.04-open-ds-auth` in middleware and WebUI | The setting remains off by default; verify login and authorization in a disposable install. |
-| NFS snapshot directory exports | `custom/25.04-open-nfs-snapshots` | Keep dataset-root validation; exercise NFSv3 and NFSv4 mounts in community mode. |
+| NFS snapshot directory exports and UI control | `custom/25.04-open-nfs-snapshots` in middleware and WebUI | Keep dataset-root validation; exercise NFSv3 and NFSv4 mounts in community mode. |
 | SMB repository preset and ZFS clone extensions | `custom/25.04-open-smb-fast-clone` | Keep 128K record-size validation; verify generated Samba settings and a real clone-capable client operation. |
 
 `custom/25.04-open-rdma` and `custom/25.04-open-fibre-channel` remain separate
