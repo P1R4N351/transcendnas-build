@@ -39,3 +39,9 @@ modified_paths = [
   "truenas_installer/server/api/install.py",
   "tests/test_profile.py",
 ]
+
+[openzfs]
+repo = "https://github.com/truenas/zfs"
+branch = "release/25.10.8"
+commit = "592ca800dfcbd40b1f8e401fe1e76766110a4cb2"
+version = "2.3.9"

@@ -60,6 +60,10 @@ def check_commit(name: str) -> Path:
 middleware = check_commit('truenas')
 webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
+check_manifest('openzfs')
+openzfs_meta = (ROOT / 'sources/openzfs/META').read_text()
+if f"Version:       {LOCK['openzfs']['version']}\n" not in openzfs_meta:
+    raise SystemExit('Locked OpenZFS version differs from source META')
 
 seed = middleware / 'src/middlewared/middlewared/alembic/initial.sql'
 db = sqlite3.connect(':memory:')

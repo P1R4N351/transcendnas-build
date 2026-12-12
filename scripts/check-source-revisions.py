@@ -97,7 +97,9 @@ def main() -> None:
     revisions = source_revisions()
     if args.apply:
         for name, source, _, resolved in revisions:
-            if name not in LOCK and git(source, 'rev-parse', 'HEAD') != resolved:
+            # Exact upstream upgrades are pinned like shipped sources; fork
+            # branches remain at their locked commit for payload checks.
+            if name not in FORK_UPSTREAM and git(source, 'rev-parse', 'HEAD') != resolved:
                 git(source, 'checkout', '--detach', resolved)
         logs = ROOT / 'logs'
         logs.mkdir(exist_ok=True)

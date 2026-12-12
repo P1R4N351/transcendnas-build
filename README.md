@@ -19,6 +19,9 @@ candidate is a source checkpoint, **not a qualified installer**. Read
 [GOLDEN-GATE.md](GOLDEN-GATE.md) for its source lock, feature scope, pool
 compatibility policy, and remaining release gates.
 
+The separate [OpenZFS 2.3.9 candidate](OPENZFS-2.3.9.md) advances only the ZFS
+source and modules. It has not been qualified or selected for a release.
+
 The long term project goal is an independently buildable and maintained storage
 appliance. This candidate still uses TrueNAS-hosted package repositories and
 other upstream source repositories. Its installer, update, recovery, and pool
