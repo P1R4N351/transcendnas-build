@@ -25,6 +25,35 @@ appliance. This candidate still uses TrueNAS-hosted package repositories and
 other upstream source repositories. Its installer, update, recovery, and pool
 import paths have not passed an isolated boot test.
 
+## Nextcloud integration
+
+[Bridgette](https://github.com/pi0n00r/bridgette-app) lets an AI assistant
+work with your Nextcloud files, contacts, calendars, tasks, notes, and Deck
+boards. It can preserve a contact's photo, complete one recurring task without
+changing the series, and check a complete folder or board.
+
+- **[Bridgette App](https://apps.nextcloud.com/apps/bridgette)** suits most
+  people who already use Nextcloud Assistant. It runs inside Nextcloud, so a
+  separate MCP server is usually more than they need.
+- **[Bridgette 1.12.x](https://github.com/pi0n00r/nextcloud-mcp-server/releases/tag/v1.12.20)**
+  is the stable standalone line for an assistant connecting from outside
+  Nextcloud.
+- **[Bridgette 2.x](https://github.com/pi0n00r/nextcloud-mcp-server/releases/tag/v2.13.0)**
+  is the current standalone line with newer capabilities.
+
+The standalone lines offer **Personal Edition (PE)** for one person's account
+and **Multi-user Edition (MU)** for a household or team whose members use
+separate accounts. MU in the current 2.x line is community supported. Golden
+Gate does not install Nextcloud or Bridgette.
+
+On a fresh Golden Gate installation, **Optimize for Nextcloud** is an optional
+choice that defaults to **No**. If Nextcloud owns a user's home folder, SSH
+can reject keys under its normal ownership checks. Choosing this option sets
+`StrictModes no` so key sign-in can work in that arrangement; it relaxes SSH's
+ownership checks and should be selected deliberately. Scripted installs can
+use `--nextcloud`. Golden Gate's NFS defaults are independent of this choice
+and apply to every installation.
+
 ## Build environment
 
 The upstream framework specifies a Debian host with at least 20 GB RAM and
