@@ -14,8 +14,9 @@ the source, installer, or interface is temporary and pending removal; it does
 not indicate an association with either organization.
 
 Golden Gate is an experimental, public fork of the TrueNAS SCALE build recipe.
-Its first candidate is based on the shipped 25.04.2.6 Fangtooth source. The
-candidate is a source checkpoint, **not a qualified installer**. Read
+The `26.0.0` source-only release is based on the shipped 25.04.2.6 Fangtooth
+source, with its legacy NVIDIA extension removed. It is **not a qualified
+installer**. Read
 [GOLDEN-GATE.md](GOLDEN-GATE.md) for its source lock, feature scope, pool
 compatibility policy, and remaining release gates.
 

@@ -94,3 +94,18 @@ installer and update artifacts plus this source checkpoint is useful, but an
 independent, reproducible build requires a qualified package mirror and
 installer test. No Golden Gate ISO has been produced or qualified yet. Do not
 present the official iX signature as authenticating a modified artifact.
+
+## Source and installer release sequence
+
+`26.0.0` is an experimental, source-only release of this pinned 25.04.2.6
+candidate with the legacy NVIDIA extension removed. It carries no ISO or
+installable package. The obsolete Kubernetes-to-Docker migration remains in
+this tag; the separately committed cleanup is reserved for a later release.
+
+`26.0.1` will be a second experimental, source-only release after the NVIDIA
+implementation is brought forward from 25.10 and checked against its matching
+kernel and supported GPUs. `26.0.2` will incorporate the separate Kubernetes
+migration cleanup and be the first release to carry an ISO. That release is
+not marked experimental; its ISO and subsequent package releases require
+their own installation and functionality validation. Source availability or
+a successful package build alone does not establish installed feature parity.
