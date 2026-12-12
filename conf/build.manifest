@@ -250,7 +250,7 @@ additional-packages:
 - name: fio
   comment: requested by sales (NAS-108787)
   install_recommends: true
-- name: dnsutils
+- name: bind9-dnsutils
   comment: requested by community (NAS-109391)
   install_recommends: true
 - name: traceroute
