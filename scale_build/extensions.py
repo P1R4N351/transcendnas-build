@@ -1,13 +1,13 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 import errno
 import logging
 import os
 import shutil
 
-import requests
-
 from .image.utils import run_in_chroot
-from .utils.kernel import get_kernel_version
-from .utils.manifest import get_manifest
 from .utils.paths import TMPFS, PKG_DIR
 from .utils.run import run
 
@@ -23,7 +23,9 @@ def build_extensions(rootfs_image, dst_dir):
     os.makedirs(chroot_base)
     run(["unsquashfs", "-dest", chroot_base, rootfs_image])
 
-    for klass, name in [(DevToolsExtension, "dev-tools"), (NvidiaExtension, "nvidia")]:
+    # The 25.04 proprietary NVIDIA extension is retired in this build line.
+    # A later GPU implementation must use the 25.10 open-module path.
+    for klass, name in [(DevToolsExtension, "dev-tools")]:
         klass(rootfs_image, chroot_base, chroot).build(name, f"{dst_dir}/{name}.raw")
 
 
@@ -114,58 +116,3 @@ class DevToolsExtension(Extension):
         os.unlink(os.path.join(self.chroot, "usr/local/libexec/disable-rootfs-protection"))
 
         self.run(["install-dev-tools"])
-
-
-class NvidiaExtension(Extension):
-    binaries = ("apt", "apt-config", "apt-key", "dpkg")
-    temporary_packages = ["gcc", "make", "pkg-config"]
-    permanent_packages = ["libvulkan1", "nvidia-container-toolkit", "vulkan-validationlayers"]
-
-    def build_impl(self):
-        kernel_version = get_kernel_version(self.chroot)
-
-        for binary in self.binaries:
-            os.unlink(os.path.join(self.chroot, f"usr/local/bin/{binary}"))
-            os.chmod(os.path.join(self.chroot, f"usr/bin/{binary}"), 0o755)
-
-        self.add_nvidia_repository()
-        self.run(["apt", "update"])
-        self.run(["apt", "-y", "install"] + self.temporary_packages + self.permanent_packages)
-
-        self.install_nvidia_driver(kernel_version)
-
-        self.run(["apt", "-y", "remove"] + self.temporary_packages)
-        self.run(["apt", "-y", "autoremove"])
-
-    def add_nvidia_repository(self):
-        r = requests.get("https://nvidia.github.io/libnvidia-container/gpgkey")
-        r.raise_for_status()
-
-        with open(f"{self.chroot}/key.gpg", "w") as f:
-            f.write(r.text)
-
-        self.run(["gpg", "-o", "/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg", "--dearmor", "/key.gpg"])
-
-        with open(f"{self.chroot}/etc/apt/sources.list.d/nvidia-container-toolkit.list", "w") as f:
-            f.write("deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] "
-                    "https://nvidia.github.io/libnvidia-container/stable/deb/$(ARCH) /")
-
-    def download_nvidia_driver(self):
-        prefix = "https://us.download.nvidia.com/XFree86/Linux-x86_64"
-
-        version = get_manifest()["extensions"]["nvidia"]["current"]
-        filename = f"NVIDIA-Linux-x86_64-{version}-no-compat32.run"
-        result = f"{self.chroot}/{filename}"
-
-        self.run(["wget", "-c", "-O", f"/{filename}", f"{prefix}/{version}/{filename}"])
-
-        os.chmod(result, 0o755)
-        return result
-
-    def install_nvidia_driver(self, kernel_version):
-        driver = self.download_nvidia_driver()
-
-        self.run([f"/{os.path.basename(driver)}", "--skip-module-load", "--silent", f"--kernel-name={kernel_version}",
-                  "--allow-installation-with-running-driver", "--no-rebuild-initramfs"])
-
-        os.unlink(driver)

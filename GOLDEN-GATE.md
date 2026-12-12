@@ -55,6 +55,12 @@ This establishes source-level continuity, not tested runtime parity. A booted
 installation must still prove configuration import, the relevant UI actions,
 application and VM operation, and pool import on a disposable replica.
 
+The legacy 25.04 NVIDIA 550.142 extension is omitted from this build candidate.
+The 25.10 release changed to NVIDIA open GPU kernel modules and newer drivers;
+porting and testing that path is separate work. GPU functionality is therefore
+not part of this candidate's verified parity. Do not use this candidate for an
+installation that depends on NVIDIA GPU support.
+
 ## Pool feature policy
 
 Golden Gate retains the normal **Upgrade Pool** UI and `pool.upgrade` API.

@@ -675,9 +675,3 @@ sources:
   repo: https://github.com/truenas/nfs-utils.git
   branch: release/25.04.2.6
   generate_version: false
-
-# Nvidia extensions versions
-############################################################################
-extensions:
-  nvidia:
-    current: "550.142"
