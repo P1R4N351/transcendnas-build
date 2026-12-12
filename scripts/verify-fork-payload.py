@@ -168,6 +168,8 @@ if "async def upgrade(self, oid):" not in pool_upgrade_api or "'zfs.pool.upgrade
 advanced = (ui / 'system/advanced/advanced-settings.component.html').read_text()
 if '<ix-self-encrypting-drive-card' not in advanced:
     raise SystemExit('SED card is not wired into advanced settings UI')
+if 'showSedCard' in advanced:
+    raise SystemExit('SED card remains hidden behind an edition gate')
 ssh_ui = (ui / 'services/components/service-ssh/service-ssh.component.html').read_text()
 if 'formControlName="options"' not in ssh_ui:
     raise SystemExit('SSH auxiliary parameter UI missing')
