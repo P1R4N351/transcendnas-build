@@ -54,6 +54,37 @@ ownership checks and should be selected deliberately. Scripted installs can
 use `--nextcloud`. Golden Gate's NFS defaults are independent of this choice
 and apply to every installation.
 
+## CPU build profiles
+
+The standard installer uses Debian's `-O2` and generic x86-64 settings. This
+keeps the broad hardware compatibility described in the [TrueNAS 25.10 hardware guide](https://www.truenas.com/docs/scale/25.10/gettingstarted/scalehardwareguide/). Other profiles are source build options, not universal
+release binaries:
+
+| Profile | Build flag | Intended hardware |
+| --- | --- | --- |
+| `generic` (default) | Debian defaults (`-O2`, x86-64) | Intel or AMD x86-64 |
+| `goldmont` | `-mtune=goldmont` | Mini R Atom C3758 tuning; remains x86-64 compatible |
+| `x86-64-v2` | `-march=x86-64-v2` | CPUs supporting the v2 instruction level |
+| `x86-64-v3` | `-march=x86-64-v3` | CPUs supporting the v3 instruction level |
+| `x86-64-v4` | `-march=x86-64-v4` | CPUs supporting v4, including AVX-512 |
+
+For an optional profile, set `GENASIS_CPU_PROFILE` consistently for package,
+update, and ISO creation. For example:
+
+```sh
+sudo env GENASIS_CPU_PROFILE=x86-64-v3 PARALLEL_BUILDS=1 make packages
+sudo env GENASIS_CPU_PROFILE=x86-64-v3 make update
+sudo env GENASIS_CPU_PROFILE=x86-64-v3 make iso
+```
+
+The build checks that its CPU supports v2, v3, or v4 before creating packages
+and refuses to mix cached packages from different profiles. Use a separate
+clean build directory per profile and install an optimized image only on a
+target whose CPU supports that level. These flags apply to fork-built Debian
+packages that honor `dpkg-buildflags`; prebuilt Debian packages and build
+paths with their own compiler settings retain their own flags. No optimized
+profile is yet qualified as a release image.
+
 ## Build environment
 
 The build framework specifies a Debian 13 host with at least 20 GB RAM and
