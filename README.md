@@ -7,7 +7,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 
 # geNASis — Golden Gate build recipe
 
-This is the build-recipe component of [geNASis](https://github.com/pi0n00r/geNASis).
+This is the build-recipe component of [geNASis](https://github.com/pi0n00r/genasis).
 The project entry point pins this recipe at an exact commit.
 
 geNASis is an independent project. It is not affiliated with, endorsed by,
