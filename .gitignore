@@ -1,3 +1,7 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 /.idea/
 /logs/
 /sources/
@@ -7,5 +11,5 @@ build/
 identities/*
 dist/
 scale_build.egg-info/
-scale_build/__pycache__/
+__pycache__/
 venv-*
