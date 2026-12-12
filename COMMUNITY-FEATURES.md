@@ -24,5 +24,14 @@ and service behavior need suitable NIC and HBA tests before inclusion. HA,
 KMIP, and other files marked `LICENSE.IX` are not modified or represented as
 liberated. FIPS certification and support services remain separate questions.
 
+| Deferred gate | Reason for the boundary |
+| --- | --- |
+| HA, ALUA, KMIP, and enclosure logic | The relevant implementation includes `LICENSE.IX` files or depends on the restricted HA path. It needs a separately maintainable replacement before inclusion. |
+| FIPS mode | An edition check is only part of the gate; cryptographic module availability and certification claims need their own qualification. |
+| JBOF count and branded-hardware virtualization/container entitlements | These depend on device identity or hardware behavior that has not been qualified on a fork install. |
+| Proactive support | This is the contracted human service, not a software capability to unlock. |
+| NVMe over Fabrics | No implementation appears in the pinned 25.04.2.6 middleware source; it needs a feature port rather than a license-gate edit. |
+| Legacy REST API and VM stack | Remove only after the replacement-path checks already requested for this release. |
+
 No new ZFS pool feature flags are enabled. The operator retains the existing
 manual pool-upgrade control.
