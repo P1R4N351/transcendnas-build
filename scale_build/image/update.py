@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import glob
 import itertools
 import logging
@@ -135,9 +140,17 @@ def install_rootfs_packages_impl():
 def get_apt_sources():
     # We want the final sources.list to be in the rootfs image
     apt_repos = get_apt_repos(check_custom=False)
-    apt_sources = [f'deb {apt_repos["url"]} {apt_repos["distribution"]} {apt_repos["components"]}']
+    archive_key = os.path.basename(apt_repos['key'])
+    apt_sources = [
+        f'deb [signed-by=/etc/apt/keyrings/{archive_key}] '
+        f'{apt_repos["url"]} {apt_repos["distribution"]} {apt_repos["components"]}'
+    ]
     for repo in apt_repos['additional']:
-        apt_sources.append(f'deb {repo["url"]} {repo["distribution"]} {repo["component"]}')
+        key = os.path.basename(repo.get('key') or apt_repos['key'])
+        apt_sources.append(
+            f'deb [signed-by=/etc/apt/keyrings/{key}] '
+            f'{repo["url"]} {repo["distribution"]} {repo["component"]}'
+        )
     return apt_sources
 
 
