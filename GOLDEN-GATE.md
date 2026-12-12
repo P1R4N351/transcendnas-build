@@ -66,6 +66,15 @@ be adopted without exercising the pool upgrade. Once a fork build is stable
 and the rollback requirement is retired, the operator may choose to upgrade
 each pool on demand. Source preflight checks that the manual option remains.
 
+The [latest shipped 25.10.x version notes](https://www.truenas.com/docs/scale/25.10/gettingstarted/versionnotes/)
+pair kernel 6.12.113 with OpenZFS 2.3.9 in 25.10.8. Debian 13 stable also
+[packages OpenZFS 2.3.9](https://packages.debian.org/trixie/zfs-dkms).
+The separate `custom/25.04-openzfs-2.3.9` branch pins the shipped 25.10.8 ZFS
+source for isolated module testing; it is not yet in this integration lock. A
+Debian 13 rebase can retain that ZFS version. Any kernel update still requires
+rebuilding and testing its matching production and debug ZFS modules before
+the source lock advances.
+
 ## Build and qualification
 
 On an isolated Debian build host with at least the upstream documented 20 GB
