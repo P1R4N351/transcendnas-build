@@ -5,24 +5,49 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "release/golden-gate-25.04.2.6-1"
-commit = "4ef7e8e2d1569ae7af803830b982ba351828f962"
+branch = "integration/golden-gate-community-features"
+commit = "a911ef305b28d989f68ece39413e85b3d70cb299"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/alembic/initial.sql",
+  "src/middlewared/middlewared/api/v25_04_0/__init__.py",
+  "src/middlewared/middlewared/api/v25_04_0/k8s_to_docker.py",
+  "src/middlewared/middlewared/api/v25_04_1/__init__.py",
+  "src/middlewared/middlewared/api/v25_04_1/k8s_to_docker.py",
+  "src/middlewared/middlewared/api/v25_04_2/__init__.py",
+  "src/middlewared/middlewared/api/v25_04_2/k8s_to_docker.py",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
+  "src/middlewared/middlewared/plugins/docker/backup.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_k8s_backups.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_utils.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/migrate.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/migrate_config_utils.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/secrets_utils.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/trigger_migration.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/utils.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/yaml.py",
   "src/middlewared/middlewared/plugins/nfs.py",
+  "src/middlewared/middlewared/plugins/smb.py",
+  "src/middlewared/middlewared/plugins/smb_/util_smbconf.py",
+  "src/middlewared/middlewared/plugins/system_general/update.py",
+  "tests/api2/test_nfs_snapdir.py",
+  "tests/api2/test_smb_veeam_repo.py",
+  "tests/unit/test_smb_service.py",
 ]
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "release/golden-gate-25.04.2.6-1"
-commit = "2269343ea52ba923f5e7360d491c8104a6f8d54c"
+branch = "integration/golden-gate-community-features"
+commit = "d9caebdaad6488d080cfa582e6916f2d80d04fa6"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/pages/services/components/service-nfs/service-nfs.component.html",
   "src/app/pages/services/components/service-nfs/service-nfs.component.spec.ts",
   "src/app/pages/services/components/service-nfs/service-nfs.component.ts",
+  "src/app/pages/system/advanced/access/access-card/access-card.component.html",
+  "src/app/pages/system/advanced/access/access-card/access-card.component.ts",
+  "src/app/pages/system/advanced/access/access-form/access-form.component.html",
+  "src/app/pages/system/advanced/access/access-form/access-form.component.ts",
 ]
 
 [truenas_installer]

@@ -541,7 +541,7 @@ sources:
     - "yarn install --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: release/golden-gate-25.04.2.6-1
+  branch: integration/golden-gate-community-features
 - name: sedutil
   repo: https://github.com/truenas/sedutil
   branch: release/25.04.2.6
@@ -585,7 +585,7 @@ sources:
   branch: release/25.04.2.6
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: release/golden-gate-25.04.2.6-1
+  branch: integration/golden-gate-community-features
   subdir: debian
   subpackages:
     - name: middlewared

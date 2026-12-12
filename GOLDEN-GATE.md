@@ -38,8 +38,9 @@ locked fork commits. `make verify_source_revisions` rejects drift across all
 40 package sources. It does not rely on the current tips of upstream release
 branches once checkout is complete.
 
-The middleware and WebUI source diff from 25.04.2.6 is limited to those SSH
-and NFS files. The installer fork adds a default-No **Optimize for Nextcloud**
+The first release branch limits the middleware and WebUI diff from 25.04.2.6
+to those SSH and NFS files. This integration branch also pins the changes in
+[COMMUNITY-FEATURES.md](COMMUNITY-FEATURES.md). The installer fork adds a default-No **Optimize for Nextcloud**
 console choice, a `--nextcloud` command-line switch, and an explicit remote
 install boolean. All three apply the same `StrictModes no` SQL to an empty
 fresh-install SSH setting. The ordinary install keeps `StrictModes yes`.
