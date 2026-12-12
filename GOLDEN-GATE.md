@@ -103,5 +103,12 @@ VMs, storage and sharing settings, management API operations, configuration
 restore, and pool import must retain their deployed functionality. Do not
 enable pool feature flags beyond 25.04.2.6 during qualification.
 
-Retiring Kubernetes migration code and rebasing the build on Debian 13 are
-separate follow-up work. Either may remain pending when `26.0.0` is tagged.
+Upstream [replaced the Kubernetes Apps runtime with Docker in 24.10](https://www.truenas.com/docs/scale/24.10/),
+while retaining code to migrate older Apps installations. The locked middleware
+integration commit `a911ef305b28d989f68ece39413e85b3d70cb299` includes
+Golden Gate's separate `custom/25.04-remove-k8s-migration` branch: it removes
+the obsolete migration implementation and API, preserves historical database
+migrations needed to import an existing configuration, and retains a no-op
+private handler for the HA startup call. This source cleanup still needs a
+booted Docker Apps and HA-startup check. Rebasing the build on Debian 13 is a
+separate follow-up that may remain pending when `26.0.0` is tagged.
