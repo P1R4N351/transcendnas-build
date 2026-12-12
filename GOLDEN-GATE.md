@@ -89,3 +89,19 @@ installer and update artifacts plus this source checkpoint is useful, but an
 independent, reproducible build requires a qualified package mirror and
 installer test. No Golden Gate ISO has been produced or qualified yet. Do not
 present the official iX signature as authenticating a modified artifact.
+
+## Experimental 26.0.0 release gate
+
+Once an installed Golden Gate candidate demonstrates feature parity with the
+currently deployed 25.04.2.6 system on a disposable VM and pool replica,
+publish the verified source as the **exact tag `26.0.0`**. Mark the GitHub
+release **Experimental** and as a prerelease. Align the build's visible version
+and the tested ISO/update artifacts with that tag; include their checksums and
+the qualification result in the release record. A source-only comparison does
+not satisfy this gate. Certificate Authority and SED management, applications,
+VMs, storage and sharing settings, management API operations, configuration
+restore, and pool import must retain their deployed functionality. Do not
+enable pool feature flags beyond 25.04.2.6 during qualification.
+
+Retiring Kubernetes migration code and rebasing the build on Debian 13 are
+separate follow-up work. Either may remain pending when `26.0.0` is tagged.
