@@ -206,18 +206,12 @@ apt_preferences:
 - Package: "*"
   Pin: "origin \"\""
   Pin-Priority: 950
-- Package: "*cuda*"
-  Pin: "version 525.89*"
-  Pin-Priority: 1000
 - Package: "*curl*"
   Pin: "release n=trixie-security"
   Pin-Priority: 1000
 - Package: "*libcrypto*"
   Pin: "origin \"\""
   Pin-Priority: 1050
-- Package: "*libnvcuvid*"
-  Pin: "version 525.89*"
-  Pin-Priority: 1000
 - Package: "*libssl*"
   Pin: "origin \"\""
   Pin-Priority: 1050
