@@ -428,7 +428,7 @@ sources:
       generate_version: false
 - name: truenas_samba
   repo: https://github.com/truenas/samba
-  branch: release/25.04.2.6
+  branch: b28b1f1a5d53c9a18e41fca5b7fd4969a8b23326
   generate_version: false
   batch_priority: 0
   deps_path: debian
@@ -472,7 +472,7 @@ sources:
     - openzfs
 - name: zettarepl
   repo: https://github.com/truenas/zettarepl
-  branch: release/25.04.2.6
+  branch: bbf25266bf6ab5009b072444ebd18effeb49151a
 - name: truenas_installer
   repo: https://github.com/pi0n00r/truenas-installer
   branch: release/golden-gate-25.04.2.6-1
@@ -492,7 +492,7 @@ sources:
   explicit_deps:
     - kernel
     - kernel-dbg
-  branch: release/25.04.2.6
+  branch: e1c9bf8ed812b5b660ca1e59d842562e65553eac
   subpackages:
     - name: scst-dbg
       generate_version: false
@@ -549,10 +549,10 @@ sources:
     - openzfs
 - name: ixdiagnose
   repo: https://github.com/truenas/ixdiagnose
-  branch: release/25.04.2.6
+  branch: e6b3b356d037eace6295147caa449a4557e16265
 - name: ixhardware
   repo: https://github.com/truenas/ixhardware
-  branch: release/25.04.2.6
+  branch: 11ff3d8772615e02549fe32d5f375b02960a38d0
 - name: apps_validation
   repo: https://github.com/truenas/apps_validation
   branch: release/25.04.2.6
@@ -568,13 +568,13 @@ sources:
   branch: release/25.04.2.6
 - name: py_fenced
   repo: https://github.com/truenas/py-fenced
-  branch: release/25.04.2.6
+  branch: e3aa3743c40e345598459f5b0dd3c854214cc4e0
 - name: py_nvme
   repo: https://github.com/truenas/py-nvme
-  branch: release/25.04.2.6
+  branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: nc/26-1-trixie-compat
+  branch: 9d3c7635f19741435d286c85cb65785ca0b4cbcf
   subdir: debian
   subpackages:
     - name: middlewared
@@ -588,13 +588,13 @@ sources:
       subdir: src/freenas
 - name: truenas_api_client
   repo: https://github.com/truenas/api_client
-  branch: release/25.04.2.6
+  branch: 53663ff1f1076a6789e1e2e7c48f2a5212d88d6c
 - name: truenas_verify
   repo: https://github.com/truenas/truenas_verify
-  branch: release/25.04.2.6
+  branch: 14f4a451a9c96a1e4fc50036c61ee221530df97b
 - name: midcli
   repo: https://github.com/truenas/midcli
-  branch: release/25.04.2.6
+  branch: 94cb9fe342fc4ef0af03e15c4e9438ad18fb673a
 - name: grub2
   repo: https://github.com/pi0n00r/grub2
   branch: d1f5c43c9c8b548e2d3c740f2ecdb98f1a0e77ba
@@ -617,12 +617,12 @@ sources:
   generate_version: false
 - name: rclone
   repo: https://github.com/truenas/rclone
-  branch: release/25.04.2.6
+  branch: 944689e94ed6fd701dd3a7d003b5aae7853169fa
   deoptions: nocheck
   generate_version: false
 - name: restic
   repo: https://github.com/truenas/restic
-  branch: release/25.04.2.6
+  branch: bf7f84a520fbe6b7474b3e4d42d3d79490409fb8
   deoptions: nocheck
   generate_version: false
 - name: py_sg3
@@ -639,11 +639,11 @@ sources:
   generate_version: false
 - name: truenas_audit_rules
   repo: https://github.com/truenas/audit_rules.git
-  branch: release/25.04.2.6
+  branch: 6953e8ac7b65bd6e6ba76909b6c2bce9be7670ee
   generate_version: false
 - name: nfs_utils
   repo: https://github.com/truenas/nfs-utils.git
-  branch: release/25.04.2.6
+  branch: 93db8176e5c9ec6f4e5f39f1c2d45447e4a16321
   generate_version: false
 
 # NVIDIA open GPU kernel module extension from the shipped 25.10.8 recipe.
