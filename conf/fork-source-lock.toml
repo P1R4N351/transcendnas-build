@@ -168,6 +168,14 @@ commit = "9893d18d4d13640e2cad70ff11b61b3c59b10293"
 baseline_commit = "33371eb2d982baa12723d50c57a04cedc3268de0"
 modified_paths = ["debian/control", "fetch.sh"]
 
+[truenas_samba]
+# The shipped source needs explicit TI-RPC build dependencies on Debian 13.
+repo = "https://github.com/truenas/samba"
+branch = "release/25.04.2.6"
+commit = "6bd4f0513f4c108e6437950eb9b7995dc45b317d"
+baseline_commit = "6bd4f0513f4c108e6437950eb9b7995dc45b317d"
+modified_paths = []
+
 [kernel]
 repo = "https://github.com/truenas/linux"
 branch = "release/25.10.8"
