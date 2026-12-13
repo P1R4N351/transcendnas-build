@@ -6,9 +6,10 @@
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
 branch = "nc/26-1-trixie-compat"
-commit = "e9b6da6b1f9ff9915e36c914eabade29e91a5db3"
+commit = "16a86f429d8bd074cd2f72831f00ee30598a8fb0"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
+  "debian/debian/control",
   "src/middlewared/debian/control",
   "src/middlewared/middlewared/alembic/initial.sql",
   "src/middlewared/middlewared/api/v25_04_0/__init__.py",
@@ -167,7 +168,7 @@ changed_paths_sha256 = "fd7c9ab2f827e213e3410fd0d4c8c7504178c594b45982f175ea0f01
 # The fork adapts FreeIPA packaging to Debian 13.
 repo = "https://github.com/pi0n00r/truenas-freeipa"
 branch = "nc/26-1-trixie-compat"
-commit = "1f3c0b32276c899e188793445476937b0952501f"
+commit = "4a77043a6b18c31ab61494ab0209009965b715dd"
 baseline_commit = "33371eb2d982baa12723d50c57a04cedc3268de0"
 modified_paths = ["debian/control", "debian/truenas-ipaclient.install", "fetch.sh"]
 
