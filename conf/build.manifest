@@ -449,7 +449,7 @@ sources:
     - truenas_samba
 - name: truenas_ipaclient
   repo: https://github.com/truenas/freeipa
-  branch: release/25.04.2.6
+  branch: 9893d18d4d13640e2cad70ff11b61b3c59b10293
   generate_version: false
   predepscmd:
     - "apt install -y pkg-config truenas-samba truenas-sssd"
@@ -531,7 +531,8 @@ sources:
   branch: release/25.04.2.6
 - name: python_truenas_requirements
   repo: https://github.com/truenas/python-truenas-requirements
-  branch: release/25.04.2.6
+  # Upstream Debian 13 dependency set from the 26.0.0-RC.1 source.
+  branch: 02fe76bb8df5399f002fc2dc7c692a2aa579b98b
 - name: licenselib
   repo: https://github.com/truenas/licenselib
   branch: release/25.04.2.6
@@ -570,7 +571,7 @@ sources:
   branch: release/25.04.2.6
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: backport/26.2-nas-141845
+  branch: nc/26-2-25-10-8-parity
   subdir: debian
   subpackages:
     - name: middlewared

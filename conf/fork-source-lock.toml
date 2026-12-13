@@ -6,8 +6,8 @@
 [truenas]
 # Backport: truenas/middleware@731527da2d818d60184e497a4ba35667707b84d9 (NAS-141845).
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "backport/26.2-nas-141845"
-commit = "7a0f7b6bf3f9413ff7f1355552f28cbe6f70eb62"
+branch = "nc/26-2-25-10-8-parity"
+commit = "9952aea157b7cb2973d6ba0b2bb91401fe2b3a07"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/alembic/initial.sql",
@@ -18,6 +18,7 @@ modified_paths = [
   "src/middlewared/middlewared/api/v25_04_2/__init__.py",
   "src/middlewared/middlewared/api/v25_04_2/k8s_to_docker.py",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
+  "src/middlewared/middlewared/plugins/etc.py",
   "src/middlewared/middlewared/plugins/docker/backup.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_k8s_backups.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_utils.py",
@@ -152,6 +153,24 @@ modified_paths = [
   "sbat_truenas_entry.patch",
   "truenas-mkrescue-install-signed-shim.patch",
 ]
+
+[python_truenas_requirements]
+# Upstream 26.0.0-RC.1 provides Debian 13 compatible Python package dependencies.
+# This upstream release branch diverged from the shipped 25.04 branch; the common
+# ancestor and changed-path digest record the scope without listing 58 files.
+repo = "https://github.com/truenas/python-truenas-requirements"
+branch = "02fe76bb8df5399f002fc2dc7c692a2aa579b98b"
+commit = "02fe76bb8df5399f002fc2dc7c692a2aa579b98b"
+baseline_commit = "0b871a949b44423a6e9617da1b8d6734650a0ac6"
+changed_paths_sha256 = "fd7c9ab2f827e213e3410fd0d4c8c7504178c594b45982f175ea0f0127110156"
+
+[truenas_ipaclient]
+# Upstream removed the retired python3-nose build dependency for Trixie.
+repo = "https://github.com/truenas/freeipa"
+branch = "9893d18d4d13640e2cad70ff11b61b3c59b10293"
+commit = "9893d18d4d13640e2cad70ff11b61b3c59b10293"
+baseline_commit = "33371eb2d982baa12723d50c57a04cedc3268de0"
+modified_paths = ["debian/control", "fetch.sh"]
 
 [kernel]
 repo = "https://github.com/truenas/linux"
