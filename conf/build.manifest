@@ -165,6 +165,43 @@ base-packages:
 - name: truenas-audit-rules
   install_recommends: false
 
+- name: truenas-openssl-provider-fips
+  install_recommends: true
+- name: grub2-common
+  install_recommends: true
+- name: python3-truenas-pylibzfs
+  install_recommends: true
+- name: python3-truenas-pykeyring
+  install_recommends: true
+- name: python3-truenas-pyos
+  install_recommends: true
+- name: python3-truenas-pwenc
+  install_recommends: true
+- name: python3-truenas-pyscstadmin
+  install_recommends: true
+- name: libtruenas-pwenc1
+  install_recommends: true
+- name: python3-truenas-scram
+  install_recommends: true
+- name: libtruenas-scram1
+  install_recommends: true
+- name: python3-truenas-pypam
+  install_recommends: true
+- name: python3-truenas-pam-utils
+  install_recommends: true
+- name: libpam-truenas
+  install_recommends: true
+- name: truenas-spdk
+  install_recommends: true
+- name: iscsi-scst
+  install_recommends: true
+- name: scst
+  install_recommends: true
+- name: scstadmin
+  install_recommends: true
+- name: restic
+  install_recommends: false
+
 #
 # Packages which are removed from the base TrueNAS SCALE System by default
 # since sometimes optional packages are added as depends, which cause bloat
@@ -426,20 +463,81 @@ sources:
         - kernel
         - kernel-dbg
       generate_version: false
-- name: truenas_samba
-  repo: https://github.com/truenas/samba
-  branch: b28b1f1a5d53c9a18e41fca5b7fd4969a8b23326
-  generate_version: false
-  batch_priority: 0
-  deps_path: debian
-  # Exact upstream Trixie fixes plus Debian bug 1065188's explicit TI-RPC build dependencies.
+- name: truenas-openssl-provider-fips
+  repo: https://github.com/truenas/openssl-fips
+  branch: master
   predepscmd:
-    - "git show --format= c4500c3621d74222e5846b337e89ab8f63221656 | git apply"
-    - "git show --format= 5f36b9b3c0ac253f790cc8ee20aa867c102c55d5 | git apply"
-    - "sed -i '/^               libtasn1-bin,$/a\\               libtirpc-dev,' debian/control"
-    - "sed -i '/^               python3,$/a\\               rpcsvc-proto,' debian/control"
+    - "apt install -y wget xz-utils"
+- name: truenas_pylibvirt
+  repo: https://github.com/truenas/truenas_pylibvirt
+  branch: master
+- name: truenas_pynetif
+  repo: https://github.com/truenas/truenas_pynetif
+  branch: master
+- name: truenas_pylibzfs
+  repo: https://github.com/truenas/truenas_pylibzfs
+  branch: master
   explicit_deps:
     - openzfs
+- name: truenas_pykeyring
+  repo: https://github.com/truenas/truenas_pykeyring
+  branch: master
+- name: truenas_pyos
+  repo: https://github.com/truenas/truenas_pyos
+  branch: master
+  predepscmd:
+    - "apt install -y linux-truenas-production-libc-dev"
+  explicit_deps:
+    - kernel
+- name: truenas_pwenc
+  repo: https://github.com/truenas/truenas_pwenc
+  branch: master
+- name: truenas_scram
+  repo: https://github.com/truenas/truenas_scram
+  branch: master
+- name: truenas_pypam
+  repo: https://github.com/truenas/truenas_pypam
+  branch: master
+- name: pam_truenas
+  repo: https://github.com/truenas/pam_truenas
+  explicit_deps:
+    - truenas_pwenc
+    - truenas_scram
+  branch: master
+- name: truenas_pyscstadmin
+  repo: https://github.com/truenas/truenas_pyscstadmin
+  branch: master
+  buildcmd:
+    - "dpkg-buildpackage -us -uc -b"
+- name: truenas_spdk
+  repo: https://github.com/truenas/truenas_spdk
+  branch: master
+  generate_version: false
+  env:
+    PIP_BREAK_SYSTEM_PACKAGES: "1"
+  predepscmd:
+    - "apt install -y rsync"
+    - "sh -x fetch.sh"
+    - "scripts/pkgdep.sh  --rdma"
+  deps_path: debian
+  explicit_deps:
+    - kernel
+    - kernel-dbg
+- name: truenas_crypto_utils
+  repo: https://github.com/truenas/truenas_crypto_utils
+  branch: master
+- name: truenas_connect_utils
+  repo: https://github.com/truenas/truenas_connect_utils
+  branch: master
+- name: truenas_samba
+  repo: https://github.com/truenas/samba
+  # Debian 13 recipe from upstream master; exact SCALE-v4-23-stable source revision.
+  branch: bd4a2f50794cf76644f504becd395408cd86a156
+  generate_version: false
+  batch_priority: 0
+  explicit_deps:
+    - openzfs
+
 - name: truenas_sssd
   repo: https://github.com/truenas/sssd
   branch: release/25.04.2.6
@@ -518,14 +616,19 @@ sources:
   branch: 8f640fda5b10d5bcff636e79cf6c593f952eff6f
 - name: truenas_webui
   repo: https://github.com/pi0n00r/truenas-webui
+  env:
+    COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
   predepscmd:
-    - "apt -y install wget && apt -y install yarn --no-install-recommends"  # yarn recommends nodejs, which we don't want
+    - "apt -y install wget"
   prebuildcmd:
-    - "sh -ex debian/fetch_node.sh"  # download and install pre-built nodejs
-    - "yarn install --network-timeout 100000"
+    - "sh -ex debian/fetch_node.sh"
+    - "corepack enable"
+    - "yarn install --immutable --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
   branch: release/golden-gate-25.04.2.6-1
+  secret_env: ["SENTRY_AUTH_TOKEN"]
+
 - name: sedutil
   repo: https://github.com/truenas/sedutil
   branch: release/25.04.2.6
