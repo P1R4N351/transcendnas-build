@@ -466,7 +466,8 @@ sources:
   generate_version: false
 - name: py_libzfs
   repo: https://github.com/truenas/py-libzfs
-  branch: 0ce0c8be75ae4c8873824b3c6e8f0a1736cd673b
+  # Upstream signatures for OpenZFS 2.3.9, including the userspace callback.
+  branch: 9882ea5d43407b3be71621a2988e7cdaaf87aa09
   explicit_deps:
     - openzfs
 - name: zettarepl
