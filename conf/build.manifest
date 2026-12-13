@@ -522,7 +522,14 @@ sources:
     PIP_BREAK_SYSTEM_PACKAGES: "1"
   predepscmd:
     - "apt install -y rsync"
-    - "sh -x fetch.sh"
+    # The wrapper fetch.sh follows the moving v24.09.x branch. Resolve the
+    # complete superproject and recursive submodules at this reviewed commit.
+    - "git clone -b v24.09.x https://github.com/spdk/spdk spdk.src"
+    - "git -C spdk.src fetch origin b18e1bd6297ec2f89ab275de3193457af1c946df"
+    - "git -C spdk.src checkout --detach b18e1bd6297ec2f89ab275de3193457af1c946df"
+    - "git -C spdk.src submodule update --init --recursive"
+    - "rsync -rv --exclude=.git spdk.src/ ./"
+    - "rm -rf spdk.src fetch.sh"
     - "scripts/pkgdep.sh  --rdma"
   deps_path: debian
   explicit_deps:
