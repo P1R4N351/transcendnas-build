@@ -90,10 +90,10 @@ modified_paths = [
 
 [py_libzfs]
 repo = "https://github.com/truenas/py-libzfs"
-branch = "0ce0c8be75ae4c8873824b3c6e8f0a1736cd673b"
-commit = "0ce0c8be75ae4c8873824b3c6e8f0a1736cd673b"
+branch = "9882ea5d43407b3be71621a2988e7cdaaf87aa09"
+commit = "9882ea5d43407b3be71621a2988e7cdaaf87aa09"
 baseline_commit = "81e902cb0429ca749c6d61236e7f0e44c97314f4"
-modified_paths = ["libzfs.pyx"]
+modified_paths = ["libzfs.pyx", "nvpair.pxi", "pxd/libzfs.pxd", "pxd/nvpair.pxd"]
 
 [py_cryptit]
 repo = "https://github.com/truenas/py-cryptit"
