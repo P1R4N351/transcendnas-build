@@ -57,9 +57,27 @@ def check_commit(name: str) -> Path:
     return source
 
 
+def check_upstream_patch(name: str, commit: str) -> None:
+    source = ROOT / 'sources' / name
+    recipe = f'git show --format= {commit} | git apply'
+    entry = SOURCES.split(f'- name: {name}\n', 1)[1].split('\n- name:', 1)[0]
+    if recipe not in entry:
+        raise SystemExit(f'{name}: missing pinned upstream patch {commit}')
+    patch = subprocess.check_output(['git', '-C', str(source), 'show', '--format=', commit])
+    result = subprocess.run(['git', '-C', str(source), 'apply', '--check', '-'], input=patch, check=False)
+    if result.returncode:
+        raise SystemExit(f'{name}: upstream patch {commit} does not apply')
+
+
 middleware = check_commit('truenas')
 webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
+check_commit('nfs4xdr_acl_tools')
+for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'truenas_binaries', 'grub2'):
+    check_commit(package)
+check_upstream_patch('apps_validation', '8cabb62af2039079b2306940bf7d37c837e29b71')
+check_upstream_patch('truenas_samba', 'c4500c3621d74222e5846b337e89ab8f63221656')
+check_upstream_patch('truenas_samba', '5f36b9b3c0ac253f790cc8ee20aa867c102c55d5')
 check_manifest('kernel')
 check_manifest('openzfs')
 
