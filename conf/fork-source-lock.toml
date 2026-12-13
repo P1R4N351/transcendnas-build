@@ -6,7 +6,7 @@
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
 branch = "nc/26-1-trixie-compat"
-commit = "d86265436b89fb03e03a9e894edb1eec0c28c9e0"
+commit = "d7832180b62b3dad8a8a0591ed917ff45cf0e6c0"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
