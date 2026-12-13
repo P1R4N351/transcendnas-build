@@ -366,7 +366,7 @@ iso-packages:
 sources:
 - name: kernel
   repo: https://github.com/truenas/linux
-  branch: release/25.10.8
+  branch: d586e6d98d58c9f27f01b1cdf73c3bdb1d2c2e25
   batch_priority: 0
   supports_ccache: true
   env:
@@ -416,7 +416,7 @@ sources:
 - name: openzfs
   repo: https://github.com/truenas/zfs
   batch_priority: 0
-  branch: release/25.10.8
+  branch: 592ca800dfcbd40b1f8e401fe1e76766110a4cb2
   env:
     KVERS: "$(shell apt info linux-headers-truenas-production-amd64 | awk '/Source:/ { print $$2}' | sed 's/linux-//')"
     KSRC: "/usr/src/linux-headers-truenas-production-amd64"
@@ -467,53 +467,53 @@ sources:
       generate_version: false
 - name: truenas-openssl-provider-fips
   repo: https://github.com/truenas/openssl-fips
-  branch: master
+  branch: cd24fc6404e880d6299dea3839bc16b199c820e1
   predepscmd:
     - "apt install -y wget xz-utils"
 - name: truenas_pylibvirt
   repo: https://github.com/truenas/truenas_pylibvirt
-  branch: master
+  branch: eb5bf74121d20cae91f11800e3be928b5cc231f1
 - name: truenas_pynetif
   repo: https://github.com/truenas/truenas_pynetif
-  branch: master
+  branch: 76a30b016b1e74eea944f44857e1e88e639471e3
 - name: truenas_pylibzfs
   repo: https://github.com/truenas/truenas_pylibzfs
-  branch: master
+  branch: c078ae2f212a801fc26cda3fb26047c991a6c668
   explicit_deps:
     - openzfs
 - name: truenas_pykeyring
   repo: https://github.com/truenas/truenas_pykeyring
-  branch: master
+  branch: 798c666f4c9cd68c03a5a8b0182e8dbe0f9d86d6
 - name: truenas_pyos
   repo: https://github.com/truenas/truenas_pyos
-  branch: master
+  branch: f4ff107448fd618874fc24f1384983e30f884cad
   predepscmd:
     - "apt install -y linux-truenas-production-libc-dev"
   explicit_deps:
     - kernel
 - name: truenas_pwenc
   repo: https://github.com/truenas/truenas_pwenc
-  branch: master
+  branch: 06335b0b42e9f77cb1c9ebdbf5a8ac422b780328
 - name: truenas_scram
   repo: https://github.com/truenas/truenas_scram
-  branch: master
+  branch: 39067dc5ca6ddad8c93cd6144088774130790bd2
 - name: truenas_pypam
   repo: https://github.com/truenas/truenas_pypam
-  branch: master
+  branch: 3dbcb568a9d81d58e5c23df1b5302821bd993825
 - name: pam_truenas
   repo: https://github.com/truenas/pam_truenas
   explicit_deps:
     - truenas_pwenc
     - truenas_scram
-  branch: master
+  branch: 9235898d45544cf248c6e125544c67e8d6248084
 - name: truenas_pyscstadmin
   repo: https://github.com/truenas/truenas_pyscstadmin
-  branch: master
+  branch: aee579fc4a1eed5961ae6528d32d6044ee5aec85
   buildcmd:
     - "dpkg-buildpackage -us -uc -b"
 - name: truenas_spdk
   repo: https://github.com/truenas/truenas_spdk
-  branch: master
+  branch: 32190d18842e7254af267f4b01beb80ba66a00e1
   generate_version: false
   env:
     PIP_BREAK_SYSTEM_PACKAGES: "1"
@@ -527,10 +527,10 @@ sources:
     - kernel-dbg
 - name: truenas_crypto_utils
   repo: https://github.com/truenas/truenas_crypto_utils
-  branch: master
+  branch: 5553836fbf0320b62a8d8088177a45f5fe8bfcb5
 - name: truenas_connect_utils
   repo: https://github.com/truenas/truenas_connect_utils
-  branch: master
+  branch: de65762f08d7007da612ddcfb5aad6ecdb180111
 - name: truenas_samba
   repo: https://github.com/truenas/samba
   # Debian 13 recipe from upstream master; exact SCALE-v4-23-stable source revision.
@@ -542,7 +542,7 @@ sources:
 
 - name: truenas_sssd
   repo: https://github.com/truenas/sssd
-  branch: release/25.04.2.6
+  branch: cf7ce174951b9251ce77b0fb4959f76c4ba81c4a
   generate_version: false
   predepscmd:
     - "apt install -y wget xz-utils systemd-dev truenas-samba"
@@ -551,7 +551,7 @@ sources:
     - truenas_samba
 - name: truenas_ipaclient
   repo: https://github.com/pi0n00r/truenas-freeipa
-  branch: nc/26-1-trixie-compat
+  branch: 4a77043a6b18c31ab61494ab0209009965b715dd
   generate_version: false
   predepscmd:
     - "apt install -y pkg-config truenas-samba truenas-sssd"
@@ -562,7 +562,7 @@ sources:
     - truenas_sssd
 - name: avahi
   repo: https://github.com/truenas/avahi
-  branch: release/25.04.2.6
+  branch: d378f7869ab36451e1a81ff1f16704753da1af9b
   generate_version: false
 - name: py_libzfs
   repo: https://github.com/truenas/py-libzfs
@@ -575,7 +575,7 @@ sources:
   branch: bbf25266bf6ab5009b072444ebd18effeb49151a
 - name: truenas_installer
   repo: https://github.com/pi0n00r/truenas-installer
-  branch: release/golden-gate-25.04.2.6-1
+  branch: 502616cfe9273f0d7c0832c0992fb5a6895345c6
 - name: scst
   repo: https://github.com/truenas/scst
   generate_version: false
@@ -628,22 +628,22 @@ sources:
     - "yarn install --immutable --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: release/golden-gate-25.04.2.6-1
+  branch: c9d704befca6c4aa93b24e67766e1002d772401f
   secret_env: ["SENTRY_AUTH_TOKEN"]
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil
-  branch: release/25.04.2.6
+  branch: 22ecc4f56e84239f780856b56185267e4b225d43
 - name: python_netsnmpagent
   repo: https://github.com/truenas/python-netsnmpagent
-  branch: release/25.04.2.6
+  branch: 9fd574ad600fbbf1702c70e85a4f5c50ba2e8d53
 - name: python_truenas_requirements
   repo: https://github.com/truenas/python-truenas-requirements
   # Upstream Debian 13 dependency set from the 26.0.0-RC.1 source.
   branch: 02fe76bb8df5399f002fc2dc7c692a2aa579b98b
 - name: licenselib
   repo: https://github.com/truenas/licenselib
-  branch: release/25.04.2.6
+  branch: e84d07c0a1d046905af3c5f574d34c0e7a3d7ce3
 - name: zectl
   repo: https://github.com/truenas/zectl
   branch: b36e0edaa186cb96b7856578592bdf90c4525b4c
@@ -660,7 +660,7 @@ sources:
   branch: 11ff3d8772615e02549fe32d5f375b02960a38d0
 - name: apps_validation
   repo: https://github.com/truenas/apps_validation
-  branch: release/25.04.2.6
+  branch: f9ab15f1a62a362667194fcb05cec0cf91d50481
   deps_path: debian
   # Replace pkg_resources for Python 3.13 using the upstream commit, without importing unrelated catalog changes.
   predepscmd:
@@ -670,7 +670,7 @@ sources:
   branch: fa08ad31dcbfa835d622214cd01d44eddef795e0
 - name: py_sgio
   repo: https://github.com/truenas/py-sgio
-  branch: release/25.04.2.6
+  branch: 54e2dcb159225b005318fe5d524cf5f7caa7586b
 - name: py_fenced
   repo: https://github.com/truenas/py-fenced
   branch: e3aa3743c40e345598459f5b0dd3c854214cc4e0
@@ -713,7 +713,7 @@ sources:
   batch_priority: 150
 - name: parted
   repo: https://github.com/truenas/parted
-  branch: release/25.04.2.6
+  branch: 77d4d1945e1b1dce981c919c6cc468afc2007564
   debian_fork: true
   predepscmd:
     - "apt install -y wget xz-utils"

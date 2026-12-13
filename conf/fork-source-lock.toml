@@ -51,7 +51,7 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "release/golden-gate-25.04.2.6-1"
+branch = "c9d704befca6c4aa93b24e67766e1002d772401f"
 commit = "c9d704befca6c4aa93b24e67766e1002d772401f"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
@@ -78,7 +78,7 @@ modified_paths = [
 
 [truenas_installer]
 repo = "https://github.com/pi0n00r/truenas-installer"
-branch = "release/golden-gate-25.04.2.6-1"
+branch = "502616cfe9273f0d7c0832c0992fb5a6895345c6"
 commit = "502616cfe9273f0d7c0832c0992fb5a6895345c6"
 baseline_commit = "390ee5aa69096cd35cbb11420dbc7b448595ca03"
 modified_paths = [
@@ -181,7 +181,7 @@ changed_paths_sha256 = "fd7c9ab2f827e213e3410fd0d4c8c7504178c594b45982f175ea0f01
 [truenas_ipaclient]
 # The fork adapts FreeIPA packaging to Debian 13.
 repo = "https://github.com/pi0n00r/truenas-freeipa"
-branch = "nc/26-1-trixie-compat"
+branch = "4a77043a6b18c31ab61494ab0209009965b715dd"
 commit = "4a77043a6b18c31ab61494ab0209009965b715dd"
 baseline_commit = "33371eb2d982baa12723d50c57a04cedc3268de0"
 modified_paths = ["debian/control", "debian/truenas-ipaclient.install", "fetch.sh"]
@@ -196,12 +196,12 @@ modified_paths = []
 
 [kernel]
 repo = "https://github.com/truenas/linux"
-branch = "release/25.10.8"
+branch = "d586e6d98d58c9f27f01b1cdf73c3bdb1d2c2e25"
 commit = "d586e6d98d58c9f27f01b1cdf73c3bdb1d2c2e25"
 version = "6.12.113"
 
 [openzfs]
 repo = "https://github.com/truenas/zfs"
-branch = "release/25.10.8"
+branch = "592ca800dfcbd40b1f8e401fe1e76766110a4cb2"
 commit = "592ca800dfcbd40b1f8e401fe1e76766110a4cb2"
 version = "2.3.9"
