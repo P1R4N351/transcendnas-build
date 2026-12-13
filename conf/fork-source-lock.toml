@@ -6,7 +6,7 @@
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
 branch = "nc/26-1-trixie-compat"
-commit = "9d293f242ccfe6196a6cf1c0d4528f8dced23c44"
+commit = "d86265436b89fb03e03a9e894edb1eec0c28c9e0"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -21,6 +21,10 @@ modified_paths = [
   "src/middlewared/middlewared/api/v25_04_2/k8s_to_docker.py",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
+  "src/middlewared/middlewared/plugins/audit/backend.py",
+  "src/middlewared/middlewared/plugins/datastore/connection.py",
+  "src/middlewared/middlewared/plugins/datastore/read.py",
+  "src/middlewared/middlewared/plugins/datastore/util.py",
   "src/middlewared/middlewared/plugins/etc.py",
   "src/middlewared/middlewared/plugins/docker/backup.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_k8s_backups.py",

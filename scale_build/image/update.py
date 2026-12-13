@@ -135,6 +135,10 @@ def install_rootfs_packages_impl():
 
     post_rootfs_setup()
 
+    # The group file comes from a fixed appliance reference. Debian package
+    # scripts may leave gshadow out of sync with it; align both before sealing.
+    run_in_chroot(['grpconv'])
+
 
 def get_apt_sources():
     # We want the final sources.list to be in the rootfs image
