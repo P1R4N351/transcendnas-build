@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import glob
 import hashlib
 import itertools
@@ -70,8 +75,21 @@ def make_iso_file():
         with open(os.path.join(CHROOT_BASEDIR, 'data/.vendor'), 'w') as f:
             f.write(json.dumps({'name': TRUENAS_VENDOR}))
 
-    # Copy the CD files
-    run(f'rsync -aKv {CD_FILES_DIR}/ {CHROOT_BASEDIR}/', shell=True)
+    # Debian's merged-/usr chroot exposes /lib and /sbin as symlinks. Copy the
+    # legacy overlay paths into their real directories without changing those
+    # symlinks or asking rsync to set permissions through them.
+    run([
+        'rsync', '-av', '--exclude=/lib/', '--exclude=/sbin/',
+        f'{CD_FILES_DIR}/', f'{CHROOT_BASEDIR}/',
+    ])
+    for legacy_dir in ('lib', 'sbin'):
+        destination = os.path.join(CHROOT_BASEDIR, legacy_dir)
+        if os.path.islink(destination):
+            expected_target = f'usr/{legacy_dir}'
+            if os.readlink(destination) != expected_target:
+                raise CallError(f'Unexpected {legacy_dir} symlink in installer chroot')
+            destination = os.path.join(CHROOT_BASEDIR, expected_target)
+        run(['rsync', '-av', f'{CD_FILES_DIR}/{legacy_dir}/', f'{destination}/'])
 
     # Create the CD assembly dir
     if os.path.exists(CD_DIR):
