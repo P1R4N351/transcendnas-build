@@ -68,8 +68,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "f4a5d067268b8ea5cb3a5c9333175c4172253b85"
-commit = "f4a5d067268b8ea5cb3a5c9333175c4172253b85"
+branch = "fbe177125798448bed77a484ab34478346ce48c4"
+commit = "fbe177125798448bed77a484ab34478346ce48c4"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.spec.ts",
