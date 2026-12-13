@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import logging
 import os
 
@@ -5,8 +10,9 @@ from .clean import complete_cleanup
 from .config import FORCE_CLEANUP_WITH_EPOCH_CHANGE
 from .exceptions import CallError
 from .preflight import setup_dirs
+from .utils.cpu_profile import CPU_PROFILE
 from .utils.manifest import get_manifest
-from .utils.paths import TMP_DIR
+from .utils.paths import PKG_DIR, TMP_DIR
 
 
 logger = logging.getLogger(__name__)
@@ -21,6 +27,8 @@ def update_epoch(epoch_value):
 
 def check_epoch():
     current_epoch = str(get_manifest()['build-epoch'])
+    if CPU_PROFILE != 'generic':
+        current_epoch = f'{current_epoch}:{CPU_PROFILE}'
     if os.path.exists(EPOCH_PATH):
         with open(EPOCH_PATH, 'r') as f:
             epoch_num = f.read().strip()
@@ -36,4 +44,8 @@ def check_epoch():
                         '"FORCE_CLEANUP_WITH_EPOCH_CHANGE" environment variable to proceed.'
                     )
     else:
+        if CPU_PROFILE != 'generic' and os.path.isdir(PKG_DIR) and any(
+            name.endswith(('.deb', '.udeb')) for name in os.listdir(PKG_DIR)
+        ):
+            raise CallError('Existing packages have no CPU profile marker; run "make clean" first.')
         update_epoch(current_epoch)

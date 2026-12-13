@@ -206,18 +206,12 @@ apt_preferences:
 - Package: "*"
   Pin: "origin \"\""
   Pin-Priority: 950
-- Package: "*cuda*"
-  Pin: "version 525.89*"
-  Pin-Priority: 1000
 - Package: "*curl*"
   Pin: "release n=trixie-security"
   Pin-Priority: 1000
 - Package: "*libcrypto*"
   Pin: "origin \"\""
   Pin-Priority: 1050
-- Package: "*libnvcuvid*"
-  Pin: "version 525.89*"
-  Pin-Priority: 1000
 - Package: "*libssl*"
   Pin: "origin \"\""
   Pin-Priority: 1050
@@ -342,7 +336,7 @@ sources:
   predepscmd:
     - "apt install -y flex bison dwarves libssl-dev devscripts zstd"
     # Install dependencies to build perf
-    - "apt install -y libelf-dev libdw-dev systemtap-sdt-dev libunwind-dev libslang2-dev libperl-dev binutils-dev libiberty-dev python3 python3-setuptools python3-dev liblzma-dev libzstd-dev libcap-dev libnuma-dev libbabeltrace-dev openjdk-21-jdk libcapstone-dev llvm-dev"
+    - "apt install -y libelf-dev libdw-dev systemtap-sdt-dev libunwind-dev libslang2-dev libperl-dev binutils-dev libiberty-dev python3 python3-setuptools python3-dev liblzma-dev libzstd-dev libcap-dev libnuma-dev libbabeltrace-dev default-jdk libcapstone-dev llvm-dev"
     # We remove git files because kernel makefile tries to interact with git for determining version
     # which results in misconfigured version due to our debian based changes
     - "rm -rf .git .gitattributes .gitignore"
