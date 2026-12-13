@@ -7,19 +7,28 @@
 # Backport: truenas/middleware@731527da2d818d60184e497a4ba35667707b84d9 (NAS-141845).
 repo = "https://github.com/pi0n00r/truenas-middleware"
 branch = "nc/26-2-25-10-8-parity"
-commit = "9952aea157b7cb2973d6ba0b2bb91401fe2b3a07"
+commit = "13bd7587d6bcd02e9143e5f9d315cb466c2dddf9"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
+  "src/middlewared/middlewared/alembic.ini",
   "src/middlewared/middlewared/alembic/initial.sql",
+  "src/middlewared/middlewared/alembic/versions/26.2/2026-12-13_08-00_docker_registry_mirrors.py",
   "src/middlewared/middlewared/api/v25_04_0/__init__.py",
   "src/middlewared/middlewared/api/v25_04_0/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_1/__init__.py",
   "src/middlewared/middlewared/api/v25_04_1/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_2/__init__.py",
+  "src/middlewared/middlewared/api/v25_04_2/docker.py",
   "src/middlewared/middlewared/api/v25_04_2/k8s_to_docker.py",
+  "src/middlewared/middlewared/etc_files/docker/daemon.json.py",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
-  "src/middlewared/middlewared/plugins/etc.py",
+  "src/middlewared/middlewared/plugins/apps/schema_normalization.py",
   "src/middlewared/middlewared/plugins/docker/backup.py",
+  "src/middlewared/middlewared/plugins/docker/update.py",
+  "src/middlewared/middlewared/plugins/etc.py",
+  "src/middlewared/middlewared/plugins/fc/fc.py",
+  "src/middlewared/middlewared/plugins/iscsi_/iscsi_global.py",
+  "src/middlewared/middlewared/plugins/iscsi_/targets.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_k8s_backups.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_utils.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/migrate.py",
@@ -31,8 +40,21 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/mail.py",
   "src/middlewared/middlewared/plugins/mail_envelope.py",
   "src/middlewared/middlewared/plugins/nfs.py",
-  "src/middlewared/middlewared/pytest/unit/plugins/test_mail_envelope.py",
+  "src/middlewared/middlewared/plugins/rdma/rdma.py",
+  "src/middlewared/middlewared/plugins/smb.py",
+  "src/middlewared/middlewared/plugins/smb_/util_smbconf.py",
   "src/middlewared/middlewared/plugins/system_general/update.py",
+  "src/middlewared/middlewared/plugins/virt/license.py",
+  "src/middlewared/middlewared/plugins/vm/info.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/apps/test_normalize_gpu_options.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_workload_policy.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/test_mail_envelope.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
+  "tests/api2/test_300_nfs.py",
+  "tests/api2/test_fibre_channel.py",
+  "tests/api2/test_smb_veeam_repo.py",
+  "tests/unit/test_smb_service.py",
 ]
 
 [truenas_webui]
