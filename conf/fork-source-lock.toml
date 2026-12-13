@@ -6,9 +6,10 @@
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
 branch = "nc/26-1-trixie-compat"
-commit = "b285edd592f1d61abdad305e76b3c7dc852a11d4"
+commit = "a755a0666bc67fed2554903861b17aae2070d406"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
+  "src/middlewared/debian/control",
   "src/middlewared/middlewared/alembic/initial.sql",
   "src/middlewared/middlewared/api/v25_04_0/__init__.py",
   "src/middlewared/middlewared/api/v25_04_0/k8s_to_docker.py",
