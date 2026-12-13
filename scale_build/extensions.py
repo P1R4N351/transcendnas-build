@@ -6,29 +6,44 @@ import errno
 import logging
 import os
 import shutil
+import tempfile
 
 import requests
 
 from .image.utils import run_in_chroot
 from .utils.kernel import get_kernel_version
 from .utils.manifest import get_manifest
-from .utils.paths import TMPFS, PKG_DIR
+from .utils.paths import TMP_DIR, PKG_DIR
 from .utils.run import run
 
 logger = logging.getLogger(__name__)
 
 
 def build_extensions(rootfs_image, dst_dir):
-    chroot = os.path.join(TMPFS, "extensions_chroot")
-    chroot_base = os.path.join(TMPFS, "extensions_chroot_base")
+    # The rootfs already occupies tmpfs. Two more unpacked copies there can
+    # exhaust a 20 GiB builder while the NVIDIA installer extracts its payload.
+    extension_root = tempfile.mkdtemp(prefix="extensions-", dir=TMP_DIR)
+    chroot = os.path.join(extension_root, "chroot")
+    chroot_base = os.path.join(extension_root, "base")
 
-    if os.path.exists(chroot_base):
-        shutil.rmtree(chroot_base)
-    os.makedirs(chroot_base)
-    run(["unsquashfs", "-dest", chroot_base, rootfs_image])
+    try:
+        os.makedirs(chroot_base)
+        run(["unsquashfs", "-dest", chroot_base, rootfs_image])
 
-    for klass, name in [(DevToolsExtension, "dev-tools"), (NvidiaExtension, "nvidia")]:
-        klass(rootfs_image, chroot_base, chroot).build(name, f"{dst_dir}/{name}.raw")
+        for klass, name in [(DevToolsExtension, "dev-tools"), (NvidiaExtension, "nvidia")]:
+            klass(rootfs_image, chroot_base, chroot).build(name, f"{dst_dir}/{name}.raw")
+    finally:
+        mounted = [
+            path for path in (
+                os.path.join(chroot, "proc"),
+                os.path.join(chroot, "sys/firmware/efi/efivars"),
+                os.path.join(chroot, "sys"),
+                os.path.join(chroot, "packages"),
+            ) if os.path.ismount(path)
+        ]
+        if mounted:
+            raise RuntimeError(f"Cannot remove mounted extension directory: {mounted}")
+        shutil.rmtree(extension_root)
 
 
 class Extension:
