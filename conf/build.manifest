@@ -596,8 +596,8 @@ sources:
   repo: https://github.com/truenas/midcli
   branch: release/25.04.2.6
 - name: grub2
-  repo: https://github.com/truenas/grub2
-  branch: 61efa2e8619c92836f1834a01aee4a1a270490c9
+  repo: https://github.com/pi0n00r/grub2
+  branch: d1f5c43c9c8b548e2d3c740f2ecdb98f1a0e77ba
   debian_fork: true
   predepscmd:
     - "apt install -y wget xz-utils"

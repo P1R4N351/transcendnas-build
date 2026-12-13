@@ -141,10 +141,10 @@ modified_paths = [
 ]
 
 [grub2]
-# Debian 13 GRUB packaging and signed-shim version compatibility from upstream.
-repo = "https://github.com/truenas/grub2"
-branch = "61efa2e8619c92836f1834a01aee4a1a270490c9"
-commit = "61efa2e8619c92836f1834a01aee4a1a270490c9"
+# Debian 13 signed EFI version compatibility while retaining the appliance patches.
+repo = "https://github.com/pi0n00r/grub2"
+branch = "d1f5c43c9c8b548e2d3c740f2ecdb98f1a0e77ba"
+commit = "d1f5c43c9c8b548e2d3c740f2ecdb98f1a0e77ba"
 baseline_commit = "d0d7a73e52711dc956a1c62ee59ed467e999b8aa"
 modified_paths = [
   "LICENSE",
