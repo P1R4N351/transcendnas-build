@@ -432,10 +432,12 @@ sources:
   generate_version: false
   batch_priority: 0
   deps_path: debian
-  # Exact upstream Trixie source and dependency fixes; both apply to the shipped source.
+  # Exact upstream Trixie fixes plus Debian bug 1065188's explicit TI-RPC build dependencies.
   predepscmd:
     - "git show --format= c4500c3621d74222e5846b337e89ab8f63221656 | git apply"
     - "git show --format= 5f36b9b3c0ac253f790cc8ee20aa867c102c55d5 | git apply"
+    - "sed -i '/^               libtasn1-bin,$/a\\               libtirpc-dev,' debian/control"
+    - "sed -i '/^               python3,$/a\\               rpcsvc-proto,' debian/control"
   explicit_deps:
     - openzfs
 - name: truenas_sssd
