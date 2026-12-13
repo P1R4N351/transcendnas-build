@@ -74,6 +74,19 @@ modified_paths = [
   "tests/test_profile.py",
 ]
 
+[nfs4xdr_acl_tools]
+# Upstream Trixie header fix: truenas/nfs4xdr-acl-tools@c03960eaa743354243cbdfc3da703e339afd2504.
+repo = "https://github.com/truenas/nfs4xdr-acl-tools"
+branch = "master"
+commit = "ae20c25544c7cd4ca9a3110a43a9be021f178b67"
+baseline_commit = "ee7b2d3389280ebc15e13cdb9e3889b732ecac96"
+modified_paths = [
+  "libnfs4acl/nfs4_get_acl.c",
+  "libnfs4acl/nfs4_set_acl.c",
+  "m4/package_attrdev.m4",
+  "nfs4xdr_setfacl/nfs4xdr_setfacl.c",
+]
+
 [kernel]
 repo = "https://github.com/truenas/linux"
 branch = "release/25.10.8"

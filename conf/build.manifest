@@ -373,7 +373,7 @@ sources:
         - "make -j$(nproc) bindeb-pkg"
 - name: nfs4xdr_acl_tools
   repo: https://github.com/truenas/nfs4xdr-acl-tools
-  branch: release/25.04.2.6
+  branch: master
 - name: openzfs
   repo: https://github.com/truenas/zfs
   batch_priority: 0

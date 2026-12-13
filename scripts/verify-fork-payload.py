@@ -60,6 +60,7 @@ def check_commit(name: str) -> Path:
 middleware = check_commit('truenas')
 webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
+check_commit('nfs4xdr_acl_tools')
 check_manifest('kernel')
 check_manifest('openzfs')
 
