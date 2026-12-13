@@ -85,7 +85,7 @@ commit = "d586e6d98d58c9f27f01b1cdf73c3bdb1d2c2e25"
 version = "6.12.113"
 
 [openzfs]
-repo = "https://github.com/truenas/zfs"
-branch = "release/25.10.8"
-commit = "592ca800dfcbd40b1f8e401fe1e76766110a4cb2"
-version = "2.3.9"
+repo = "https://github.com/openzfs/zfs"
+branch = "zfs-2.4.5"
+commit = "443d76f01410fe4e9365039b6950292a6a1d6119"
+version = "2.4.5"
