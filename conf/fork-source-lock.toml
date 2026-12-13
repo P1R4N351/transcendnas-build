@@ -220,6 +220,12 @@ branch = "d586e6d98d58c9f27f01b1cdf73c3bdb1d2c2e25"
 commit = "d586e6d98d58c9f27f01b1cdf73c3bdb1d2c2e25"
 version = "6.12.113"
 
+[ipmctl]
+repo = "https://github.com/kilobyte/ipmctl"
+branch = "7f59ecdc77d358c675b01b832fed46870359e123"
+commit = "7f59ecdc77d358c675b01b832fed46870359e123"
+version = "03.00.00.0468-1"
+
 [openzfs]
 repo = "https://github.com/truenas/zfs"
 branch = "592ca800dfcbd40b1f8e401fe1e76766110a4cb2"

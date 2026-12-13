@@ -311,6 +311,9 @@ additional-packages:
 - name: ndctl
   comment: requested by community (NAS-108490)
   install_recommends: true
+- name: ipmctl
+  comment: retain Optane persistent-memory management from the earlier build
+  install_recommends: true
 - name: acpica-tools
   comment: requested by platform team (NAS-118432)
   install_recommends: true
@@ -576,6 +579,16 @@ sources:
 - name: truenas_installer
   repo: https://github.com/pi0n00r/truenas-installer
   branch: 502616cfe9273f0d7c0832c0992fb5a6895345c6
+- name: ipmctl
+  repo: https://github.com/kilobyte/ipmctl
+  branch: 7f59ecdc77d358c675b01b832fed46870359e123
+  generate_version: false
+  deps_path: debian
+  predepscmd:
+    - "apt install -y wget xz-utils"
+    - "wget -q https://deb.debian.org/debian/pool/main/i/ipmctl/ipmctl_03.00.00.0468.orig-edk2.tar.xz -O edk2.tar.xz"
+    - "echo eb2c200a4ff1ae2d38a47fe7c0f0380ffd4d0f447c9be65a4620df02901ab7cb edk2.tar.xz | sha256sum -c -"
+    - "mkdir edk2 && tar -xf edk2.tar.xz -C edk2"
 - name: scst
   repo: https://github.com/truenas/scst
   generate_version: false
