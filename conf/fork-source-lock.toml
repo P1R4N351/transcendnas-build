@@ -5,28 +5,36 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "nc/26-1-trixie-compat"
-commit = "d7832180b62b3dad8a8a0591ed917ff45cf0e6c0"
+branch = "9d3c7635f19741435d286c85cb65785ca0b4cbcf"
+commit = "9d3c7635f19741435d286c85cb65785ca0b4cbcf"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
   "debian/debian/preinst",
+  "src/freenas/etc/tmpfiles.d/rpc-pipefs.conf",
   "src/middlewared/debian/control",
+  "src/middlewared/middlewared/alembic.ini",
   "src/middlewared/middlewared/alembic/initial.sql",
+  "src/middlewared/middlewared/alembic/versions/26.1/2026-12-13_08-00_docker_registry_mirrors.py",
   "src/middlewared/middlewared/api/v25_04_0/__init__.py",
   "src/middlewared/middlewared/api/v25_04_0/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_1/__init__.py",
   "src/middlewared/middlewared/api/v25_04_1/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_2/__init__.py",
+  "src/middlewared/middlewared/api/v25_04_2/docker.py",
   "src/middlewared/middlewared/api/v25_04_2/k8s_to_docker.py",
+  "src/middlewared/middlewared/etc_files/docker/daemon.json.py",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
+  "src/middlewared/middlewared/etc_files/nfs.conf.mako",
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
+  "src/middlewared/middlewared/plugins/apps/schema_normalization.py",
   "src/middlewared/middlewared/plugins/audit/backend.py",
   "src/middlewared/middlewared/plugins/datastore/connection.py",
   "src/middlewared/middlewared/plugins/datastore/read.py",
   "src/middlewared/middlewared/plugins/datastore/util.py",
-  "src/middlewared/middlewared/plugins/etc.py",
   "src/middlewared/middlewared/plugins/docker/backup.py",
+  "src/middlewared/middlewared/plugins/docker/update.py",
+  "src/middlewared/middlewared/plugins/etc.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_k8s_backups.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_utils.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/migrate.py",
@@ -37,6 +45,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/yaml.py",
   "src/middlewared/middlewared/plugins/nfs.py",
   "src/middlewared/middlewared/plugins/system_general/update.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/apps/test_normalize_gpu_options.py",
   "src/middlewared_docs/requirements.txt",
 ]
 
@@ -178,11 +187,11 @@ baseline_commit = "33371eb2d982baa12723d50c57a04cedc3268de0"
 modified_paths = ["debian/control", "debian/truenas-ipaclient.install", "fetch.sh"]
 
 [truenas_samba]
-# The shipped source needs explicit TI-RPC build dependencies on Debian 13.
+# Upstream Debian 13 recipe at the exact manifest source revision.
 repo = "https://github.com/truenas/samba"
-branch = "release/25.04.2.6"
-commit = "6bd4f0513f4c108e6437950eb9b7995dc45b317d"
-baseline_commit = "6bd4f0513f4c108e6437950eb9b7995dc45b317d"
+branch = "bd4a2f50794cf76644f504becd395408cd86a156"
+commit = "bd4a2f50794cf76644f504becd395408cd86a156"
+baseline_commit = "bd4a2f50794cf76644f504becd395408cd86a156"
 modified_paths = []
 
 [kernel]
