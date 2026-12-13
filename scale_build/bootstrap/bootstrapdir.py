@@ -202,6 +202,7 @@ class PackageBootstrapDir(RootfsBootstrapDir):
 
     def after_extra_packages_installation_steps(self):
         if self.installed_packages_in_cache_changed:
+            self.mark_package_output_invalid()
             existing = os.path.isdir(PKG_DIR) and any(
                 name.endswith(('.deb', '.udeb')) for name in os.listdir(PKG_DIR)
             )

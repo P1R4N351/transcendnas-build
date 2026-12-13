@@ -11,7 +11,7 @@ import unittest
 
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from scale_build.bootstrap import bootstrapdir
 from scale_build.bootstrap import cache as cache_module
@@ -68,6 +68,7 @@ class TestBootstrapCacheReuse(unittest.TestCase):
                 self.assertFalse(cache.mirror_cache_intact)
             self.assertFalse(cache.installed_packages_in_cache_changed)
             self.assertTrue(Path(cache.saved_packages_file_path).exists())
+            self.assertFalse(Path(cache.package_output_invalid_file_path).exists())
 
             # A failed repository refresh starts a new process without a
             # replacement cache; it still needs the old package inventory.
@@ -86,6 +87,7 @@ class TestBootstrapCacheReuse(unittest.TestCase):
             self.assertTrue(cache.installed_packages_in_cache_changed)
             self.assertFalse(Path(cache.cache_file_path).exists())
             self.assertTrue(Path(cache.saved_packages_file_path).exists())
+            self.assertTrue(Path(cache.package_output_invalid_file_path).exists())
 
     def test_failed_repository_hash_does_not_replace_saved_inventory(self):
         with tempfile.TemporaryDirectory() as root:
@@ -118,11 +120,18 @@ class TestBootstrapCacheReuse(unittest.TestCase):
             ):
                 self.assertFalse(cache.mirror_cache_intact)
             self.assertTrue(cache.installed_packages_in_cache_changed)
+            self.assertTrue(Path(cache.package_output_invalid_file_path).exists())
+
+            # The safety state survives a failed bootstrap and a new process.
+            retry = _Cache(root, {'base': {'version': '1'}})
+            self.assertFalse(retry.mirror_cache_intact)
+            self.assertTrue(retry.installed_packages_in_cache_changed)
 
     def test_package_cache_reset_requires_explicit_override(self):
         with tempfile.TemporaryDirectory() as root:
             Path(root, 'completed.deb').touch()
-            cache = SimpleNamespace(installed_packages_in_cache_changed=True)
+            cache = SimpleNamespace(installed_packages_in_cache_changed=True,
+                                    mark_package_output_invalid=Mock())
             with (
                 patch.object(bootstrapdir, 'PKG_DIR', root),
                 patch.object(bootstrapdir, 'clean_packages') as clean,
@@ -131,9 +140,24 @@ class TestBootstrapCacheReuse(unittest.TestCase):
                 with self.assertRaisesRegex(CallError, 'verified VM snapshot'):
                     bootstrapdir.PackageBootstrapDir.after_extra_packages_installation_steps(cache)
                 clean.assert_not_called()
+                cache.mark_package_output_invalid.assert_called_once_with()
                 with patch.dict(os.environ, {'GENASIS_ALLOW_PACKAGE_CACHE_RESET': '1'}):
                     bootstrapdir.PackageBootstrapDir.after_extra_packages_installation_steps(cache)
                 clean.assert_called_once_with()
+
+    def test_failed_package_cleanup_keeps_retry_marker(self):
+        with tempfile.TemporaryDirectory() as root:
+            cache = self.make_cache(root, {'base': {'version': '1'}})
+            cache.mark_package_output_invalid()
+            Path(root, 'completed.deb').touch()
+            with (
+                patch.object(bootstrapdir, 'PKG_DIR', root),
+                patch.object(bootstrapdir, 'clean_packages', side_effect=OSError('cleanup failed')),
+                patch.dict(os.environ, {'GENASIS_ALLOW_PACKAGE_CACHE_RESET': '1'}),
+            ):
+                with self.assertRaisesRegex(OSError, 'cleanup failed'):
+                    bootstrapdir.PackageBootstrapDir.after_extra_packages_installation_steps(cache)
+            self.assertTrue(Path(cache.package_output_invalid_file_path).exists())
 
 
 if __name__ == '__main__':

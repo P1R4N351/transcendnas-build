@@ -10,7 +10,7 @@ from scale_build.utils.reference_files import compare_reference_files
 from scale_build.utils.run import run
 from scale_build.exceptions import CallError
 
-from .hash import get_all_repo_hash
+from .hash import atomic_write_text, get_all_repo_hash
 
 
 class CacheMixin:
@@ -22,6 +22,18 @@ class CacheMixin:
     @property
     def cache_file_path(self):
         return os.path.join(CACHE_DIR, self.cache_filename)
+
+    @property
+    def package_output_invalid_file_path(self):
+        return f'{self.cache_file_path}.package-output-invalid'
+
+    def mark_package_output_invalid(self):
+        os.makedirs(os.path.dirname(self.package_output_invalid_file_path), exist_ok=True)
+        atomic_write_text(self.package_output_invalid_file_path, 'cleanup required\n')
+
+    def clear_package_output_invalid(self):
+        if os.path.exists(self.package_output_invalid_file_path):
+            os.unlink(self.package_output_invalid_file_path)
 
     @property
     def cache_exists(self):
@@ -49,6 +61,8 @@ class CacheMixin:
         run(['mksquashfs', self.chroot_basedir, self.cache_file_path])
         self.update_saved_packages_list(installed_packages)
         self.update_mirror_cache(mirror_hash)
+        # The package bootstrap has completed its cleanup before this point.
+        self.clear_package_output_invalid()
 
     @property
     def mirror_cache_intact(self):
@@ -56,7 +70,7 @@ class CacheMixin:
         # Release change alone does not mean built packages changed.
         self._previous_installed_packages = self.installed_packages_in_cache
         self._reference_files_changed = False
-        intact = True
+        intact = not os.path.exists(self.package_output_invalid_file_path)
         if not self.cache_exists:
             # No hash file? Lets remove to be safe
             intact = False
@@ -87,6 +101,9 @@ class CacheMixin:
             finally:
                 shutil.rmtree(self.chroot_basedir, ignore_errors=True)
 
+        if self._reference_files_changed:
+            # This must survive removal of the squashfs and a failed rebuild.
+            self.mark_package_output_invalid()
         if not intact:
             self.remove_cache()
 
@@ -98,7 +115,11 @@ class CacheMixin:
             self._previous_installed_packages
             if hasattr(self, '_previous_installed_packages') else self.installed_packages_in_cache
         )
-        return getattr(self, '_reference_files_changed', False) or previous != self.get_packages()
+        return (
+            os.path.exists(self.package_output_invalid_file_path)
+            or getattr(self, '_reference_files_changed', False)
+            or previous != self.get_packages()
+        )
 
     def restore_cache(self, chroot_basedir):
         run(['unsquashfs', '-f', '-d', chroot_basedir, self.cache_file_path])

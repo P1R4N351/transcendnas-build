@@ -13,8 +13,9 @@ import tempfile
 import urllib.parse
 
 from scale_build.utils.manifest import get_apt_repos
+from scale_build.utils.apt_keyring import keyring_filename
 from scale_build.utils.run import run
-from scale_build.utils.paths import CACHE_DIR, HASH_DIR
+from scale_build.utils.paths import BUILDER_DIR, CACHE_DIR, HASH_DIR
 
 from .utils import get_apt_preferences
 
@@ -49,6 +50,17 @@ def get_all_repo_hash():
 
     for repo_config in apt_repos['additional']:
         all_repo_hash += get_repo_hash(repo_config['url'], repo_config['distribution'])
+
+    # Release metadata can stay unchanged while a repository key changes.
+    # Include both the source material and its destination in cache identity.
+    key_identity = []
+    for repo_config in (apt_repos, *apt_repos['additional']):
+        key = repo_config.get('key') or apt_repos['key']
+        source = key if os.path.isabs(key) else os.path.join(BUILDER_DIR, key)
+        with open(source, 'rb') as stream:
+            key_digest = hashlib.sha256(stream.read()).hexdigest()
+        key_identity.append((os.path.normpath(key), keyring_filename(key, apt_repos), key_digest))
+    all_repo_hash += hashlib.sha256(json.dumps(key_identity).encode()).hexdigest()
 
     all_repo_hash += hashlib.sha256(get_apt_preferences().encode()).hexdigest()
 

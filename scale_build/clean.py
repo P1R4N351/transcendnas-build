@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import logging
 import os
 import shutil
@@ -19,10 +24,11 @@ def clean_packages():
     for path in (HASH_DIR, PKG_DIR):
         try:
             shutil.rmtree(path)
-        except OSError:
-            continue
-        else:
-            os.makedirs(path)
+        except FileNotFoundError:
+            pass
+        # Other cleanup failures must stop the build. Otherwise a retry could
+        # accept stale package output after its invalidation marker is cleared.
+        os.makedirs(path, exist_ok=True)
 
 
 def complete_cleanup():

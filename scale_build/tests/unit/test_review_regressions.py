@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from scale_build import extensions
+from scale_build.bootstrap import hash as hash_module
 from scale_build.exceptions import CallError
 from scale_build.image import update
 from scale_build.utils.apt_keyring import keyring_filename
@@ -37,6 +38,47 @@ class TestAptKeyrings(unittest.TestCase):
         self.assertIn(f'/etc/apt/keyrings/{archive}', sources[0])
         self.assertIn(f'/etc/apt/keyrings/{vendor}', sources[1])
         self.assertIn(f'/etc/apt/keyrings/{archive}', sources[2])
+
+    def test_generated_name_cannot_collide_with_another_key_basename(self):
+        repos = {
+            'key': 'a/archive.gpg',
+            'additional': [
+                {'key': 'b/archive.gpg'},
+                {'key': 'c/archive-62c20ef2018c.gpg'},
+            ],
+        }
+        keys = [repos['key'], *(repo['key'] for repo in repos['additional'])]
+        self.assertEqual(len({keyring_filename(key, repos) for key in keys}), len(keys))
+        self.assertEqual(keyring_filename(keys[0], repos), keyring_filename('a/../a/archive.gpg', repos))
+
+    def test_key_content_and_path_change_bootstrap_cache_identity(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.mkdir(os.path.join(root, 'keys'))
+            first = os.path.join(root, 'keys', 'first.gpg')
+            second = os.path.join(root, 'keys', 'second.gpg')
+            with open(first, 'wb') as stream:
+                stream.write(b'first key material')
+            repos = {
+                'key': 'keys/first.gpg', 'url': 'https://example.invalid/debian',
+                'distribution': 'trixie', 'additional': [
+                    {'key': '', 'url': 'https://example.invalid/extra', 'distribution': 'stable'},
+                ],
+            }
+            with (
+                patch.object(hash_module, 'BUILDER_DIR', root),
+                patch.object(hash_module, 'get_apt_repos', return_value=repos),
+                patch.object(hash_module, 'get_repo_hash', return_value='unchanged-release'),
+                patch.object(hash_module, 'get_apt_preferences', return_value='unchanged-preferences'),
+            ):
+                original = hash_module.get_all_repo_hash()
+                with open(first, 'wb') as stream:
+                    stream.write(b'updated key material')
+                content_changed = hash_module.get_all_repo_hash()
+                self.assertNotEqual(original, content_changed)
+                with open(second, 'wb') as stream:
+                    stream.write(b'updated key material')
+                repos['additional'][0]['key'] = 'keys/second.gpg'
+                self.assertNotEqual(hash_module.get_all_repo_hash(), content_changed)
 
 
 class TestExtensionCleanup(unittest.TestCase):
