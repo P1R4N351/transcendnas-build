@@ -628,7 +628,7 @@ sources:
     - "yarn install --immutable --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: c9d704befca6c4aa93b24e67766e1002d772401f
+  branch: 3e4674953fdb7e4baee21240a7baf4585a22cc3e
   secret_env: ["SENTRY_AUTH_TOKEN"]
 
 - name: sedutil
@@ -679,7 +679,7 @@ sources:
   branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: 9d3c7635f19741435d286c85cb65785ca0b4cbcf
+  branch: ded1f89638dceb827fe6ee34e59b36dcba3c4b65
   subdir: debian
   subpackages:
     - name: middlewared
