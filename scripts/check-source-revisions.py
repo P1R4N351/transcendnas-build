@@ -21,6 +21,7 @@ FORK_UPSTREAM = {
     'truenas': 'https://github.com/truenas/middleware',
     'truenas_webui': 'https://github.com/truenas/webui',
     'truenas_installer': 'https://github.com/truenas/truenas-installer',
+    'openzfs': 'https://github.com/truenas/zfs',
 }
 # Debian 13 supplies these components. Building the 25.04 Debian 12 forks
 # would replace Trixie's Python, OpenSSL, and util-linux with older binaries.

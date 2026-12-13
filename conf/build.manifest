@@ -381,9 +381,9 @@ sources:
   repo: https://github.com/truenas/nfs4xdr-acl-tools
   branch: release/25.04.2.6
 - name: openzfs
-  repo: https://github.com/truenas/zfs
+  repo: https://github.com/openzfs/zfs
   batch_priority: 0
-  branch: release/25.10.8
+  branch: zfs-2.4.5
   env:
     KVERS: "$(shell apt info linux-headers-truenas-production-amd64 | awk '/Source:/ { print $$2}' | sed 's/linux-//')"
     KSRC: "/usr/src/linux-headers-truenas-production-amd64"
