@@ -199,6 +199,8 @@ base-packages:
   install_recommends: true
 - name: scstadmin
   install_recommends: true
+- name: smartmontools
+  install_recommends: true
 - name: restic
   install_recommends: false
 
@@ -733,7 +735,7 @@ sources:
   branch: 66dd965b46b417eff8f543c5ed083f0b17396008
 - name: smartmontools
   repo: https://github.com/truenas/smartmontools
-  branch: release/25.04.2.6
+  branch: f884dc995f00b95b7b5813ce767c60712df45438
   debian_fork: true
   predepscmd:
     - "apt install -y wget xz-utils"
