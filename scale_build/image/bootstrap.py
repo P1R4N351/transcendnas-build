@@ -29,6 +29,12 @@ def setup_chroot_basedir(bootstrapdir_obj):
 
 
 def umount_tmpfs_and_clean_chroot_dir():
+    umount_chroot_basedir()
+    for path in (PACKAGE_PATH, os.path.join(CHROOT_BASEDIR, 'proc'),
+                 os.path.join(CHROOT_BASEDIR, 'sys/firmware/efi/efivars'),
+                 os.path.join(CHROOT_BASEDIR, 'sys')):
+        if os.path.ismount(path):
+            raise RuntimeError(f'Cannot remove mounted image directory: {path}')
     if os.path.exists(CHROOT_BASEDIR):
         shutil.rmtree(CHROOT_BASEDIR)
     run(['umount', '-f', TMPFS], check=False, log=False)
@@ -45,5 +51,4 @@ def umount_chroot_basedir():
 
 
 def clean_mounts():
-    umount_chroot_basedir()
     umount_tmpfs_and_clean_chroot_dir()

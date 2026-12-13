@@ -145,9 +145,13 @@ class BootstrapDir(CacheMixin, HashMixin):
     def clean_mounts(self):
         for command in (
             ['umount', '-f', os.path.join(self.chroot_basedir, 'proc')],
+            ['umount', '-f', os.path.join(self.chroot_basedir, 'sys/firmware/efi/efivars')],
             ['umount', '-f', os.path.join(self.chroot_basedir, 'sys')],
         ):
             run(command, check=False, log=False)
+        for path in ('proc', 'sys/firmware/efi/efivars', 'sys'):
+            if os.path.ismount(os.path.join(self.chroot_basedir, path)):
+                raise RuntimeError(f'Cannot remove mounted bootstrap directory: {path}')
 
     def clean_setup(self):
         self.clean_mounts()
