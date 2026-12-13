@@ -565,7 +565,13 @@ sources:
   generate_version: false
   predepscmd:
     - "apt install -y pkg-config truenas-samba truenas-sssd"
-    - "sh -x fetch.sh"
+    # The wrapper fetch.sh resolves the release name at build time. Keep the
+    # inner FreeIPA source at the reviewed commit recorded for this recipe.
+    - "git clone -b release-4-12-4 https://github.com/freeipa/freeipa freeipa.src"
+    - "git -C freeipa.src fetch origin f2fc367fb00193a8ca8a1f22786fccd6b0024dac"
+    - "git -C freeipa.src checkout --detach f2fc367fb00193a8ca8a1f22786fccd6b0024dac"
+    - "cp -r freeipa.src/* ./"
+    - "rm -rf freeipa.src fetch.sh"
   explicit_deps:
     - openzfs
     - truenas_samba
