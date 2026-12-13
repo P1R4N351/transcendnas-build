@@ -160,6 +160,14 @@ commit = "02fe76bb8df5399f002fc2dc7c692a2aa579b98b"
 baseline_commit = "0b871a949b44423a6e9617da1b8d6734650a0ac6"
 changed_paths_sha256 = "fd7c9ab2f827e213e3410fd0d4c8c7504178c594b45982f175ea0f0127110156"
 
+[truenas_ipaclient]
+# Upstream removed the retired python3-nose build dependency for Trixie.
+repo = "https://github.com/truenas/freeipa"
+branch = "9893d18d4d13640e2cad70ff11b61b3c59b10293"
+commit = "9893d18d4d13640e2cad70ff11b61b3c59b10293"
+baseline_commit = "33371eb2d982baa12723d50c57a04cedc3268de0"
+modified_paths = ["debian/control", "fetch.sh"]
+
 [kernel]
 repo = "https://github.com/truenas/linux"
 branch = "release/25.10.8"

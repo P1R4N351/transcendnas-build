@@ -449,7 +449,7 @@ sources:
     - truenas_samba
 - name: truenas_ipaclient
   repo: https://github.com/truenas/freeipa
-  branch: release/25.04.2.6
+  branch: 9893d18d4d13640e2cad70ff11b61b3c59b10293
   generate_version: false
   predepscmd:
     - "apt install -y pkg-config truenas-samba truenas-sssd"

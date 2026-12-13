@@ -79,7 +79,7 @@ middleware = check_commit('truenas')
 webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
 check_commit('nfs4xdr_acl_tools')
-for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'truenas_binaries', 'grub2'):
+for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'truenas_binaries', 'grub2', 'truenas_ipaclient'):
     check_commit(package)
 check_commit('python_truenas_requirements')
 check_upstream_patch('apps_validation', '8cabb62af2039079b2306940bf7d37c837e29b71')
