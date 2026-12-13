@@ -531,7 +531,8 @@ sources:
   branch: release/25.04.2.6
 - name: python_truenas_requirements
   repo: https://github.com/truenas/python-truenas-requirements
-  branch: release/25.04.2.6
+  # Upstream Debian 13 dependency set from the 26.0.0-RC.1 source.
+  branch: 02fe76bb8df5399f002fc2dc7c692a2aa579b98b
 - name: licenselib
   repo: https://github.com/truenas/licenselib
   branch: release/25.04.2.6
@@ -570,7 +571,7 @@ sources:
   branch: release/25.04.2.6
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: custom/25.04-remove-k8s-migration
+  branch: nc/26-1-trixie-compat
   subdir: debian
   subpackages:
     - name: middlewared

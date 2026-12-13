@@ -5,6 +5,7 @@
 
 """Check the pinned source and required configuration surfaces before package builds."""
 
+import hashlib
 import sqlite3
 import subprocess
 import tomllib
@@ -46,14 +47,19 @@ def check_commit(name: str) -> Path:
         check=False,
     )
     if ancestor.returncode:
-        raise SystemExit(f'{name}: official 25.04.2.6 commit is not an ancestor')
+        raise SystemExit(f'{name}: locked baseline is not an ancestor')
     changed = set(subprocess.check_output(
         ['git', '-C', str(source), 'diff', '--name-only', baseline, actual],
         text=True,
     ).splitlines())
-    expected_paths = set(LOCK[name]['modified_paths'])
-    if changed != expected_paths:
-        raise SystemExit(f'{name}: fork changes differ from source lock: {sorted(changed ^ expected_paths)}')
+    if 'modified_paths' in LOCK[name]:
+        expected_paths = set(LOCK[name]['modified_paths'])
+        if changed != expected_paths:
+            raise SystemExit(f'{name}: source changes differ from lock: {sorted(changed ^ expected_paths)}')
+    else:
+        digest = hashlib.sha256(('\n'.join(sorted(changed)) + '\n').encode()).hexdigest()
+        if digest != LOCK[name]['changed_paths_sha256']:
+            raise SystemExit(f'{name}: source change paths differ from lock')
     return source
 
 
@@ -75,11 +81,19 @@ installer = check_commit('truenas_installer')
 check_commit('nfs4xdr_acl_tools')
 for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'truenas_binaries', 'grub2'):
     check_commit(package)
+check_commit('python_truenas_requirements')
 check_upstream_patch('apps_validation', '8cabb62af2039079b2306940bf7d37c837e29b71')
 check_upstream_patch('truenas_samba', 'c4500c3621d74222e5846b337e89ab8f63221656')
 check_upstream_patch('truenas_samba', '5f36b9b3c0ac253f790cc8ee20aa867c102c55d5')
 check_manifest('kernel')
 check_manifest('openzfs')
+
+python_requirements = (ROOT / 'sources/python_truenas_requirements/debian/control').read_text()
+if 'python3-urllib3 (<< 1.27)' in python_requirements:
+    raise SystemExit('Trixie preflight: Python requirements still constrain urllib3 below Debian 13')
+etc_renderer = (middleware / 'src/middlewared/middlewared/plugins/etc.py').read_text()
+if '\nimport imp\n' in etc_renderer:
+    raise SystemExit('Trixie preflight: middleware etc renderer still imports removed Python imp module')
 
 kernel_source = ROOT / 'sources/kernel/Makefile'
 kernel_makefile = kernel_source.read_text()
