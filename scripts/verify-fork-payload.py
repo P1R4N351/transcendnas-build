@@ -122,13 +122,17 @@ if f"Version:       {LOCK['openzfs']['version']}\n" not in openzfs_meta:
 seed = middleware / 'src/middlewared/middlewared/alembic/initial.sql'
 db = sqlite3.connect(':memory:')
 db.executescript(seed.read_text())
+if db.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
+    raise SystemExit('Factory database failed SQLite integrity check')
+if db.execute('SELECT version_num FROM alembic_version').fetchone()[0] != '9fbe2e3c32b6':
+    raise SystemExit('Factory database is not at the supported migration head')
 ssh = db.execute('SELECT ssh_options FROM services_ssh').fetchone()[0]
 nfs = db.execute('''
-    SELECT nfs_srv_allow_nonroot, nfs_srv_v4, nfs_srv_mountd_port,
+    SELECT nfs_srv_allow_nonroot, nfs_srv_protocols, nfs_srv_mountd_port,
            nfs_srv_rpcstatd_port, nfs_srv_rpclockd_port, nfs_srv_mountd_log
     FROM services_nfs
 ''').fetchone()
-if ssh != '' or nfs != (1, 1, 892, 662, 4045, 'False'):
+if ssh != '' or nfs != (1, '["NFSV3", "NFSV4"]', 892, 662, 4045, 0):
     raise SystemExit(f'Unexpected factory SSH/NFS defaults: {ssh!r}, {nfs!r}')
 
 nfs_model = (middleware / 'src/middlewared/middlewared/plugins/nfs.py').read_text()
@@ -164,7 +168,7 @@ db.executescript(installation_sql('', optimize_for_nextcloud=True))
 if db.execute('SELECT ssh_options FROM services_ssh').fetchone()[0] != 'StrictModes no':
     raise SystemExit('Opt-in Nextcloud profile did not set SSH StrictModes')
 if db.execute('''
-    SELECT nfs_srv_allow_nonroot, nfs_srv_v4, nfs_srv_mountd_port,
+    SELECT nfs_srv_allow_nonroot, nfs_srv_protocols, nfs_srv_mountd_port,
            nfs_srv_rpcstatd_port, nfs_srv_rpclockd_port, nfs_srv_mountd_log
     FROM services_nfs
 ''').fetchone() != nfs:
