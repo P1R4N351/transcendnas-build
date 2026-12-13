@@ -454,7 +454,7 @@ sources:
   branch: 9893d18d4d13640e2cad70ff11b61b3c59b10293
   generate_version: false
   predepscmd:
-    - "apt install -y pkg-config truenas-samba truenas-sssd"
+    - "apt install -y pkg-config systemd-dev truenas-samba truenas-sssd"
     - "sh -x fetch.sh"
   explicit_deps:
     - openzfs
