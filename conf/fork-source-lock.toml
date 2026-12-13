@@ -4,9 +4,10 @@
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 
 [truenas]
+# Backport: truenas/middleware@731527da2d818d60184e497a4ba35667707b84d9 (NAS-141845).
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "custom/25.04-remove-k8s-migration"
-commit = "85eb2e89280df89d3138506a7e281394b3865e0e"
+branch = "backport/26.2-nas-141845"
+commit = "7a0f7b6bf3f9413ff7f1355552f28cbe6f70eb62"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/alembic/initial.sql",
@@ -26,7 +27,10 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/trigger_migration.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/utils.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/yaml.py",
+  "src/middlewared/middlewared/plugins/mail.py",
+  "src/middlewared/middlewared/plugins/mail_envelope.py",
   "src/middlewared/middlewared/plugins/nfs.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/test_mail_envelope.py",
   "src/middlewared/middlewared/plugins/system_general/update.py",
 ]
 
