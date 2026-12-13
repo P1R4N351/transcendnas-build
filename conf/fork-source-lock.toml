@@ -6,7 +6,7 @@
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
 branch = "nc/26-1-trixie-compat"
-commit = "1334d49ffff33e36c3812ea94b79685f445ed1af"
+commit = "653c8ea42a718bb363e5f16cb49813876985a3a8"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/alembic/initial.sql",
@@ -162,12 +162,12 @@ baseline_commit = "0b871a949b44423a6e9617da1b8d6734650a0ac6"
 changed_paths_sha256 = "fd7c9ab2f827e213e3410fd0d4c8c7504178c594b45982f175ea0f0127110156"
 
 [truenas_ipaclient]
-# Upstream removed the retired python3-nose build dependency for Trixie.
-repo = "https://github.com/truenas/freeipa"
-branch = "9893d18d4d13640e2cad70ff11b61b3c59b10293"
-commit = "9893d18d4d13640e2cad70ff11b61b3c59b10293"
+# The fork adapts FreeIPA packaging to Debian 13.
+repo = "https://github.com/pi0n00r/truenas-freeipa"
+branch = "nc/26-1-trixie-compat"
+commit = "1f3c0b32276c899e188793445476937b0952501f"
 baseline_commit = "33371eb2d982baa12723d50c57a04cedc3268de0"
-modified_paths = ["debian/control", "fetch.sh"]
+modified_paths = ["debian/control", "debian/truenas-ipaclient.install", "fetch.sh"]
 
 [truenas_samba]
 # The shipped source needs explicit TI-RPC build dependencies on Debian 13.
