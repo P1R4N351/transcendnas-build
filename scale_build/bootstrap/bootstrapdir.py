@@ -9,8 +9,9 @@ import shutil
 import tempfile
 
 from scale_build.clean import clean_packages
+from scale_build.exceptions import CallError
 from scale_build.utils.manifest import get_manifest, get_apt_repos
-from scale_build.utils.paths import BUILDER_DIR, CHROOT_BASEDIR, REFERENCE_FILES, REFERENCE_FILES_DIR
+from scale_build.utils.paths import BUILDER_DIR, CHROOT_BASEDIR, PKG_DIR, REFERENCE_FILES, REFERENCE_FILES_DIR
 from scale_build.utils.run import run
 
 from .cache import CacheMixin
@@ -200,6 +201,14 @@ class PackageBootstrapDir(RootfsBootstrapDir):
 
     def after_extra_packages_installation_steps(self):
         if self.installed_packages_in_cache_changed:
+            existing = os.path.isdir(PKG_DIR) and any(
+                name.endswith(('.deb', '.udeb')) for name in os.listdir(PKG_DIR)
+            )
+            if existing and os.environ.get('GENASIS_ALLOW_PACKAGE_CACHE_RESET') != '1':
+                raise CallError(
+                    'Base package inventory changed; preserve a verified VM snapshot before setting '
+                    'GENASIS_ALLOW_PACKAGE_CACHE_RESET=1 to discard existing package output'
+                )
             clean_packages()
 
 

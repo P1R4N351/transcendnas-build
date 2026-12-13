@@ -1,3 +1,7 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 import os
 import shutil
 
@@ -44,21 +48,27 @@ class CacheMixin:
 
     @property
     def mirror_cache_intact(self):
+        # Keep the old package inventory before remove_cache() deletes it. A
+        # repository Release change alone does not mean built packages changed.
+        self._previous_installed_packages = self.installed_packages_in_cache
+        self._reference_files_changed = False
         intact = True
         if not self.cache_exists:
             # No hash file? Lets remove to be safe
             intact = False
             self.logger.debug('Cache does not exist')
+        else:
+            if get_all_repo_hash() != self.get_mirror_cache():
+                self.logger.debug('Upstream repo changed! Removing squashfs cache to re-create.')
+                intact = False
 
-        elif get_all_repo_hash() != self.get_mirror_cache():
-            self.logger.debug('Upstream repo changed! Removing squashfs cache to re-create.')
-            intact = False
-
-        if intact:
+            # Reference files can change at the same time as a repository. Check
+            # both before deciding whether previous package output is reusable.
             self.restore_cache(self.chroot_basedir)
             for reference_file, diff in compare_reference_files(cut_nonexistent_user_group_membership=True):
                 if diff:
                     intact = False
+                    self._reference_files_changed = True
                     self.logger.debug(
                         'Reference file %r changed, removing squashfs cache to re-create with it '
                         'having following diff:\n%s',
@@ -76,7 +86,11 @@ class CacheMixin:
 
     @property
     def installed_packages_in_cache_changed(self):
-        return self.installed_packages_in_cache != self.get_packages()
+        previous = (
+            self._previous_installed_packages
+            if hasattr(self, '_previous_installed_packages') else self.installed_packages_in_cache
+        )
+        return getattr(self, '_reference_files_changed', False) or previous != self.get_packages()
 
     def restore_cache(self, chroot_basedir):
         run(['unsquashfs', '-f', '-d', chroot_basedir, self.cache_file_path])
