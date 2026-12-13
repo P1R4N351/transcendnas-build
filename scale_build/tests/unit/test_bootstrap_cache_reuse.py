@@ -67,7 +67,37 @@ class TestBootstrapCacheReuse(unittest.TestCase):
             ):
                 self.assertFalse(cache.mirror_cache_intact)
             self.assertFalse(cache.installed_packages_in_cache_changed)
-            self.assertFalse(Path(cache.saved_packages_file_path).exists())
+            self.assertTrue(Path(cache.saved_packages_file_path).exists())
+
+            # A failed repository refresh starts a new process without a
+            # replacement cache; it still needs the old package inventory.
+            retry = _Cache(root, {'base': {'version': '1'}})
+            self.assertFalse(retry.mirror_cache_intact)
+            self.assertFalse(retry.installed_packages_in_cache_changed)
+
+    def test_corrupt_cache_rebuilds_without_reusing_package_output(self):
+        with tempfile.TemporaryDirectory() as root:
+            cache = self.make_cache(root, {'base': {'version': '1'}})
+            with (
+                patch.object(cache_module, 'get_all_repo_hash', return_value='old'),
+                patch.object(cache, 'restore_cache', side_effect=CallError('corrupt squashfs')),
+            ):
+                self.assertFalse(cache.mirror_cache_intact)
+            self.assertTrue(cache.installed_packages_in_cache_changed)
+            self.assertFalse(Path(cache.cache_file_path).exists())
+            self.assertTrue(Path(cache.saved_packages_file_path).exists())
+
+    def test_failed_repository_hash_does_not_replace_saved_inventory(self):
+        with tempfile.TemporaryDirectory() as root:
+            cache = self.make_cache(root, {'base': {'version': '2'}})
+            with (
+                patch.object(cache_module, 'run') as run,
+                patch.object(cache_module, 'get_all_repo_hash', side_effect=CallError('repository unavailable')),
+            ):
+                with self.assertRaisesRegex(CallError, 'repository unavailable'):
+                    cache.save_build_cache({'base': {'version': '2'}})
+                run.assert_not_called()
+            self.assertEqual(cache.installed_packages_in_cache, {'base': {'version': '1'}})
 
     def test_changed_package_inventory_requires_rebuild(self):
         with tempfile.TemporaryDirectory() as root:

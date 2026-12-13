@@ -10,6 +10,7 @@ import tempfile
 
 from scale_build.clean import clean_packages
 from scale_build.exceptions import CallError
+from scale_build.utils.apt_keyring import keyring_filename
 from scale_build.utils.manifest import get_manifest, get_apt_repos
 from scale_build.utils.paths import BUILDER_DIR, CHROOT_BASEDIR, PKG_DIR, REFERENCE_FILES, REFERENCE_FILES_DIR
 from scale_build.utils.run import run
@@ -82,7 +83,7 @@ class BootstrapDir(CacheMixin, HashMixin):
 
         # Keep each repository bound to the key declared in the manifest.
         archive_key = apt_repos['key']
-        archive_key_name = os.path.basename(archive_key)
+        archive_key_name = keyring_filename(archive_key, apt_repos)
         materialize_keyring(archive_key, os.path.join(keyring_dir, archive_key_name))
 
         # Build sources.list with signed-by directives
@@ -95,8 +96,8 @@ class BootstrapDir(CacheMixin, HashMixin):
         # Add additional repos
         for repo in apt_repos['additional']:
             self.logger.debug('Adding additional repo: %r', repo['url'])
-            key = repo.get('key', archive_key)
-            key_name = os.path.basename(key)
+            key = repo.get('key') or archive_key
+            key_name = keyring_filename(key, apt_repos)
             key_path = os.path.join(keyring_dir, key_name)
             if not os.path.exists(key_path):
                 materialize_keyring(key, key_path)

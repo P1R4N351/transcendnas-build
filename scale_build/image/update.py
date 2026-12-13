@@ -13,6 +13,7 @@ import tempfile
 
 from scale_build.config import SIGNING_KEY, SIGNING_PASSWORD
 from scale_build.extensions import build_extensions as do_build_extensions
+from scale_build.utils.apt_keyring import keyring_filename
 from scale_build.utils.manifest import get_manifest, get_apt_repos
 from scale_build.utils.run import run
 from scale_build.utils.paths import CHROOT_BASEDIR, RELEASE_DIR, UPDATE_DIR
@@ -143,13 +144,13 @@ def install_rootfs_packages_impl():
 def get_apt_sources():
     # We want the final sources.list to be in the rootfs image
     apt_repos = get_apt_repos(check_custom=False)
-    archive_key = os.path.basename(apt_repos['key'])
+    archive_key = keyring_filename(apt_repos['key'], apt_repos)
     apt_sources = [
         f'deb [signed-by=/etc/apt/keyrings/{archive_key}] '
         f'{apt_repos["url"]} {apt_repos["distribution"]} {apt_repos["components"]}'
     ]
     for repo in apt_repos['additional']:
-        key = os.path.basename(repo.get('key') or apt_repos['key'])
+        key = keyring_filename(repo.get('key') or apt_repos['key'], apt_repos)
         apt_sources.append(
             f'deb [signed-by=/etc/apt/keyrings/{key}] '
             f'{repo["url"]} {repo["distribution"]} {repo["component"]}'

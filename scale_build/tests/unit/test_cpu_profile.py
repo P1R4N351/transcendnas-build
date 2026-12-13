@@ -4,6 +4,7 @@
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 
 import os
+import shutil
 import tempfile
 import unittest
 
@@ -37,6 +38,52 @@ class TestCpuProfile(unittest.TestCase):
             ):
                 with self.assertRaisesRegex(CallError, 'Build epoch changed'):
                     epoch.check_epoch()
+
+    def test_failed_profile_cleanup_keeps_old_epoch_marker(self):
+        with tempfile.TemporaryDirectory() as root:
+            tmp = os.path.join(root, 'tmp')
+            os.mkdir(tmp)
+            epoch_path = os.path.join(tmp, '.buildEpoch')
+            with open(epoch_path, 'w') as stream:
+                stream.write('14')
+            with (
+                patch.object(epoch, 'TMP_DIR', tmp),
+                patch.object(epoch, 'EPOCH_PATH', epoch_path),
+                patch.object(epoch, 'LOG_DIR', os.path.join(root, 'logs')),
+                patch.object(epoch, 'SOURCES_DIR', os.path.join(root, 'sources')),
+                patch.object(epoch, 'CPU_PROFILE', 'x86-64-v3'),
+                patch.object(epoch, 'get_manifest', return_value={'build-epoch': 14}),
+                patch.object(epoch, 'FORCE_CLEANUP_WITH_EPOCH_CHANGE', True),
+                patch.object(epoch, 'complete_cleanup'),
+                patch.object(epoch, 'setup_dirs') as setup,
+            ):
+                with self.assertRaisesRegex(CallError, 'cleanup incomplete'):
+                    epoch.check_epoch()
+                setup.assert_not_called()
+                with open(epoch_path) as stream:
+                    self.assertEqual(stream.read(), '14')
+
+    def test_successful_profile_cleanup_records_new_marker(self):
+        with tempfile.TemporaryDirectory() as root:
+            tmp = os.path.join(root, 'tmp')
+            os.mkdir(tmp)
+            epoch_path = os.path.join(tmp, '.buildEpoch')
+            with open(epoch_path, 'w') as stream:
+                stream.write('14')
+            with (
+                patch.object(epoch, 'TMP_DIR', tmp),
+                patch.object(epoch, 'EPOCH_PATH', epoch_path),
+                patch.object(epoch, 'LOG_DIR', os.path.join(root, 'logs')),
+                patch.object(epoch, 'SOURCES_DIR', os.path.join(root, 'sources')),
+                patch.object(epoch, 'CPU_PROFILE', 'x86-64-v3'),
+                patch.object(epoch, 'get_manifest', return_value={'build-epoch': 14}),
+                patch.object(epoch, 'FORCE_CLEANUP_WITH_EPOCH_CHANGE', True),
+                patch.object(epoch, 'complete_cleanup', side_effect=lambda: shutil.rmtree(tmp)),
+                patch.object(epoch, 'setup_dirs', side_effect=lambda: os.mkdir(tmp)),
+            ):
+                epoch.check_epoch()
+                with open(epoch_path) as stream:
+                    self.assertEqual(stream.read(), '14:x86-64-v3')
 
 
 if __name__ == '__main__':

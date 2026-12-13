@@ -12,7 +12,7 @@ from .exceptions import CallError
 from .preflight import setup_dirs
 from .utils.cpu_profile import CPU_PROFILE
 from .utils.manifest import get_manifest
-from .utils.paths import PKG_DIR, TMP_DIR
+from .utils.paths import LOG_DIR, PKG_DIR, SOURCES_DIR, TMP_DIR
 
 
 logger = logging.getLogger(__name__)
@@ -35,9 +35,14 @@ def check_epoch():
             if epoch_num != current_epoch:
                 if FORCE_CLEANUP_WITH_EPOCH_CHANGE:
                     logger.warning('Build epoch changed! Removing temporary files and forcing clean build.')
-                    update_epoch(current_epoch)
                     complete_cleanup()
+                    remaining = [path for path in (LOG_DIR, SOURCES_DIR, TMP_DIR) if os.path.lexists(path)]
+                    if remaining:
+                        raise CallError(
+                            'Build cleanup incomplete; old package output may remain: ' + ', '.join(remaining)
+                        )
                     setup_dirs()
+                    update_epoch(current_epoch)
                 else:
                     raise CallError(
                         'Build epoch changed, either run "make clean" or set '

@@ -10,6 +10,7 @@ import tempfile
 
 import requests
 
+from .exceptions import CallError
 from .image.utils import run_in_chroot
 from .utils.kernel import get_kernel_version
 from .utils.manifest import get_manifest
@@ -65,20 +66,34 @@ class Extension:
 
         run(["unsquashfs", "-dest", self.chroot, self.base_image])
 
-        os.makedirs(os.path.join(self.chroot, "proc"), exist_ok=True)
-        run(["mount", "proc", os.path.join(self.chroot, "proc"), "-t", "proc"])
-        os.makedirs(os.path.join(self.chroot, "sys"), exist_ok=True)
-        run(["mount", "sysfs", os.path.join(self.chroot, "sys"), "-t", "sysfs"])
-        os.makedirs(os.path.join(self.chroot, "packages"), exist_ok=True)
-        run(["mount", "--bind", PKG_DIR, os.path.join(self.chroot, "packages")])
+        mounts = []
         try:
-            shutil.copyfile("/etc/resolv.conf", f"{self.chroot}/etc/resolv.conf")
+            for target, command in (
+                (os.path.join(self.chroot, "proc"), ["mount", "proc", os.path.join(self.chroot, "proc"), "-t", "proc"]),
+                (os.path.join(self.chroot, "sys"), ["mount", "sysfs", os.path.join(self.chroot, "sys"), "-t", "sysfs"]),
+                (os.path.join(self.chroot, "packages"), ["mount", "--bind", PKG_DIR, os.path.join(self.chroot, "packages")]),
+            ):
+                os.makedirs(target, exist_ok=True)
+                try:
+                    run(command)
+                except (CallError, OSError):
+                    if os.path.ismount(target):
+                        mounts.append(target)
+                    raise
+                mounts.append(target)
 
+            shutil.copyfile("/etc/resolv.conf", f"{self.chroot}/etc/resolv.conf")
             self.build_impl()
         finally:
-            run(["umount", os.path.join(self.chroot, "packages")])
-            run(["umount", os.path.join(self.chroot, "sys")])
-            run(["umount", os.path.join(self.chroot, "proc")])
+            failed = []
+            for target in reversed(mounts):
+                try:
+                    run(["umount", target])
+                except (CallError, OSError) as exc:
+                    logger.error('Cannot unmount extension path %s: %s', target, exc)
+                    failed.append(target)
+            if failed:
+                raise RuntimeError(f"Cannot unmount extension paths: {failed}")
 
         self.build_extension(name, dst_path)
 

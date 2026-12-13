@@ -1,9 +1,15 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import hashlib
 import json
 import logging
 import os
 import re
 import requests
+import tempfile
 import urllib.parse
 
 from scale_build.utils.manifest import get_apt_repos
@@ -17,6 +23,17 @@ logging.getLogger('urllib3').setLevel(logging.INFO)
 
 
 INSTALLED_PACKAGES_REGEX = re.compile(r'([^\t]+)\t([^\t]+)\t([\S]+)\n')
+
+
+def atomic_write_text(path, value):
+    fd, temporary_path = tempfile.mkstemp(prefix=f'.{os.path.basename(path)}.', dir=os.path.dirname(path))
+    try:
+        with os.fdopen(fd, 'w') as stream:
+            stream.write(value)
+        os.replace(temporary_path, path)
+    finally:
+        if os.path.exists(temporary_path):
+            os.unlink(temporary_path)
 
 
 def get_repo_hash(repo_url: str, distribution: str) -> str:
@@ -48,9 +65,8 @@ class HashMixin:
     def cache_hash_file_path(self):
         return os.path.join(CACHE_DIR, self.cache_hash_filename)
 
-    def update_mirror_cache(self):
-        with open(self.cache_hash_file_path, 'w') as f:
-            f.write(get_all_repo_hash())
+    def update_mirror_cache(self, mirror_hash=None):
+        atomic_write_text(self.cache_hash_file_path, mirror_hash or get_all_repo_hash())
 
     @property
     def saved_packages_file_path(self):
@@ -58,15 +74,14 @@ class HashMixin:
 
     @property
     def installed_packages_in_cache(self):
-        if self.cache_exists:
+        if os.path.exists(self.saved_packages_file_path):
             with open(self.saved_packages_file_path, 'r') as f:
                 return json.loads(f.read().strip())
         else:
             return None
 
     def update_saved_packages_list(self, installed_packages):
-        with open(self.saved_packages_file_path, 'w') as f:
-            f.write(json.dumps(installed_packages))
+        atomic_write_text(self.saved_packages_file_path, json.dumps(installed_packages))
 
     def get_packages(self):
         return {
