@@ -645,6 +645,12 @@ def main():
                             run_command(["chroot", root, "umount", "/boot/efi"])
             finally:
                 for cmd in reversed(undo):
+                    if cmd == ["umount", f"{root}/sys"]:
+                        # An EFI helper can mount efivarfs after the initial sysfs setup.
+                        # Remove that late submount before unmounting its sysfs parent.
+                        efivars = f"{root}/sys/firmware/efi/efivars"
+                        if os.path.ismount(efivars):
+                            run_command(["umount", efivars])
                     run_command(cmd)
 
                 run_command(["umount", root])
