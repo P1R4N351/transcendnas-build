@@ -77,14 +77,76 @@ modified_paths = [
 [nfs4xdr_acl_tools]
 # Upstream Trixie header fix: truenas/nfs4xdr-acl-tools@c03960eaa743354243cbdfc3da703e339afd2504.
 repo = "https://github.com/truenas/nfs4xdr-acl-tools"
-branch = "master"
-commit = "ae20c25544c7cd4ca9a3110a43a9be021f178b67"
+branch = "c03960eaa743354243cbdfc3da703e339afd2504"
+commit = "c03960eaa743354243cbdfc3da703e339afd2504"
 baseline_commit = "ee7b2d3389280ebc15e13cdb9e3889b732ecac96"
 modified_paths = [
   "libnfs4acl/nfs4_get_acl.c",
   "libnfs4acl/nfs4_set_acl.c",
   "m4/package_attrdev.m4",
   "nfs4xdr_setfacl/nfs4xdr_setfacl.c",
+]
+
+[py_libzfs]
+repo = "https://github.com/truenas/py-libzfs"
+branch = "0ce0c8be75ae4c8873824b3c6e8f0a1736cd673b"
+commit = "0ce0c8be75ae4c8873824b3c6e8f0a1736cd673b"
+baseline_commit = "81e902cb0429ca749c6d61236e7f0e44c97314f4"
+modified_paths = ["libzfs.pyx"]
+
+[py_cryptit]
+repo = "https://github.com/truenas/py-cryptit"
+branch = "fa08ad31dcbfa835d622214cd01d44eddef795e0"
+commit = "fa08ad31dcbfa835d622214cd01d44eddef795e0"
+baseline_commit = "5dfcfad0015121e8651fec4ff14429ba6323f7be"
+modified_paths = ["src/cryptit.c"]
+
+[py_sg3]
+repo = "https://github.com/truenas/py-sg3"
+branch = "66dd965b46b417eff8f543c5ed083f0b17396008"
+commit = "66dd965b46b417eff8f543c5ed083f0b17396008"
+baseline_commit = "4c2824c8523f6452d0831940473a99b69b637da8"
+modified_paths = ["setup.py"]
+
+[zectl]
+repo = "https://github.com/truenas/zectl"
+branch = "b36e0edaa186cb96b7856578592bdf90c4525b4c"
+commit = "b36e0edaa186cb96b7856578592bdf90c4525b4c"
+baseline_commit = "30c8358944a9554bf421d7419b323891c84ca833"
+modified_paths = [
+  "lib/libze/libze.c",
+  "lib/libze_plugin/libze_plugin_systemdboot.c",
+  "src/zectl_get.c",
+  "src/zectl_list.c",
+  "src/zectl_util.c",
+]
+
+[truenas_binaries]
+repo = "https://github.com/truenas/binaries"
+branch = "8f640fda5b10d5bcff636e79cf6c593f952eff6f"
+commit = "8f640fda5b10d5bcff636e79cf6c593f952eff6f"
+baseline_commit = "663fce2a662678127fc61a7eff09c914dd37c9a9"
+modified_paths = [
+  "files/usr/share/OVMF/OVMF_CODE.fd",
+  "files/usr/share/OVMF/OVMF_CODE.ms.fd",
+  "files/usr/share/OVMF/OVMF_CODE.secboot.fd",
+  "files/usr/share/OVMF/OVMF_VARS.fd",
+  "files/usr/share/OVMF/OVMF_VARS.ms.fd",
+]
+
+[grub2]
+# Debian 13 GRUB packaging and signed-shim version compatibility from upstream.
+repo = "https://github.com/truenas/grub2"
+branch = "61efa2e8619c92836f1834a01aee4a1a270490c9"
+commit = "61efa2e8619c92836f1834a01aee4a1a270490c9"
+baseline_commit = "d0d7a73e52711dc956a1c62ee59ed467e999b8aa"
+modified_paths = [
+  "LICENSE",
+  "README.md",
+  "changelog",
+  "pull.sh",
+  "sbat_truenas_entry.patch",
+  "truenas-mkrescue-install-signed-shim.patch",
 ]
 
 [kernel]

@@ -373,7 +373,7 @@ sources:
         - "make -j$(nproc) bindeb-pkg"
 - name: nfs4xdr_acl_tools
   repo: https://github.com/truenas/nfs4xdr-acl-tools
-  branch: master
+  branch: c03960eaa743354243cbdfc3da703e339afd2504
 - name: openzfs
   repo: https://github.com/truenas/zfs
   batch_priority: 0
@@ -431,6 +431,11 @@ sources:
   branch: release/25.04.2.6
   generate_version: false
   batch_priority: 0
+  deps_path: debian
+  # Exact upstream Trixie source and dependency fixes; both apply to the shipped source.
+  predepscmd:
+    - "git show --format= c4500c3621d74222e5846b337e89ab8f63221656 | git apply"
+    - "git show --format= 5f36b9b3c0ac253f790cc8ee20aa867c102c55d5 | git apply"
   explicit_deps:
     - openzfs
 - name: truenas_sssd
@@ -459,7 +464,7 @@ sources:
   generate_version: false
 - name: py_libzfs
   repo: https://github.com/truenas/py-libzfs
-  branch: release/25.04.2.6
+  branch: 0ce0c8be75ae4c8873824b3c6e8f0a1736cd673b
   explicit_deps:
     - openzfs
 - name: zettarepl
@@ -507,7 +512,7 @@ sources:
         - kernel-dbg
 - name: truenas_binaries
   repo: https://github.com/truenas/binaries
-  branch: release/25.04.2.6
+  branch: 8f640fda5b10d5bcff636e79cf6c593f952eff6f
 - name: truenas_webui
   repo: https://github.com/pi0n00r/truenas-webui
   predepscmd:
@@ -532,7 +537,7 @@ sources:
   branch: release/25.04.2.6
 - name: zectl
   repo: https://github.com/truenas/zectl
-  branch: release/25.04.2.6
+  branch: b36e0edaa186cb96b7856578592bdf90c4525b4c
   predepscmd:
     - "cp -a packaging/debian ."
   deps_path: packaging/debian
@@ -547,9 +552,13 @@ sources:
 - name: apps_validation
   repo: https://github.com/truenas/apps_validation
   branch: release/25.04.2.6
+  deps_path: debian
+  # Replace pkg_resources for Python 3.13 using the upstream commit, without importing unrelated catalog changes.
+  predepscmd:
+    - "git show --format= 8cabb62af2039079b2306940bf7d37c837e29b71 | git apply"
 - name: py_cryptit
   repo: https://github.com/truenas/py-cryptit
-  branch: release/25.04.2.6
+  branch: fa08ad31dcbfa835d622214cd01d44eddef795e0
 - name: py_sgio
   repo: https://github.com/truenas/py-sgio
   branch: release/25.04.2.6
@@ -584,7 +593,7 @@ sources:
   branch: release/25.04.2.6
 - name: grub2
   repo: https://github.com/truenas/grub2
-  branch: release/25.04.2.6
+  branch: 61efa2e8619c92836f1834a01aee4a1a270490c9
   debian_fork: true
   predepscmd:
     - "apt install -y wget xz-utils"
@@ -614,7 +623,7 @@ sources:
   generate_version: false
 - name: py_sg3
   repo: https://github.com/truenas/py-sg3
-  branch: release/25.04.2.6
+  branch: 66dd965b46b417eff8f543c5ed083f0b17396008
 - name: smartmontools
   repo: https://github.com/truenas/smartmontools
   branch: release/25.04.2.6
