@@ -55,6 +55,7 @@ from .utils import getmntinfo, get_pids  # noqa
 
 logger = logging.getLogger(__name__)
 
+BIOS_BOOT_PARTITION_GUID = "21686148-6449-6E6F-744E-656564454649"
 EFI_SYSTEM_PARTITION_GUID = "C12A7328-F81F-11D2-BA4B-00A0C93EC93B"
 
 RE_UNSQUASHFS_PROGRESS = re.compile(r"\[.+]\s+(?P<extracted>[0-9]+)/(?P<total>[0-9]+)\s+(?P<progress>[0-9]+)%")
@@ -592,7 +593,15 @@ def main():
                 write_progress(0.95, "Configuring FIPS")
                 run_command(["chroot", root, "/usr/bin/configure_fips"])
 
-                if old_root is None:
+                run_grub_install = old_root is None
+                if not run_grub_install:
+                    # Debian 13's GRUB modules must match the EFI binary loaded
+                    # from the existing boot partition after an in-place update.
+                    current_grub = run_command(["grub-install", "--version"]).stdout.strip().split()[-1]
+                    new_grub = run_command(["chroot", root, "grub-install", "--version"]).stdout.strip().split()[-1]
+                    run_grub_install = current_grub != new_grub
+
+                if run_grub_install:
                     write_progress(0.96, "Installing GRUB")
 
                     if os.path.exists("/sys/firmware/efi"):
@@ -609,13 +618,30 @@ def main():
 
                     os.makedirs(f"{root}/boot/efi", exist_ok=True)
                     for i, disk in enumerate(disks):
-                        efi_partition_number = 2
+                        if old_root is None:
+                            efi_partition_number = 2
+                            run_command([
+                                "chroot", root, "grub-install", "--target=i386-pc", f"/dev/{disk}"
+                            ])
+                        else:
+                            # Upgrades may use either the SCALE or migrated CORE layout.
+                            partition_1_guid = None
+                            with contextlib.suppress(Exception):
+                                partition_1_guid = get_partition_guid(disk, 1)
+                            if partition_1_guid == BIOS_BOOT_PARTITION_GUID:
+                                run_command([
+                                    "chroot", root, "grub-install", "--target=i386-pc", f"/dev/{disk}"
+                                ])
 
-                        run_command([
-                            "chroot", root, "grub-install", "--target=i386-pc", f"/dev/{disk}"
-                        ])
+                            efi_partition_number = None
+                            if partition_1_guid == EFI_SYSTEM_PARTITION_GUID:
+                                efi_partition_number = 1
+                            else:
+                                with contextlib.suppress(Exception):
+                                    if get_partition_guid(disk, 2) == EFI_SYSTEM_PARTITION_GUID:
+                                        efi_partition_number = 2
 
-                        if get_partition_guid(disk, efi_partition_number) != EFI_SYSTEM_PARTITION_GUID:
+                        if efi_partition_number is None or get_partition_guid(disk, efi_partition_number) != EFI_SYSTEM_PARTITION_GUID:
                             continue
 
                         partition = get_partition(disk, efi_partition_number)
@@ -635,7 +661,7 @@ def main():
                             run_command(["chroot", root, "cp", "/boot/efi/EFI/debian/grubx64.efi",
                                          "/boot/efi/EFI/boot/bootx64.efi"])
 
-                            if os.path.exists("/sys/firmware/efi"):
+                            if os.path.exists("/sys/firmware/efi") and old_root is None:
                                 run_command(["chroot", root, "efibootmgr", "-c",
                                              "-d", f"/dev/{disk}",
                                              "-p", f"{efi_partition_number}",
@@ -643,6 +669,8 @@ def main():
                                              "-l", "/EFI/debian/grubx64.efi"])
                         finally:
                             run_command(["chroot", root, "umount", "/boot/efi"])
+                else:
+                    write_progress(0.96, "No need to update GRUB in ESP")
             finally:
                 for cmd in reversed(undo):
                     if cmd == ["umount", f"{root}/sys"]:
