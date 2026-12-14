@@ -47,7 +47,11 @@ apt-repos:
 # NOTE: Installed in the order listed
 ############################################################################
 base-packages:
+- name: libssl3t64
+  install_recommends: true
 - name: openssl
+  install_recommends: true
+- name: ca-certificates
   install_recommends: true
 - name: dosfstools
   install_recommends: true
