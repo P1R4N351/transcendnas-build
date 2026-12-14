@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "e22219e16c2c191073b09686500d8119f39dc17d"
-commit = "e22219e16c2c191073b09686500d8119f39dc17d"
+branch = "016f61d1966fc0e5df3d7d18d29bf52202d0b41a"
+commit = "016f61d1966fc0e5df3d7d18d29bf52202d0b41a"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -246,6 +246,7 @@ modified_paths = [
   "src/middlewared/middlewared/test/integration/assets/nvmet.py",
   "src/middlewared/middlewared/utils/account/utmp.py",
   "src/middlewared/middlewared/utils/account/wtmpdb.py",
+  "src/middlewared/middlewared/utils/directoryservices/krb5_conf.py",
   "src/middlewared/middlewared/utils/network.py",
   "src/middlewared/middlewared/utils/secrets.py",
   "src/middlewared/middlewared/utils/security.py",
@@ -257,6 +258,7 @@ modified_paths = [
   "tests/api2/test_smb_veeam_repo.py",
   "tests/unit/test_docker_backup_to_pool.py",
   "tests/unit/test_docker_migration.py",
+  "tests/unit/test_krb5.py",
   "tests/unit/test_memory_ecc_health.py",
   "tests/unit/test_nvmet_single_controller.py",
   "tests/unit/test_passdb.py",
