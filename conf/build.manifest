@@ -607,7 +607,7 @@ sources:
   branch: bbf25266bf6ab5009b072444ebd18effeb49151a
 - name: truenas_installer
   repo: https://github.com/pi0n00r/truenas-installer
-  branch: 9f9bbb71583386f1e5c9f8872c6436ad7bc196ff
+  branch: b6e96feff8a5e3d1cf102c1a571b9856fcbaa466
 - name: ipmctl
   repo: https://github.com/kilobyte/ipmctl
   branch: 7f59ecdc77d358c675b01b832fed46870359e123
