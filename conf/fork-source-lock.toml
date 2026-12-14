@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "0865a98ccbddbd2c4b112ff96d854f7afae23703"
-commit = "0865a98ccbddbd2c4b112ff96d854f7afae23703"
+branch = "8b100db8096b86e19c2726e324b65571da316151"
+commit = "8b100db8096b86e19c2726e324b65571da316151"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -190,9 +190,11 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
   "src/middlewared/middlewared/utils/account/utmp.py",
   "src/middlewared/middlewared/utils/account/wtmpdb.py",
+  "src/middlewared/middlewared/utils/directoryservices/krb5_conf.py",
   "src/middlewared/middlewared/utils/network.py",
   "src/middlewared/middlewared/utils/security.py",
   "src/middlewared_docs/requirements.txt",
+  "tests/unit/test_krb5.py",
   "tests/unit/test_memory_ecc_health.py",
   "tests/unit/test_passdb.py",
   "tests/unit/test_utmp.py",
