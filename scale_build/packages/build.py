@@ -1,10 +1,15 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import contextlib
 import json
 import os
 import shutil
 
 from datetime import datetime
-from scale_build.config import BUILD_TIME, VERSION
+from scale_build.config import BUILD_TIME, GENASIS_UPDATE_PROFILE, VERSION
 from scale_build.exceptions import CallError
 from scale_build.utils.environment import APT_ENV
 from scale_build.utils.manifest import get_truenas_train, get_release_code_name
@@ -79,6 +84,7 @@ class BuildPackageMixin:
                 f.write(json.dumps({
                     'buildtime': BUILD_TIME,
                     'train': get_truenas_train(),
+                    'profile': GENASIS_UPDATE_PROFILE,
                     'codename': get_release_code_name(),
                     'version': VERSION,
                 }))

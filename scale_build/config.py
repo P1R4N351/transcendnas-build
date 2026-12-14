@@ -55,6 +55,9 @@ TRUENAS_BRANCH_OVERRIDE = get_env_variable('TRUENAS_BRANCH_OVERRIDE', str)
 TRY_BRANCH_OVERRIDE = get_env_variable('TRY_BRANCH_OVERRIDE', str)
 VERSION = get_env_variable('TRUENAS_VERSION', str, f'{_VERS}-{BUILD_TIME_OBJ.strftime("%Y%m%d-%H%M%S")}')
 GENASIS_UPDATE_PROFILE = get_env_variable('GENASIS_UPDATE_PROFILE', str, 'GENERAL')
+VALID_UPDATE_PROFILES = ('DEVELOPER', 'EARLY_ADOPTER', 'GENERAL', 'MISSION_CRITICAL')
+if GENASIS_UPDATE_PROFILE not in VALID_UPDATE_PROFILES:
+    raise ValueError(f'Invalid geNASis update profile: {GENASIS_UPDATE_PROFILE!r}')
 TRUENAS_VENDOR = get_env_variable('TRUENAS_VENDOR', str)
 PRESERVE_ISO = get_env_variable('PRESERVE_ISO', bool, False)
 

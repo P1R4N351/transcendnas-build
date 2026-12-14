@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "72d31ca6cb7c4a701760b622b78837acbfdd9b44"
-commit = "72d31ca6cb7c4a701760b622b78837acbfdd9b44"
+branch = "50518bbacf217fbe039581d9b3ab19c71e198a33"
+commit = "50518bbacf217fbe039581d9b3ab19c71e198a33"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",

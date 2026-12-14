@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 
 from scale_build.exceptions import CallError
-from scale_build.config import GENASIS_UPDATE_PROFILE
+from scale_build.config import GENASIS_UPDATE_PROFILE, VALID_UPDATE_PROFILES
 from scale_build.utils.manifest import get_truenas_train
 from scale_build.utils.kernel import get_kernel_version
 from scale_build.utils.paths import BUILDER_DIR, CHROOT_BASEDIR, RELEASE_DIR, UPDATE_DIR
@@ -61,7 +61,7 @@ def build_manifest():
 
 
 def build_release_manifest(update_file, update_file_checksum):
-    if GENASIS_UPDATE_PROFILE not in ('DEVELOPER', 'EARLY_ADOPTER', 'GENERAL', 'MISSION_CRITICAL'):
+    if GENASIS_UPDATE_PROFILE not in VALID_UPDATE_PROFILES:
         raise CallError(f'Invalid geNASis update profile: {GENASIS_UPDATE_PROFILE!r}')
     train = get_truenas_train()
     if not re.fullmatch(r'genasis-[0-9]+\.[0-9]+-[A-Za-z0-9_-]+', train):
