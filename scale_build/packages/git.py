@@ -36,7 +36,7 @@ class GitPackageMixin:
         if not archive or self.name not in mirrors:
             return False
 
-        root = Path(__file__).resolve().parents[2]
+        root = Path(self.source_path).resolve().parents[1]
         lock = tomllib.loads((root / 'conf/fork-source-lock.toml').read_text())[self.name]
         revision = lock['commit']
         if branch != revision or self.origin.rstrip('/').removesuffix('.git') != lock['repo']:
