@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "61c31d152b35b93e9bdbb17263a2442e0528234f"
-commit = "61c31d152b35b93e9bdbb17263a2442e0528234f"
+branch = "7777183c71f884b4a507282200d475d0ce758fa7"
+commit = "7777183c71f884b4a507282200d475d0ce758fa7"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -53,13 +53,16 @@ modified_paths = [
   "src/middlewared/middlewared/api/v25_04_0/__init__.py",
   "src/middlewared/middlewared/api/v25_04_0/failover_reboot.py",
   "src/middlewared/middlewared/api/v25_04_0/k8s_to_docker.py",
+  "src/middlewared/middlewared/api/v25_04_0/pool_snapshottask.py",
   "src/middlewared/middlewared/api/v25_04_1/__init__.py",
   "src/middlewared/middlewared/api/v25_04_1/failover_reboot.py",
   "src/middlewared/middlewared/api/v25_04_1/k8s_to_docker.py",
+  "src/middlewared/middlewared/api/v25_04_1/pool_snapshottask.py",
   "src/middlewared/middlewared/api/v25_04_2/__init__.py",
   "src/middlewared/middlewared/api/v25_04_2/docker.py",
   "src/middlewared/middlewared/api/v25_04_2/failover_reboot.py",
   "src/middlewared/middlewared/api/v25_04_2/k8s_to_docker.py",
+  "src/middlewared/middlewared/api/v25_04_2/pool_snapshottask.py",
   "src/middlewared/middlewared/apps/websocket_app.py",
   "src/middlewared/middlewared/etc_files/docker/daemon.json.py",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
