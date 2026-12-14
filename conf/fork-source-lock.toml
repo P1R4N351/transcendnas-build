@@ -245,7 +245,7 @@ baseline_commit = "f4ff107448fd618874fc24f1384983e30f884cad"
 modified_paths = ["debian/python3-truenas-pyos.links"]
 
 [truenas_spdk]
-repo = "https://github.com/truenas/truenas_spdk"
+repo = "https://github.com/pi0n00r/truenas_spdk"
 branch = "65cb8c7e3a53bd9df89694b185212cfe38bda1c3"
 commit = "65cb8c7e3a53bd9df89694b185212cfe38bda1c3"
 baseline_commit = "32190d18842e7254af267f4b01beb80ba66a00e1"

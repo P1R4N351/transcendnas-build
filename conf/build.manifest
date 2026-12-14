@@ -516,7 +516,7 @@ sources:
   buildcmd:
     - "dpkg-buildpackage -us -uc -b"
 - name: truenas_spdk
-  repo: https://github.com/truenas/truenas_spdk
+  repo: https://github.com/pi0n00r/truenas_spdk
   branch: 65cb8c7e3a53bd9df89694b185212cfe38bda1c3
   generate_version: false
   env:
