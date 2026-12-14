@@ -37,6 +37,7 @@ class GitPackageMixin:
             'truenas': 'middleware.git',
             'truenas_webui': 'webui.git',
             'truenas_spdk': 'spdk.git',
+            'truenas_pyos': 'pyos.git',
         }
         if not archive or self.name not in mirrors:
             return False

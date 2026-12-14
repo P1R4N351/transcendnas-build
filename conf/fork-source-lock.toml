@@ -236,6 +236,13 @@ modified_paths = [
   "src/environments/environment.prod.ts",
 ]
 
+[truenas_pyos]
+repo = "https://github.com/truenas/truenas_pyos"
+branch = "6f2d25f669a8418b70f972b703f583fd33bd303e"
+commit = "6f2d25f669a8418b70f972b703f583fd33bd303e"
+baseline_commit = "f4ff107448fd618874fc24f1384983e30f884cad"
+modified_paths = ["debian/python3-truenas-pyos.links"]
+
 [truenas_spdk]
 repo = "https://github.com/truenas/truenas_spdk"
 branch = "dfa4ae6b0c5bb2d1b795eaee7ac02ead409a9f7a"

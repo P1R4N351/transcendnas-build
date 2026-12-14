@@ -81,6 +81,10 @@ webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
 check_commit('nfs4xdr_acl_tools')
 spdk = check_commit('truenas_spdk')
+pyos = check_commit('truenas_pyos')
+pyos_links = (pyos / 'debian/python3-truenas-pyos.links').read_text()
+if any(line.strip() and not line.lstrip().startswith('#') for line in pyos_links.splitlines()):
+    raise SystemExit('truenas_pyos still claims standalone NFS tool paths')
 spdk_exclusions = (spdk / 'debian/not-installed').read_text()
 if 'usr/local/lib/python3.11/dist-packages/spdk' in spdk_exclusions:
     raise SystemExit('SPDK exclusions still hard-code Debian 12 Python')
