@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from scale_build.config import (
-    APT_BASE_CUSTOM, APT_INTERNAL_BUILD, GENASIS_VENDOR_APT_BASE, SKIP_SOURCE_REPO_VALIDATION, TRAIN,
+    APT_BASE_CUSTOM, APT_INTERNAL_BUILD, GENASIS_VENDOR_APT_BASE, SKIP_SOURCE_REPO_VALIDATION, TRAIN, VERSION,
 )
 from scale_build.exceptions import CallError, MissingManifest
 from scale_build.utils.paths import MANIFEST
@@ -239,7 +239,14 @@ def get_release_code_name():
 
 
 def get_truenas_train():
-    return TRAIN or f'TrueNAS-SCALE-{get_release_code_name()}-Nightlies'
+    if TRAIN:
+        return TRAIN
+
+    match = re.match(r'^\d+\.\d+', VERSION)
+    if match is None:
+        raise CallError(f'Cannot derive a geNASis update train from version {VERSION!r}')
+    channel = 'Nightlies' if any(part in VERSION.upper() for part in ('MASTER', 'NIGHTLY', 'INTERNAL')) else 'STABLE'
+    return f'genasis-{match.group()}-{channel}'
 
 
 def update_packages_branch(branch_name):

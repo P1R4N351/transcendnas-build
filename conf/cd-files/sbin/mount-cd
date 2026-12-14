@@ -1,4 +1,8 @@
 #!/bin/sh
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=genasis
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 
 # Inspired by https://salsa.debian.org/live-team/live-boot/-/blob/master/components/9990-misc-helpers.sh
 
@@ -6,7 +10,7 @@ mountpoint=/cdrom
 
 is_live_path()
 {
-    FILE="${1}/TrueNAS-SCALE.update"
+    FILE="${1}/genasis.update"
     if [ -f "${FILE}" ]
     then
         return 0

@@ -54,4 +54,4 @@ def build_impl():
     finally:
         clean_mounts()
 
-    logger.info('Success! CD/USB: %s/TrueNAS-SCALE-%s.iso', RELEASE_DIR, image_version)
+    logger.info('Success! CD/USB: %s/genasis-%s.iso', RELEASE_DIR, image_version)
