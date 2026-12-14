@@ -161,6 +161,13 @@ class NvidiaExtension(Extension):
         "nvidia-container-toolkit-base",
         "nvidia-container-toolkit",
     )
+    expected_sha256 = {
+        "NVIDIA-Linux-x86_64-580.173.02-no-compat32.run": "e90b79270cfc12fc9374721df4831c6cf0ec332f8ce993c40bb018b0e28bf238",
+        "libnvidia-container-tools_1.20.2-1_amd64.deb": "a0ded4571083019155661eb53b5fd967d9b83bf7c68516d7e6f489c80caf6946",
+        "libnvidia-container1_1.20.2-1_amd64.deb": "466e48e38325bd72ebda9d91653c36f44e71ef9bc261f949689132c892835a4b",
+        "nvidia-container-toolkit-base_1.20.2-1_amd64.deb": "a6bd7f3a94b0b53b9748872709e70e810473081de0e836a59405073012c49368",
+        "nvidia-container-toolkit_1.20.2-1_amd64.deb": "3ea74794dc7fd88526da6fece9fb142e976efac232892fa4c870a96a9708316b",
+    }
 
     def build_impl(self):
         kernel_version = get_kernel_version(self.chroot)
@@ -199,7 +206,7 @@ class NvidiaExtension(Extension):
             path = source_dir / filename
             with path.open("rb") as stream:
                 digest = hashlib.file_digest(stream, "sha256").hexdigest()
-            if digest != checksums.get(filename):
+            if digest != checksums.get(filename) or digest != self.expected_sha256.get(filename):
                 raise RuntimeError(f"NVIDIA input checksum mismatch: {filename}")
         destination = Path(self.chroot) / "tmp/genasis-nvidia-input"
         destination.mkdir(parents=True, exist_ok=False)

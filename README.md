@@ -110,7 +110,7 @@ make checkout
 make verify_fork_payload
 make verify_source_revisions
 sudo env PARALLEL_BUILDS=1 make packages
-sudo make update
+sudo env GENASIS_NVIDIA_INPUT_DIR=/path/to/nvidia-inputs make update
 sudo make iso
 ```
 
