@@ -1,3 +1,7 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 from os import environ, cpu_count
 from time import time
 from datetime import datetime
@@ -30,6 +34,7 @@ def get_normalized_value(value, _type, default_value=None):
 
 
 APT_BASE_CUSTOM = get_env_variable('APT_BASE_CUSTOM', str)
+GENASIS_VENDOR_APT_BASE = get_env_variable('GENASIS_VENDOR_APT_BASE', str)
 APT_INTERNAL_BUILD = get_env_variable('APT_INTERNAL_BUILD', bool, False)
 BUILD_TIME = int(time())
 BUILD_TIME_OBJ = datetime.fromtimestamp(BUILD_TIME)
