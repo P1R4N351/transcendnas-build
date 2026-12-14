@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "007b6f18d120c5b734b74524f9c5ed31ec09b67b"
-commit = "007b6f18d120c5b734b74524f9c5ed31ec09b67b"
+branch = "3d92f0fd763e36eb3528afea80c502697f18bc10"
+commit = "3d92f0fd763e36eb3528afea80c502697f18bc10"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -111,6 +111,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/kmip/update.py",
   "src/middlewared/middlewared/plugins/kmip/utils.py",
   "src/middlewared/middlewared/plugins/kmip/zfs_keys.py",
+  "src/middlewared/middlewared/plugins/kubernetes_to_docker/__init__.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_k8s_backups.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_utils.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/migrate.py",
