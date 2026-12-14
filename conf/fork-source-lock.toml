@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "05a4e0ec45669b0f11f8927192a9d418270d283d"
-commit = "05a4e0ec45669b0f11f8927192a9d418270d283d"
+branch = "ede779384a915dff09fdcb075375baa5fa9e4f56"
+commit = "ede779384a915dff09fdcb075375baa5fa9e4f56"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -24,6 +24,7 @@ modified_paths = [
   "src/middlewared/middlewared/alert/source/memory_errors.py",
   "src/middlewared/middlewared/alert/source/network_bond_health.py",
   "src/middlewared/middlewared/alert/source/proactive_support.py",
+  "src/middlewared/middlewared/alert/source/sata_dom_wear.py",
   "src/middlewared/middlewared/alert/source/sensors.py",
   "src/middlewared/middlewared/alert/source/usb_block_health.py",
   "src/middlewared/middlewared/alert/source/usb_storage.py",
