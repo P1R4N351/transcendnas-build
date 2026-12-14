@@ -77,6 +77,10 @@ def check_upstream_patch(name: str, commit: str) -> None:
 
 
 middleware = check_commit('truenas')
+country_code_source = (middleware / 'src/middlewared/middlewared/utils/country_codes.py').read_text()
+middleware_control = (middleware / 'src/middlewared/debian/control').read_text()
+if '/usr/share/iso-codes/json/iso_3166-1.json' in country_code_source and '\n         iso-codes,\n' not in middleware_control:
+    raise SystemExit('ISO country data used by certificate authorities lacks its runtime package dependency')
 webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
 check_commit('nfs4xdr_acl_tools')
