@@ -187,6 +187,7 @@ def install_grub_on_boot_disks(root, disks, old_root):
     os.makedirs(f"{root}/boot/efi", exist_ok=True)
     esp_backups = []
     modules_backup = None
+    modules_backup_ready = False
     retain_backups = False
     grub_modules = f"{root}/boot/grub/x86_64-efi"
     try:
@@ -194,6 +195,7 @@ def install_grub_on_boot_disks(root, disks, old_root):
             modules_backup = tempfile.mkdtemp(prefix="truenas-grub-modules-")
             if os.path.isdir(grub_modules):
                 shutil.copytree(grub_modules, os.path.join(modules_backup, "x86_64-efi"))
+            modules_backup_ready = True
 
         for i, disk in enumerate(disks):
             if old_root is None:
@@ -267,7 +269,7 @@ def install_grub_on_boot_disks(root, disks, old_root):
                         run_command(["chroot", root, "umount", "/boot/efi"])
                 except Exception as error:
                     restoration_errors.append(f"{partition}: {error}")
-            if modules_backup is not None:
+            if modules_backup_ready:
                 try:
                     if os.path.isdir(grub_modules):
                         shutil.rmtree(grub_modules)
