@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "da6c3492ca2029848545b4bc74b7d57684635066"
-commit = "da6c3492ca2029848545b4bc74b7d57684635066"
+branch = "ac62fb660c369b13c9a7ededc243047f692c9ec0"
+commit = "ac62fb660c369b13c9a7ededc243047f692c9ec0"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -18,8 +18,12 @@ modified_paths = [
   "src/middlewared/middlewared/alembic/versions/26.1/2026-12-13_08-00_docker_registry_mirrors.py",
   "src/middlewared/middlewared/alert/source/bond.py",
   "src/middlewared/middlewared/alert/source/license_status.py",
+  "src/middlewared/middlewared/alert/source/memory_ecc_health.py",
+  "src/middlewared/middlewared/alert/source/memory_errors.py",
   "src/middlewared/middlewared/alert/source/network_bond_health.py",
   "src/middlewared/middlewared/alert/source/proactive_support.py",
+  "src/middlewared/middlewared/alert/source/usb_block_health.py",
+  "src/middlewared/middlewared/alert/source/usb_storage.py",
   "src/middlewared/middlewared/api/base/server/ws_handler/rpc.py",
   "src/middlewared/middlewared/api/v25_04_0/__init__.py",
   "src/middlewared/middlewared/api/v25_04_0/k8s_to_docker.py",
