@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "e614a6b18ef38acb703e1c3d017676cdf7ab7dd8"
-commit = "e614a6b18ef38acb703e1c3d017676cdf7ab7dd8"
+branch = "b93c073fda5221f88695232c879ed5ec75bb7c4e"
+commit = "b93c073fda5221f88695232c879ed5ec75bb7c4e"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -29,6 +29,7 @@ modified_paths = [
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
   "src/middlewared/middlewared/etc_files/nfs.conf.mako",
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
+  "src/middlewared/middlewared/plugins/alert.py",
   "src/middlewared/middlewared/plugins/apps/schema_normalization.py",
   "src/middlewared/middlewared/plugins/audit/backend.py",
   "src/middlewared/middlewared/plugins/datastore/connection.py",
@@ -38,6 +39,8 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/docker/update.py",
   "src/middlewared/middlewared/plugins/etc.py",
   "src/middlewared/middlewared/plugins/fc/fc.py",
+  "src/middlewared/middlewared/plugins/fc/fc_host.py",
+  "src/middlewared/middlewared/plugins/fcport.py",
   "src/middlewared/middlewared/plugins/iscsi_/iscsi_global.py",
   "src/middlewared/middlewared/plugins/iscsi_/targets.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_k8s_backups.py",
@@ -63,6 +66,7 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
   "src/middlewared/middlewared/utils/security.py",
+  "src/middlewared/middlewared/utils/network.py",
   "src/middlewared_docs/requirements.txt",
 ]
 
