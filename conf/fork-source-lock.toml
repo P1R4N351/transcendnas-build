@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "957b9303c8f226350f5859d2c60eb3fac4946d26"
-commit = "957b9303c8f226350f5859d2c60eb3fac4946d26"
+branch = "8aaed91569a90be027a2d61d3faa44732be7564b"
+commit = "8aaed91569a90be027a2d61d3faa44732be7564b"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -204,6 +204,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/system_general/update.py",
   "src/middlewared/middlewared/plugins/truenas.py",
   "src/middlewared/middlewared/plugins/update.py",
+  "src/middlewared/middlewared/plugins/update_/download.py",
   "src/middlewared/middlewared/plugins/update_/pending_linux.py",
   "src/middlewared/middlewared/plugins/update_/profiles.py",
   "src/middlewared/middlewared/plugins/update_/trains.py",
@@ -227,6 +228,7 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/test_ipmi_sensors_model.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_mail_envelope.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/update/test_download_integrity.py",
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
   "src/middlewared/middlewared/role.py",
   "src/middlewared/middlewared/test/integration/assets/nvmet.py",
