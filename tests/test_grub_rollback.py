@@ -25,6 +25,17 @@ from truenas_install import __main__ as installer  # noqa: E402
 
 
 class TestGrubRollback(unittest.TestCase):
+    def test_failed_module_backup_leaves_original_untouched(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary, 'root')
+            modules = root / 'boot/grub/x86_64-efi/module'
+            modules.parent.mkdir(parents=True)
+            modules.write_text('old-modules')
+            with patch.object(installer.shutil, 'copytree', side_effect=RuntimeError('backup failed')):
+                with self.assertRaisesRegex(RuntimeError, 'backup failed'):
+                    installer.install_grub_on_boot_disks(str(root), [], 'old-root')
+            self.assertEqual(modules.read_text(), 'old-modules')
+
     def test_second_disk_failure_restores_all_loaders_and_modules(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary, 'root')
