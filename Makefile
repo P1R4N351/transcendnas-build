@@ -9,18 +9,19 @@ PYTHON?=/usr/bin/python3
 export TRUENAS_VERSION ?= 26.1.0-GoldenGate.1
 COMMIT_HASH=$(shell git rev-parse --short HEAD)
 PACKAGES?=""
-REPO_CHANGED=$(shell if [ -d "./venv-$(COMMIT_HASH)" ]; then git status --porcelain | grep -c "scale_build/"; else echo "1"; fi)
+REPO_CHANGED=$(shell if [ -f "./venv-$(COMMIT_HASH)/.ready" ]; then git status --porcelain | grep -c "scale_build/"; else echo "1"; fi)
 
 .DEFAULT_GOAL := all
 
 check:
 ifneq ($(REPO_CHANGED),0)
 	@echo "Setting up new virtual environment"
-	@rm -rf venv-*
 	@${PYTHON} -m venv venv-${COMMIT_HASH} || { echo "Failed to create virutal environment"; exit 1; }
+	@rm -f venv-${COMMIT_HASH}/.ready
 	@{ . ./venv-${COMMIT_HASH}/bin/activate && \
 		python3 -m pip install -r requirements.txt >/dev/null 2>&1 && \
-		python3 setup.py install >/dev/null 2>&1; } || { echo "Failed to install scale-build"; exit 1; }
+		python3 setup.py install >/dev/null 2>&1 && \
+		touch venv-${COMMIT_HASH}/.ready; } || { echo "Failed to install scale-build"; exit 1; }
 endif
 
 all: checkout packages update iso
