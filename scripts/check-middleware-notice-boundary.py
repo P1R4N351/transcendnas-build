@@ -2,9 +2,10 @@
 # AI-NOTICE:License=GPL-3.0-only
 # AI-NOTICE:Project=truenas-scale-build
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
-"""Reject a public image while middleware packages separately marked Python."""
+"""Reject a public image while installed middleware files carry Enterprise notices."""
 
 import argparse
+from itertools import chain
 from pathlib import Path
 
 
@@ -30,21 +31,25 @@ def main():
         help='checked-out middleware repository',
     )
     args = parser.parse_args()
-    root = args.source / 'src' / 'middlewared' / 'middlewared'
-    if not (root / '__init__.py').is_file():
-        parser.error(f'middleware source checkout is missing: {root}')
+    middleware_root = args.source / 'src' / 'middlewared' / 'middlewared'
+    files_root = args.source / 'src' / 'freenas'
+    if not (middleware_root / '__init__.py').is_file() or not files_root.is_dir():
+        parser.error(f'middleware package or installed files are missing: {args.source}')
 
     marked = sorted(
-        path.relative_to(root).as_posix()
-        for path in packaged_python(root)
+        path.relative_to(args.source).as_posix()
+        for path in chain(
+            packaged_python(middleware_root),
+            (entry for entry in files_root.rglob('*') if entry.is_file()),
+        )
         if any(marker in path.read_text(errors='replace') for marker in MARKERS)
     )
     if marked:
-        print(f'{len(marked)} package Python files retain separate Enterprise notices:')
+        print(f'{len(marked)} installed source files retain separate Enterprise notices:')
         for path in marked:
             print(f'  {path}')
         raise SystemExit('Public image requires a reviewed replacement or exclusion of these files.')
-    print('No package Python file carries a separate Enterprise notice.')
+    print('No installed middleware file carries a separate Enterprise notice.')
 
 
 if __name__ == '__main__':
