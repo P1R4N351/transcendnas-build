@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "2340b6da165237f023be5a6d5fae82586bf95055"
-commit = "2340b6da165237f023be5a6d5fae82586bf95055"
+branch = "100ad1744c833b2451ed76f6fe1cab70b639910f"
+commit = "100ad1744c833b2451ed76f6fe1cab70b639910f"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -92,6 +92,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/alert.py",
   "src/middlewared/middlewared/plugins/apps/ix_apps/query.py",
   "src/middlewared/middlewared/plugins/apps/schema_normalization.py",
+  "src/middlewared/middlewared/plugins/apps_images/update_alerts.py",
   "src/middlewared/middlewared/plugins/audit/backend.py",
   "src/middlewared/middlewared/plugins/catalog/update.py",
   "src/middlewared/middlewared/plugins/catalog/utils.py",
