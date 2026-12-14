@@ -86,6 +86,50 @@ class UpdateFeedTest(unittest.TestCase):
         self.assertEqual(os.stat(feed / 'genasis-26.3-STABLE' / second_image.name).st_ino,
                          os.stat(second_image).st_ino)
 
+    def test_same_train_retains_release_history_and_eligible_profile(self):
+        self.generate()
+        old_image_inode = os.stat(self.image).st_ino
+        next_image = self.release / 'genasis-26.2.1.update'
+        next_image.write_bytes(b'next-update-image')
+        (self.update / 'manifest.json').write_text(json.dumps({
+            'version': '26.2.1', 'date': '2026-12-15T00:00:00Z',
+        }))
+        with patch.object(manifest, 'GENASIS_UPDATE_PROFILE', 'DEVELOPER'):
+            manifest.build_release_manifest(str(next_image), 'b' * 64)
+
+        feed = self.release / 'feed'
+        train = feed / 'genasis-26.2-STABLE'
+        releases = json.loads((train / 'releases.json').read_text())
+        index = json.loads((feed / 'trains.json').read_text())
+        self.assertEqual(set(releases), {'26.2.0', '26.2.1'})
+        self.assertEqual(releases['26.2.0']['profile'], 'GENERAL')
+        self.assertEqual(releases['26.2.1']['profile'], 'DEVELOPER')
+        self.assertEqual(index['trains']['genasis-26.2-STABLE']['profile'], 'GENERAL')
+        self.assertEqual(os.stat(train / self.image.name).st_ino, old_image_inode)
+        self.assertEqual(json.loads((train / 'manifest.json').read_text())['version'], '26.2.1')
+
+        # Rebuilding the same version replaces its image and release record.
+        next_image.write_bytes(b'rebuilt-update-image')
+        with patch.object(manifest, 'GENASIS_UPDATE_PROFILE', 'EARLY_ADOPTER'):
+            manifest.build_release_manifest(str(next_image), 'c' * 64)
+        releases = json.loads((train / 'releases.json').read_text())
+        self.assertEqual(set(releases), {'26.2.0', '26.2.1'})
+        self.assertEqual(releases['26.2.1']['profile'], 'EARLY_ADOPTER')
+        self.assertEqual((train / next_image.name).read_bytes(), b'rebuilt-update-image')
+
+    def test_old_single_manifest_feed_is_migrated_to_release_index(self):
+        self.generate()
+        train = self.release / 'feed/genasis-26.2-STABLE'
+        (train / 'releases.json').unlink()
+        next_image = self.release / 'genasis-26.2.1.update'
+        next_image.write_bytes(b'next-update-image')
+        (self.update / 'manifest.json').write_text(json.dumps({
+            'version': '26.2.1', 'date': '2026-12-15T00:00:00Z',
+        }))
+        manifest.build_release_manifest(str(next_image), 'b' * 64)
+        releases = json.loads((train / 'releases.json').read_text())
+        self.assertEqual(set(releases), {'26.2.0', '26.2.1'})
+
     def test_symlink_inside_old_generated_feed_is_rejected_without_replacement(self):
         self.generate()
         feed = self.release / 'feed'
