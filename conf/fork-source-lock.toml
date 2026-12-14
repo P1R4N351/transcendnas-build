@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "43444c3713a9a8f8b8a17619fc419b4e88ba8158"
-commit = "43444c3713a9a8f8b8a17619fc419b4e88ba8158"
+branch = "f3a58c79dfc44813331c0f559baa5c8101338bb0"
+commit = "f3a58c79dfc44813331c0f559baa5c8101338bb0"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -95,9 +95,13 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_license.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
+  "src/middlewared/middlewared/utils/account/utmp.py",
+  "src/middlewared/middlewared/utils/account/wtmpdb.py",
   "src/middlewared/middlewared/utils/network.py",
   "src/middlewared/middlewared/utils/security.py",
   "src/middlewared_docs/requirements.txt",
+  "tests/unit/test_utmp.py",
+  "tests/unit/test_wtmpdb_y2038.py",
 ]
 
 [truenas_webui]
