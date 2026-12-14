@@ -6,6 +6,8 @@ import shutil
 import subprocess
 
 from scale_build.exceptions import CallError
+from scale_build.config import GENASIS_UPDATE_PROFILE
+from scale_build.utils.manifest import get_truenas_train
 from scale_build.utils.kernel import get_kernel_version
 from scale_build.utils.paths import BUILDER_DIR, CHROOT_BASEDIR, RELEASE_DIR, UPDATE_DIR
 
@@ -52,6 +54,8 @@ def build_manifest():
 
 
 def build_release_manifest(update_file, update_file_checksum):
+    if GENASIS_UPDATE_PROFILE not in ('DEVELOPER', 'EARLY_ADOPTER', 'GENERAL', 'MISSION_CRITICAL'):
+        raise CallError(f'Invalid geNASis update profile: {GENASIS_UPDATE_PROFILE!r}')
     with open(os.path.join(UPDATE_DIR, 'manifest.json')) as f:
         manifest = json.load(f)
 
@@ -59,10 +63,23 @@ def build_release_manifest(update_file, update_file_checksum):
         json.dump({
             'filename': os.path.basename(update_file),
             'version': manifest['version'],
+            'profile': GENASIS_UPDATE_PROFILE,
             'date': manifest['date'],
             'changelog': '',
             'checksum': update_file_checksum,
             'filesize': os.path.getsize(update_file),
+        }, f)
+
+    train = get_truenas_train()
+    with open(os.path.join(RELEASE_DIR, 'trains.json'), 'w') as f:
+        json.dump({
+            'trains': {
+                train: {
+                    'description': f'geNASis [{GENASIS_UPDATE_PROFILE.lower().replace("_", " ")}]',
+                    'profile': GENASIS_UPDATE_PROFILE,
+                },
+            },
+            'trains_redirection': {},
         }, f)
 
 
