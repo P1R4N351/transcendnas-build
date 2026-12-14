@@ -5,16 +5,18 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "135f76d2fb440a2cc309a9c27ca0a1cb14050b07"
-commit = "135f76d2fb440a2cc309a9c27ca0a1cb14050b07"
+branch = "6be03ef216468b7ae319d4d07a2c9fbed8e6c45a"
+commit = "6be03ef216468b7ae319d4d07a2c9fbed8e6c45a"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
   "debian/debian/postinst",
   "debian/debian/preinst",
+  "src/freenas/debian/copyright",
   "src/freenas/debian/truenas-files.links",
   "src/freenas/etc/tmpfiles.d/login-accounting.conf",
   "src/freenas/etc/tmpfiles.d/rpc-pipefs.conf",
+  "src/freenas/usr/lib/netdata/python.d/smart_log.chart.py",
   "src/freenas/usr/local/sbin/firmware_update.py",
   "src/freenas/usr/local/share/truenas/eula.html",
   "src/middlewared/debian/control",
@@ -63,6 +65,7 @@ modified_paths = [
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
   "src/middlewared/middlewared/etc_files/netdata/netdata.conf.mako",
   "src/middlewared/middlewared/etc_files/nfs.conf.mako",
+  "src/middlewared/middlewared/plugins/account.py",
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
   "src/middlewared/middlewared/plugins/alert.py",
   "src/middlewared/middlewared/plugins/apps/schema_normalization.py",
@@ -71,6 +74,8 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/datastore/connection.py",
   "src/middlewared/middlewared/plugins/datastore/read.py",
   "src/middlewared/middlewared/plugins/datastore/util.py",
+  "src/middlewared/middlewared/plugins/disk.py",
+  "src/middlewared/middlewared/plugins/disk_/sync.py",
   "src/middlewared/middlewared/plugins/docker/backup.py",
   "src/middlewared/middlewared/plugins/docker/update.py",
   "src/middlewared/middlewared/plugins/enclosure2.py",
@@ -112,6 +117,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/fc/fc.py",
   "src/middlewared/middlewared/plugins/fc/fc_host.py",
   "src/middlewared/middlewared/plugins/fcport.py",
+  "src/middlewared/middlewared/plugins/interface/internal_ifaces.py",
   "src/middlewared/middlewared/plugins/ipmi_/sensors.py",
   "src/middlewared/middlewared/plugins/iscsi_/iscsi_global.py",
   "src/middlewared/middlewared/plugins/iscsi_/targets.py",
@@ -134,14 +140,18 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/utils.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/yaml.py",
   "src/middlewared/middlewared/plugins/nfs.py",
+  "src/middlewared/middlewared/plugins/pool_/dataset_encryption_info.py",
+  "src/middlewared/middlewared/plugins/pool_/dataset_encryption_operations.py",
   "src/middlewared/middlewared/plugins/rdma/rdma.py",
   "src/middlewared/middlewared/plugins/security/info.py",
   "src/middlewared/middlewared/plugins/security/update.py",
+  "src/middlewared/middlewared/plugins/service_/services/pseudo/misc.py",
   "src/middlewared/middlewared/plugins/smb.py",
   "src/middlewared/middlewared/plugins/smb_/util_passdb.py",
   "src/middlewared/middlewared/plugins/smb_/util_smbconf.py",
   "src/middlewared/middlewared/plugins/system/identity.py",
   "src/middlewared/middlewared/plugins/system/product.py",
+  "src/middlewared/middlewared/plugins/system_advanced/config.py",
   "src/middlewared/middlewared/plugins/system_general/update.py",
   "src/middlewared/middlewared/plugins/truenas.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
