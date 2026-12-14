@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "3d0e508f5fa17e58d7389e6e919535ad33a680af"
-commit = "3d0e508f5fa17e58d7389e6e919535ad33a680af"
+branch = "6bed2362a979d82f92df19d92e9d825baa19555f"
+commit = "6bed2362a979d82f92df19d92e9d825baa19555f"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -166,7 +166,9 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/smb.py",
   "src/middlewared/middlewared/plugins/smb_/util_passdb.py",
   "src/middlewared/middlewared/plugins/smb_/util_smbconf.py",
+  "src/middlewared/middlewared/plugins/supporter.py",
   "src/middlewared/middlewared/plugins/system/identity.py",
+  "src/middlewared/middlewared/plugins/system/info.py",
   "src/middlewared/middlewared/plugins/system/product.py",
   "src/middlewared/middlewared/plugins/system_advanced/config.py",
   "src/middlewared/middlewared/plugins/system_general/update.py",
@@ -191,13 +193,16 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_element_types.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_enclosure2_query.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_cloud_sync_config_safety.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/test_genasis_supporter_status.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_ipmi_sensors_model.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
   "src/middlewared/middlewared/pytest/unit/plugins/update/test_download_integrity.py",
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
+  "src/middlewared/middlewared/pytest/unit/utils/test_genasis_supporter.py",
   "src/middlewared/middlewared/utils/account/utmp.py",
   "src/middlewared/middlewared/utils/account/wtmpdb.py",
   "src/middlewared/middlewared/utils/directoryservices/krb5_conf.py",
+  "src/middlewared/middlewared/utils/genasis_supporter.py",
   "src/middlewared/middlewared/utils/network.py",
   "src/middlewared/middlewared/utils/security.py",
   "src/middlewared_docs/requirements.txt",
@@ -210,8 +215,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "9579cfd50d1d3f50921bd98c61a4f6a03aa197aa"
-commit = "9579cfd50d1d3f50921bd98c61a4f6a03aa197aa"
+branch = "804a7c901d73f5a25efb96d78c1d0598aa6628a2"
+commit = "804a7c901d73f5a25efb96d78c1d0598aa6628a2"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
@@ -220,6 +225,7 @@ modified_paths = [
   "src/app/helpers/copyright-text.helper.ts",
   "src/app/helptext/about.ts",
   "src/app/helptext/system/general.ts",
+  "src/app/interfaces/api/api-call-directory.interface.ts",
   "src/app/interfaces/system-info.interface.ts",
   "src/app/modules/feedback/components/feedback-dialog/feedback-dialog.component.html",
   "src/app/modules/feedback/components/feedback-dialog/feedback-dialog.component.spec.ts",
@@ -286,6 +292,10 @@ modified_paths = [
   "src/app/pages/system/general-settings/gui/gui-form/gui-form.component.spec.ts",
   "src/app/pages/system/general-settings/gui/gui-form/gui-form.component.ts",
   "src/app/pages/system/general-settings/support/eula/eula.component.html",
+  "src/app/pages/system/general-settings/support/support-card/support-card.component.html",
+  "src/app/pages/system/general-settings/support/support-card/support-card.component.ts",
+  "src/app/pages/system/general-settings/support/supporter-receipt/supporter-receipt.component.html",
+  "src/app/pages/system/general-settings/support/supporter-receipt/supporter-receipt.component.ts",
   "src/app/pages/system/system.routes.ts",
   "src/app/services/error-handler.service.ts",
   "src/app/services/iscsi.service.ts",
