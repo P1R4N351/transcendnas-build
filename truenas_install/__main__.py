@@ -499,8 +499,6 @@ def main():
 
                     with open(f"{root}/data/first-boot", "w"):
                         pass
-                    with open(f"{root}/data/truenas-eula-pending", "w"):
-                        pass
 
                     setup_machine_id = configure_serial = True
 
