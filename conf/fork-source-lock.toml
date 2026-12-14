@@ -5,14 +5,16 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "643a63bdb4deb9b8536dcc8807a893e5721fec7b"
-commit = "643a63bdb4deb9b8536dcc8807a893e5721fec7b"
+branch = "73602264bc84f9dafeaf18a5f020d3c771e39e01"
+commit = "73602264bc84f9dafeaf18a5f020d3c771e39e01"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
   "debian/debian/preinst",
   "src/freenas/etc/tmpfiles.d/login-accounting.conf",
   "src/freenas/etc/tmpfiles.d/rpc-pipefs.conf",
+  "src/freenas/usr/local/sbin/firmware_update.py",
+  "src/freenas/usr/local/share/truenas/eula.html",
   "src/middlewared/debian/control",
   "src/middlewared/middlewared/alembic.ini",
   "src/middlewared/middlewared/alembic/initial.sql",
@@ -31,6 +33,7 @@ modified_paths = [
   "src/middlewared/middlewared/alert/source/license_status.py",
   "src/middlewared/middlewared/alert/source/memory_ecc_health.py",
   "src/middlewared/middlewared/alert/source/memory_errors.py",
+  "src/middlewared/middlewared/alert/source/mseries_nvdimm_and_bios.py",
   "src/middlewared/middlewared/alert/source/network_bond_health.py",
   "src/middlewared/middlewared/alert/source/proactive_support.py",
   "src/middlewared/middlewared/alert/source/sata_dom_wear.py",
@@ -63,13 +66,51 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/datastore/util.py",
   "src/middlewared/middlewared/plugins/docker/backup.py",
   "src/middlewared/middlewared/plugins/docker/update.py",
+  "src/middlewared/middlewared/plugins/enclosure_/enclosure2.py",
+  "src/middlewared/middlewared/plugins/enclosure_/enclosure_class.py",
+  "src/middlewared/middlewared/plugins/enclosure_/fseries_drive_identify.py",
+  "src/middlewared/middlewared/plugins/enclosure_/map2.py",
+  "src/middlewared/middlewared/plugins/enclosure_/nvme2.py",
+  "src/middlewared/middlewared/plugins/enclosure_/r30_drive_identify.py",
+  "src/middlewared/middlewared/plugins/enclosure_/slot_mappings.py",
+  "src/middlewared/middlewared/plugins/enclosure_/sysfs_disks.py",
   "src/middlewared/middlewared/plugins/etc.py",
+  "src/middlewared/middlewared/plugins/failover.py",
+  "src/middlewared/middlewared/plugins/failover_/configure.py",
+  "src/middlewared/middlewared/plugins/failover_/datastore.py",
+  "src/middlewared/middlewared/plugins/failover_/detect_enclosure.py",
+  "src/middlewared/middlewared/plugins/failover_/disabled_reasons.py",
+  "src/middlewared/middlewared/plugins/failover_/enums.py",
+  "src/middlewared/middlewared/plugins/failover_/event.py",
+  "src/middlewared/middlewared/plugins/failover_/event_exceptions.py",
+  "src/middlewared/middlewared/plugins/failover_/fenced.py",
+  "src/middlewared/middlewared/plugins/failover_/ha_hardware.py",
+  "src/middlewared/middlewared/plugins/failover_/internal_interface.py",
+  "src/middlewared/middlewared/plugins/failover_/jobs_copy.py",
+  "src/middlewared/middlewared/plugins/failover_/journal_exceptions.py",
+  "src/middlewared/middlewared/plugins/failover_/nftables.py",
+  "src/middlewared/middlewared/plugins/failover_/reboot.py",
+  "src/middlewared/middlewared/plugins/failover_/remote.py",
+  "src/middlewared/middlewared/plugins/failover_/scheduled_reboot_alert.py",
+  "src/middlewared/middlewared/plugins/failover_/status.py",
+  "src/middlewared/middlewared/plugins/failover_/virtual_ips.py",
+  "src/middlewared/middlewared/plugins/failover_/vrrp.py",
+  "src/middlewared/middlewared/plugins/failover_/zpool_cachefile.py",
   "src/middlewared/middlewared/plugins/fc/fc.py",
   "src/middlewared/middlewared/plugins/fc/fc_host.py",
   "src/middlewared/middlewared/plugins/fcport.py",
   "src/middlewared/middlewared/plugins/ipmi_/sensors.py",
   "src/middlewared/middlewared/plugins/iscsi_/iscsi_global.py",
   "src/middlewared/middlewared/plugins/iscsi_/targets.py",
+  "src/middlewared/middlewared/plugins/jbof/crud.py",
+  "src/middlewared/middlewared/plugins/kmip/__init__.py",
+  "src/middlewared/middlewared/plugins/kmip/attachment.py",
+  "src/middlewared/middlewared/plugins/kmip/connection.py",
+  "src/middlewared/middlewared/plugins/kmip/sed_keys.py",
+  "src/middlewared/middlewared/plugins/kmip/sync.py",
+  "src/middlewared/middlewared/plugins/kmip/update.py",
+  "src/middlewared/middlewared/plugins/kmip/utils.py",
+  "src/middlewared/middlewared/plugins/kmip/zfs_keys.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_k8s_backups.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_utils.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/migrate.py",
@@ -87,6 +128,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/smb_/util_smbconf.py",
   "src/middlewared/middlewared/plugins/system/product.py",
   "src/middlewared/middlewared/plugins/system_general/update.py",
+  "src/middlewared/middlewared/plugins/truenas.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
   "src/middlewared/middlewared/plugins/vm/info.py",
   "src/middlewared/middlewared/pytest/unit/api/base/server/test_error_traceback_redaction.py",
@@ -94,6 +136,8 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/apps/test_normalize_gpu_options.py",
   "src/middlewared/middlewared/pytest/unit/plugins/catalog/test_preferred_trains.py",
   "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_license.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_element_types.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_enclosure2_query.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
   "src/middlewared/middlewared/utils/account/utmp.py",
@@ -108,8 +152,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "83fa777700127edca49853352f453b032ca6d597"
-commit = "83fa777700127edca49853352f453b032ca6d597"
+branch = "bf65fb0364260e75b9f9b994b56954f5dc9cd7bb"
+commit = "bf65fb0364260e75b9f9b994b56954f5dc9cd7bb"
 baseline_commit = "e85f786463fd2220c138bc6313eed02d53f97616"
 modified_paths = [
   "src/app/helptext/services/components/service-nfs.ts",
@@ -118,6 +162,8 @@ modified_paths = [
   "src/app/interfaces/api/api-call-directory.interface.ts",
   "src/app/interfaces/certificate-authority.interface.ts",
   "src/app/interfaces/disk.interface.ts",
+  "src/app/modules/feedback/components/file-ticket-licensed/file-ticket-licensed.component.html",
+  "src/app/modules/feedback/components/file-ticket-licensed/file-ticket-licensed.component.spec.ts",
   "src/app/pages/credentials/certificates-dash/certificate-authority-add/certificate-authority-add.component.html",
   "src/app/pages/credentials/certificates-dash/certificate-authority-add/certificate-authority-add.component.scss",
   "src/app/pages/credentials/certificates-dash/certificate-authority-add/certificate-authority-add.component.spec.ts",
@@ -187,7 +233,15 @@ modified_paths = [
   "src/app/pages/system/advanced/advanced-settings.component.html",
   "src/app/pages/system/advanced/advanced-settings.component.spec.ts",
   "src/app/pages/system/advanced/advanced-settings.component.ts",
+  "src/app/pages/system/enclosure/components/jbof-list/jbof-list.component.html",
+  "src/app/pages/system/enclosure/components/jbof-list/jbof-list.component.spec.ts",
+  "src/app/pages/system/enclosure/components/jbof-list/jbof-list.component.ts",
+  "src/app/pages/system/enclosure/enclosure-dashboard.component.html",
+  "src/app/pages/system/enclosure/enclosure-dashboard.component.ts",
+  "src/app/pages/system/general-settings/support/eula/eula.component.html",
+  "src/app/pages/system/system.routes.ts",
   "src/app/services/system-general.service.ts",
+  "src/app/store/eula/eula.effects.ts",
 ]
 
 [truenas_installer]
