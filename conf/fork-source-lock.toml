@@ -5,18 +5,22 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "6d64e9187c3293a27ff0558f1e67d4a536523bcb"
-commit = "6d64e9187c3293a27ff0558f1e67d4a536523bcb"
+branch = "6be03ef216468b7ae319d4d07a2c9fbed8e6c45a"
+commit = "6be03ef216468b7ae319d4d07a2c9fbed8e6c45a"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
   "debian/debian/postinst",
   "debian/debian/preinst",
+  "src/freenas/debian/copyright",
+  "src/freenas/debian/truenas-files.links",
   "src/freenas/etc/tmpfiles.d/login-accounting.conf",
   "src/freenas/etc/tmpfiles.d/rpc-pipefs.conf",
+  "src/freenas/usr/lib/netdata/python.d/smart_log.chart.py",
   "src/freenas/usr/local/sbin/firmware_update.py",
   "src/freenas/usr/local/share/truenas/eula.html",
   "src/middlewared/debian/control",
+  "src/middlewared/debian/copyright",
   "src/middlewared/middlewared/alembic.ini",
   "src/middlewared/middlewared/alembic/initial.sql",
   "src/middlewared/middlewared/alembic/versions/26.1/2026-12-13_08-00_docker_registry_mirrors.py",
@@ -59,7 +63,9 @@ modified_paths = [
   "src/middlewared/middlewared/apps/websocket_app.py",
   "src/middlewared/middlewared/etc_files/docker/daemon.json.py",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
+  "src/middlewared/middlewared/etc_files/netdata/netdata.conf.mako",
   "src/middlewared/middlewared/etc_files/nfs.conf.mako",
+  "src/middlewared/middlewared/plugins/account.py",
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
   "src/middlewared/middlewared/plugins/alert.py",
   "src/middlewared/middlewared/plugins/apps/schema_normalization.py",
@@ -68,14 +74,22 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/datastore/connection.py",
   "src/middlewared/middlewared/plugins/datastore/read.py",
   "src/middlewared/middlewared/plugins/datastore/util.py",
+  "src/middlewared/middlewared/plugins/disk.py",
+  "src/middlewared/middlewared/plugins/disk_/sync.py",
   "src/middlewared/middlewared/plugins/docker/backup.py",
   "src/middlewared/middlewared/plugins/docker/update.py",
+  "src/middlewared/middlewared/plugins/enclosure2.py",
   "src/middlewared/middlewared/plugins/enclosure_/enclosure2.py",
   "src/middlewared/middlewared/plugins/enclosure_/enclosure_class.py",
   "src/middlewared/middlewared/plugins/enclosure_/fseries_drive_identify.py",
+  "src/middlewared/middlewared/plugins/enclosure_/jbof/__init__.py",
+  "src/middlewared/middlewared/plugins/enclosure_/jbof/es24n.py",
+  "src/middlewared/middlewared/plugins/enclosure_/jbof/utils.py",
+  "src/middlewared/middlewared/plugins/enclosure_/jbof_enclosures.py",
   "src/middlewared/middlewared/plugins/enclosure_/map2.py",
   "src/middlewared/middlewared/plugins/enclosure_/nvme2.py",
   "src/middlewared/middlewared/plugins/enclosure_/r30_drive_identify.py",
+  "src/middlewared/middlewared/plugins/enclosure_/ses_enclosures2.py",
   "src/middlewared/middlewared/plugins/enclosure_/slot_mappings.py",
   "src/middlewared/middlewared/plugins/enclosure_/sysfs_disks.py",
   "src/middlewared/middlewared/plugins/etc.py",
@@ -103,6 +117,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/fc/fc.py",
   "src/middlewared/middlewared/plugins/fc/fc_host.py",
   "src/middlewared/middlewared/plugins/fcport.py",
+  "src/middlewared/middlewared/plugins/interface/internal_ifaces.py",
   "src/middlewared/middlewared/plugins/ipmi_/sensors.py",
   "src/middlewared/middlewared/plugins/iscsi_/iscsi_global.py",
   "src/middlewared/middlewared/plugins/iscsi_/targets.py",
@@ -125,20 +140,27 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/utils.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/yaml.py",
   "src/middlewared/middlewared/plugins/nfs.py",
+  "src/middlewared/middlewared/plugins/pool_/dataset_encryption_info.py",
+  "src/middlewared/middlewared/plugins/pool_/dataset_encryption_operations.py",
   "src/middlewared/middlewared/plugins/rdma/rdma.py",
   "src/middlewared/middlewared/plugins/security/info.py",
   "src/middlewared/middlewared/plugins/security/update.py",
+  "src/middlewared/middlewared/plugins/service_/services/pseudo/misc.py",
   "src/middlewared/middlewared/plugins/smb.py",
   "src/middlewared/middlewared/plugins/smb_/util_passdb.py",
   "src/middlewared/middlewared/plugins/smb_/util_smbconf.py",
+  "src/middlewared/middlewared/plugins/system/identity.py",
   "src/middlewared/middlewared/plugins/system/product.py",
+  "src/middlewared/middlewared/plugins/system_advanced/config.py",
   "src/middlewared/middlewared/plugins/system_general/update.py",
   "src/middlewared/middlewared/plugins/truenas.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
   "src/middlewared/middlewared/plugins/vm/info.py",
+  "src/middlewared/middlewared/pytest/unit/alert/source/test_jbof.py",
   "src/middlewared/middlewared/pytest/unit/api/base/server/test_error_traceback_redaction.py",
   "src/middlewared/middlewared/pytest/unit/api/base/types/test_base.py",
   "src/middlewared/middlewared/pytest/unit/plugins/apps/test_normalize_gpu_options.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/audit/test_backend.py",
   "src/middlewared/middlewared/pytest/unit/plugins/catalog/test_preferred_trains.py",
   "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_license.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_element_types.py",
@@ -253,8 +275,8 @@ modified_paths = ["debian/control", "debian/not-installed", "debian/rules"]
 
 [truenas_installer]
 repo = "https://github.com/pi0n00r/truenas-installer"
-branch = "502616cfe9273f0d7c0832c0992fb5a6895345c6"
-commit = "502616cfe9273f0d7c0832c0992fb5a6895345c6"
+branch = "9f9bbb71583386f1e5c9f8872c6436ad7bc196ff"
+commit = "9f9bbb71583386f1e5c9f8872c6436ad7bc196ff"
 baseline_commit = "390ee5aa69096cd35cbb11420dbc7b448595ca03"
 modified_paths = [
   "LICENSES/AGPL-3.0.txt",
@@ -316,17 +338,11 @@ modified_paths = [
 ]
 
 [truenas_binaries]
-repo = "https://github.com/truenas/binaries"
-branch = "8f640fda5b10d5bcff636e79cf6c593f952eff6f"
-commit = "8f640fda5b10d5bcff636e79cf6c593f952eff6f"
-baseline_commit = "663fce2a662678127fc61a7eff09c914dd37c9a9"
-modified_paths = [
-  "files/usr/share/OVMF/OVMF_CODE.fd",
-  "files/usr/share/OVMF/OVMF_CODE.ms.fd",
-  "files/usr/share/OVMF/OVMF_CODE.secboot.fd",
-  "files/usr/share/OVMF/OVMF_VARS.fd",
-  "files/usr/share/OVMF/OVMF_VARS.ms.fd",
-]
+repo = "https://github.com/pi0n00r/genasis-binaries"
+branch = "e25390b8fb06d7adca3f7a1c32c6f3a4e38e0b41"
+commit = "e25390b8fb06d7adca3f7a1c32c6f3a4e38e0b41"
+baseline_commit = "311053a05798a394436a49b184cb6b0d35f51076"
+modified_paths = ["debian/control"]
 
 [grub2]
 # Debian 13 signed EFI version compatibility while retaining the appliance patches.

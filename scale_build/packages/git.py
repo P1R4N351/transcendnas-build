@@ -30,6 +30,19 @@ logger = logging.getLogger(__name__)
 
 class GitPackageMixin:
 
+    def check_detached_head_retained(self, revision):
+        """Do not strand an unpublished detached commit when selecting a source."""
+        if run(['git', '-C', self.source_path, 'symbolic-ref', '-q', 'HEAD'],
+               check=False, log=False).returncode == 0:
+            return
+        if run(['git', '-C', self.source_path, 'merge-base', '--is-ancestor', 'HEAD', revision],
+               check=False, log=False).returncode == 0:
+            return
+        branches = run(['git', '-C', self.source_path, 'for-each-ref', '--contains', 'HEAD',
+                        '--format=%(refname)', 'refs/heads'], log=False).stdout.strip()
+        if not branches:
+            raise CallError(f'{self.name}: detached HEAD is not retained by a local branch or {revision}')
+
     def check_existing_checkout_clean(self):
         """Permit an incomplete submodule update, but never overwrite edits."""
         status = run(['git', '-C', self.source_path, 'status', '--porcelain',
@@ -84,6 +97,7 @@ class GitPackageMixin:
                        log=False).stdout.strip()
         if resolved != revision:
             raise CallError(f'{self.name}: local mirror did not supply the locked commit')
+        self.check_detached_head_retained(revision)
         run(['git', '-C', self.source_path, 'checkout', '--detach', revision])
         run(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
         self.update_git_manifest()
@@ -124,11 +138,13 @@ class GitPackageMixin:
         branch = branch_override or self.branch
         if self.checkout_archived_candidate(branch):
             return
-        if self.exists and self.origin == origin_url and re.fullmatch(r'[0-9a-f]{40}', branch):
+        if self.exists:
             self.check_existing_checkout_clean()
+        if self.exists and self.origin == origin_url and re.fullmatch(r'[0-9a-f]{40}', branch):
             if run(['git', '-C', self.source_path, 'cat-file', '-e',
                     f'{branch}^{{commit}}'], check=False, log=False).returncode:
                 run(self.git_args + ['-C', self.source_path, 'fetch', '--no-tags', 'origin', branch])
+            self.check_detached_head_retained(branch)
             run(['git', '-C', self.source_path, 'checkout', '--detach', branch])
             run(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
             self.update_git_manifest()
@@ -139,6 +155,9 @@ class GitPackageMixin:
             cmds = (
                 ['-C', self.source_path, 'fetch', 'origin'],
                 ['-C', self.source_path, 'checkout', branch],
+                # A clean worktree can still have unpublished commits. Reset
+                # only when the current commit is in the fetched branch history.
+                ['-C', self.source_path, 'merge-base', '--is-ancestor', 'HEAD', f'origin/{branch}'],
                 ['-C', self.source_path, 'reset', '--hard', f'origin/{branch}'],
             )
         else:
@@ -146,6 +165,19 @@ class GitPackageMixin:
                 ['clone', '--recurse', self.origin, self.source_path],
                 ['-C', self.source_path, 'checkout', branch],
             )
+
+        preserved_checkout = None
+        if not update and self.exists:
+            # A clean worktree can still contain unpushed refs, ignored files, or
+            # submodule data. Rename it atomically before cloning another source.
+            preserved_checkout = f'{self.source_path}.preserved'
+            if os.path.lexists(preserved_checkout):
+                raise CallError(
+                    f'{self.name}: previous checkout already retained at {preserved_checkout}; '
+                    'inspect it before replacing this source again'
+                )
+            os.rename(self.source_path, preserved_checkout)
+            logger.warning('%s: previous checkout retained at %s', self.name, preserved_checkout)
 
         # We're doing retries here because at the time of writing this the iX network
         # is having issues with an external hop through the routing of the interwebz
@@ -185,6 +217,11 @@ class GitPackageMixin:
                 for cmd in map(lambda c: self.git_args + c, cmds):
                     cp = run(cmd, check=False)
                     if cp.returncode:
+                        if 'merge-base' in cmd:
+                            raise CallError(
+                                f'{self.name}: local commit is not in origin/{branch}; '
+                                'existing checkout retained'
+                            )
                         failed = (f'{" ".join(cmd)}', f'{cp.stdout}', f'{cp.returncode}')
                         break
 
@@ -192,6 +229,8 @@ class GitPackageMixin:
                 err = f'Failed cmd {failed[0]!r} with error {failed[1]!r} with returncode {failed[2]!r}.'
                 err += f' Check {self.git_log_file!r} for details.'
                 if i == retries:
+                    if preserved_checkout is not None:
+                        err += f' Previous checkout retained at {preserved_checkout}.'
                     raise CallError(err)
                 else:
                     logger.warning(err)
