@@ -9,6 +9,7 @@ import re
 import shutil
 import contextlib
 import tomllib
+import uuid
 from pathlib import Path
 
 from scale_build.config import (
@@ -29,19 +30,6 @@ logger = logging.getLogger(__name__)
 
 
 class GitPackageMixin:
-
-    def check_existing_checkout_removable(self):
-        """Do not replace a source directory containing any local content."""
-        status = run([
-            'git', '-C', self.source_path, 'status', '--porcelain',
-            '--untracked-files=all', '--ignored', '--ignore-submodules=none',
-        ], log=False).stdout
-        submodule_status = run([
-            'git', '-C', self.source_path, 'submodule', 'foreach', '--recursive', '--quiet',
-            'git status --porcelain --ignored --untracked-files=all',
-        ], log=False).stdout
-        if status.strip() or submodule_status.strip():
-            raise CallError(f'{self.name}: existing checkout contains local or ignored files')
 
     def check_existing_checkout_clean(self):
         """Permit an incomplete submodule update, but never overwrite edits."""
@@ -160,8 +148,14 @@ class GitPackageMixin:
                 ['clone', '--recurse', self.origin, self.source_path],
                 ['-C', self.source_path, 'checkout', branch],
             )
-            if self.exists:
-                self.check_existing_checkout_removable()
+
+        preserved_checkout = None
+        if not update and self.exists:
+            # A clean worktree can still contain unpushed refs, ignored files, or
+            # submodule data. Rename it atomically before cloning another source.
+            preserved_checkout = f'{self.source_path}.preserved-{uuid.uuid4().hex}'
+            os.rename(self.source_path, preserved_checkout)
+            logger.warning('%s: previous checkout retained at %s', self.name, preserved_checkout)
 
         # We're doing retries here because at the time of writing this the iX network
         # is having issues with an external hop through the routing of the interwebz
@@ -208,6 +202,8 @@ class GitPackageMixin:
                 err = f'Failed cmd {failed[0]!r} with error {failed[1]!r} with returncode {failed[2]!r}.'
                 err += f' Check {self.git_log_file!r} for details.'
                 if i == retries:
+                    if preserved_checkout is not None:
+                        err += f' Previous checkout retained at {preserved_checkout}.'
                     raise CallError(err)
                 else:
                     logger.warning(err)

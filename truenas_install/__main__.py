@@ -215,6 +215,7 @@ def install_grub_on_boot_disks(root, disks, old_root):
     modules_backup_ready = False
     retain_backups = False
     mounted_esp = None
+    restored_esps = set()
     grub_modules = f"{root}/boot/grub/x86_64-efi"
     try:
         if old_root is not None:
@@ -300,6 +301,7 @@ def install_grub_on_boot_disks(root, disks, old_root):
                             source = os.path.join(backup, entry)
                             if os.path.isdir(source):
                                 shutil.copytree(source, destination)
+                        restored_esps.add(partition)
                     finally:
                         run_command(["chroot", root, "umount", "/boot/efi"])
                         mounted_esp = None
@@ -307,7 +309,9 @@ def install_grub_on_boot_disks(root, disks, old_root):
                     restoration_errors.append(f"{partition}: {error}")
                     if mounted_esp is not None:
                         break
-            if modules_backup_ready:
+            # Keep the new modules if no old EFI loader could be restored.
+            # Otherwise at least one restored loader needs the old modules.
+            if modules_backup_ready and (not esp_backups or restored_esps):
                 try:
                     if os.path.isdir(grub_modules):
                         shutil.rmtree(grub_modules)

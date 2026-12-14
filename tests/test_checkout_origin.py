@@ -28,12 +28,21 @@ class TestCheckoutOrigin(unittest.TestCase):
         self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.com',
                  'commit', '-qm', 'initial')
 
+        replacement = Path(self.temporary.name, 'replacement')
+        replacement.mkdir()
+        subprocess.run(['git', '-C', str(replacement), 'init', '-q', '-b', 'main'], check=True)
+        (replacement / 'new.txt').write_text('new source')
+        subprocess.run(['git', '-C', str(replacement), 'add', 'new.txt'], check=True)
+        subprocess.run(['git', '-C', str(replacement), '-c', 'user.name=Test',
+                        '-c', 'user.email=test@example.com', 'commit', '-qm', 'replacement'], check=True)
+
         self.source = GitPackageMixin()
         self.source.name = 'truenas_binaries'
         self.source.source_path = str(self.root)
-        self.source.origin = 'https://example.com/new.git'
+        self.source.origin = str(replacement)
         self.source.branch = 'main'
         self.source.exists = True
+        self.source.update_git_manifest = lambda: None
 
     def git(self, *args):
         subprocess.run(['git', '-C', str(self.root), *args], check=True,
@@ -48,9 +57,22 @@ class TestCheckoutOrigin(unittest.TestCase):
     def test_untracked_file_survives_origin_change(self):
         extra = self.root / 'local-note.txt'
         extra.write_text('keep me')
-        with self.assertRaises(CallError):
-            self.source.checkout()
-        self.assertEqual(extra.read_text(), 'keep me')
+        self.source.checkout()
+        self.assertEqual((self.preserved() / 'local-note.txt').read_text(), 'keep me')
+        self.assertEqual((self.root / 'new.txt').read_text(), 'new source')
+
+    def preserved(self):
+        matches = list(Path(self.temporary.name).glob('source.preserved-*'))
+        self.assertEqual(len(matches), 1)
+        return matches[0]
+
+    def test_unpushed_branch_survives_origin_change(self):
+        self.git('branch', 'unpublished')
+        old_head = subprocess.check_output(['git', '-C', str(self.root), 'rev-parse', 'HEAD'], text=True).strip()
+        self.source.checkout()
+        retained = self.preserved()
+        self.assertEqual(subprocess.check_output(
+            ['git', '-C', str(retained), 'rev-parse', 'unpublished'], text=True).strip(), old_head)
 
     def test_ignored_file_survives_origin_change(self):
         self.git('config', 'core.excludesfile', '/dev/null')
@@ -61,9 +83,8 @@ class TestCheckoutOrigin(unittest.TestCase):
         output = self.root / 'build-output' / 'artifact.deb'
         output.parent.mkdir()
         output.write_text('keep me')
-        with self.assertRaises(CallError):
-            self.source.checkout()
-        self.assertEqual(output.read_text(), 'keep me')
+        self.source.checkout()
+        self.assertEqual((self.preserved() / 'build-output' / 'artifact.deb').read_text(), 'keep me')
 
     def test_ignored_submodule_file_survives_origin_change(self):
         seed = Path(self.temporary.name, 'seed')
@@ -81,9 +102,8 @@ class TestCheckoutOrigin(unittest.TestCase):
         output = self.root / 'module' / 'build-output' / 'artifact.deb'
         output.parent.mkdir()
         output.write_text('keep me')
-        with self.assertRaises(CallError):
-            self.source.checkout()
-        self.assertEqual(output.read_text(), 'keep me')
+        self.source.checkout()
+        self.assertEqual((self.preserved() / 'module' / 'build-output' / 'artifact.deb').read_text(), 'keep me')
 
 
 if __name__ == '__main__':

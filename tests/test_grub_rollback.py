@@ -25,6 +25,40 @@ from truenas_install import __main__ as installer  # noqa: E402
 
 
 class TestGrubRollback(unittest.TestCase):
+    def test_failed_unmount_keeps_new_modules_with_new_loader(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary, 'root')
+            loader = root / 'boot/efi/EFI/debian/grubx64.efi'
+            loader.parent.mkdir(parents=True)
+            loader.write_text('old-loader')
+            (root / 'boot/efi/EFI/boot').mkdir()
+            modules = root / 'boot/grub/x86_64-efi/module'
+            modules.parent.mkdir(parents=True)
+            modules.write_text('old-modules')
+
+            def command(args, **kwargs):
+                operation = args[2]
+                if operation == 'grub-install':
+                    loader.write_text('new-loader')
+                    modules.write_text('new-modules')
+                elif operation == 'umount':
+                    raise RuntimeError('ESP is busy')
+                elif operation == 'cp':
+                    shutil.copyfile(loader, root / 'boot/efi/EFI/boot/bootx64.efi')
+                elif operation not in ('mount', 'mkdir'):
+                    self.fail(f'unexpected command: {args}')
+                return types.SimpleNamespace(returncode=0)
+
+            with (patch.object(installer, 'run_command', side_effect=command),
+                  patch.object(installer, 'get_partition_guid',
+                               return_value=installer.EFI_SYSTEM_PARTITION_GUID),
+                  patch.object(installer, 'get_partition', return_value='disk1')):
+                with self.assertRaisesRegex(RuntimeError, 'ESP remains mounted'):
+                    installer.install_grub_on_boot_disks(str(root), ['disk1'], 'old-root')
+
+            self.assertEqual(loader.read_text(), 'new-loader')
+            self.assertEqual(modules.read_text(), 'new-modules')
+
     def test_install_root_is_retained_if_esp_remains_mounted(self):
         retained = None
         with patch.object(installer, 'mounted_paths_below', side_effect=lambda root: [root + '/boot/efi']):
