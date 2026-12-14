@@ -25,6 +25,12 @@ appliance. The build still uses TrueNAS-hosted package repositories and other
 upstream source repositories. A successful 26.0.2 installer test does not
 qualify the Debian 13 candidate or physical appliance hardware.
 
+The 26.1 NVIDIA extension expects `GENASIS_NVIDIA_INPUT_DIR` to name a local
+directory containing the 580.173.02 installer, the four 1.20.2-1 NVIDIA
+container packages, and `SHA256SUMS`. It verifies every NVIDIA artifact before
+installation and does not download those artifacts during the build. Debian
+package dependencies still use the configured APT sources.
+
 ## Nextcloud integration
 
 [Bridgette](https://github.com/pi0n00r/bridgette-app) lets an AI assistant

@@ -3,12 +3,12 @@
 # AI-NOTICE:Project=truenas-scale-build
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 import errno
+import hashlib
 import logging
 import os
 import shutil
 import tempfile
-
-import requests
+from pathlib import Path
 
 from .exceptions import CallError
 from .image.utils import run_in_chroot
@@ -153,7 +153,14 @@ class DevToolsExtension(Extension):
 class NvidiaExtension(Extension):
     binaries = ("apt", "apt-config", "dpkg")
     temporary_packages = ["gcc", "make", "pkg-config"]
-    permanent_packages = ["libvulkan1", "nvidia-container-toolkit", "vulkan-validationlayers"]
+    permanent_packages = ["libvulkan1", "vulkan-validationlayers"]
+    toolkit_version = "1.20.2-1"
+    toolkit_packages = (
+        "libnvidia-container1",
+        "libnvidia-container-tools",
+        "nvidia-container-toolkit-base",
+        "nvidia-container-toolkit",
+    )
 
     def build_impl(self):
         kernel_version = get_kernel_version(self.chroot)
@@ -162,46 +169,50 @@ class NvidiaExtension(Extension):
             os.unlink(os.path.join(self.chroot, f"usr/local/bin/{binary}"))
             os.chmod(os.path.join(self.chroot, f"usr/bin/{binary}"), 0o755)
 
-        self.add_nvidia_repository()
-        self.run(["apt", "update"])
-        self.run(["apt", "-y", "install"] + self.temporary_packages + self.permanent_packages)
+        local_dir, filenames = self.prepare_nvidia_inputs()
+        try:
+            self.run(["apt", "update"])
+            self.run(["apt", "-y", "install"] + self.temporary_packages + self.permanent_packages + [
+                f"/tmp/genasis-nvidia-input/{name}" for name in filenames[1:]
+            ])
+            self.install_nvidia_driver(kernel_version, local_dir / filenames[0])
+            self.run(["apt", "-y", "remove"] + self.temporary_packages)
+            self.run(["apt", "-y", "autoremove"])
+        finally:
+            shutil.rmtree(local_dir)
 
-        self.install_nvidia_driver(kernel_version)
-
-        self.run(["apt", "-y", "remove"] + self.temporary_packages)
-        self.run(["apt", "-y", "autoremove"])
-
-    def add_nvidia_repository(self):
-        r = requests.get("https://nvidia.github.io/libnvidia-container/gpgkey")
-        r.raise_for_status()
-
-        with open(f"{self.chroot}/key.gpg", "w") as f:
-            f.write(r.text)
-
-        self.run(["gpg", "-o", "/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg", "--dearmor", "/key.gpg"])
-
-        with open(f"{self.chroot}/etc/apt/sources.list.d/nvidia-container-toolkit.list", "w") as f:
-            f.write("deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] "
-                    "https://nvidia.github.io/libnvidia-container/stable/deb/$(ARCH) /")
-
-    def download_nvidia_driver(self):
-        prefix = "https://us.download.nvidia.com/XFree86/Linux-x86_64"
-
+    def prepare_nvidia_inputs(self):
+        input_path = os.environ.get("GENASIS_NVIDIA_INPUT_DIR")
+        if not input_path:
+            raise RuntimeError("Set GENASIS_NVIDIA_INPUT_DIR to the archived NVIDIA input directory")
+        source_dir = Path(input_path)
         version = get_manifest()["extensions"]["nvidia"]["current"]
-        filename = f"NVIDIA-Linux-x86_64-{version}-no-compat32.run"
-        result = f"{self.chroot}/{filename}"
+        filenames = (f"NVIDIA-Linux-x86_64-{version}-no-compat32.run",) + tuple(
+            f"{package}_{self.toolkit_version}_amd64.deb" for package in self.toolkit_packages
+        )
+        checksum_file = source_dir / "SHA256SUMS"
+        checksums = {}
+        for line in checksum_file.read_text().splitlines():
+            digest, filename = line.split(None, 1)
+            checksums[filename.lstrip("* ")] = digest
+        for filename in filenames:
+            path = source_dir / filename
+            with path.open("rb") as stream:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            if digest != checksums.get(filename):
+                raise RuntimeError(f"NVIDIA input checksum mismatch: {filename}")
+        destination = Path(self.chroot) / "tmp/genasis-nvidia-input"
+        destination.mkdir(parents=True, exist_ok=False)
+        for filename in filenames:
+            shutil.copy2(source_dir / filename, destination / filename)
+        os.chmod(destination / filenames[0], 0o755)
+        return destination, filenames
 
-        self.run(["wget", "-c", "-O", f"/{filename}", f"{prefix}/{version}/{filename}"])
-
-        os.chmod(result, 0o755)
-        return result
-
-    def install_nvidia_driver(self, kernel_version):
-        driver = self.download_nvidia_driver()
+    def install_nvidia_driver(self, kernel_version, driver):
 
         self.run(
             [
-                f"/{os.path.basename(driver)}",
+                f"/tmp/genasis-nvidia-input/{driver.name}",
                 "--skip-module-load",
                 "--silent",
                 f"--kernel-name={kernel_version}",
@@ -210,5 +221,3 @@ class NvidiaExtension(Extension):
                 "--kernel-module-type=open"
             ]
         )
-
-        os.unlink(driver)
