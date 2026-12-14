@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "1f3cd5ae8c602e05d69f7ad631f665c1bb8a3e1e"
-commit = "1f3cd5ae8c602e05d69f7ad631f665c1bb8a3e1e"
+branch = "135f76d2fb440a2cc309a9c27ca0a1cb14050b07"
+commit = "135f76d2fb440a2cc309a9c27ca0a1cb14050b07"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -18,6 +18,7 @@ modified_paths = [
   "src/freenas/usr/local/sbin/firmware_update.py",
   "src/freenas/usr/local/share/truenas/eula.html",
   "src/middlewared/debian/control",
+  "src/middlewared/debian/copyright",
   "src/middlewared/middlewared/alembic.ini",
   "src/middlewared/middlewared/alembic/initial.sql",
   "src/middlewared/middlewared/alembic/versions/26.1/2026-12-13_08-00_docker_registry_mirrors.py",
