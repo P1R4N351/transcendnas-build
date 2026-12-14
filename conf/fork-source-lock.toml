@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "b93c073fda5221f88695232c879ed5ec75bb7c4e"
-commit = "b93c073fda5221f88695232c879ed5ec75bb7c4e"
+branch = "da6c3492ca2029848545b4bc74b7d57684635066"
+commit = "da6c3492ca2029848545b4bc74b7d57684635066"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -16,6 +16,10 @@ modified_paths = [
   "src/middlewared/middlewared/alembic.ini",
   "src/middlewared/middlewared/alembic/initial.sql",
   "src/middlewared/middlewared/alembic/versions/26.1/2026-12-13_08-00_docker_registry_mirrors.py",
+  "src/middlewared/middlewared/alert/source/bond.py",
+  "src/middlewared/middlewared/alert/source/license_status.py",
+  "src/middlewared/middlewared/alert/source/network_bond_health.py",
+  "src/middlewared/middlewared/alert/source/proactive_support.py",
   "src/middlewared/middlewared/api/base/server/ws_handler/rpc.py",
   "src/middlewared/middlewared/api/v25_04_0/__init__.py",
   "src/middlewared/middlewared/api/v25_04_0/k8s_to_docker.py",
@@ -32,6 +36,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/alert.py",
   "src/middlewared/middlewared/plugins/apps/schema_normalization.py",
   "src/middlewared/middlewared/plugins/audit/backend.py",
+  "src/middlewared/middlewared/plugins/catalog/update.py",
   "src/middlewared/middlewared/plugins/datastore/connection.py",
   "src/middlewared/middlewared/plugins/datastore/read.py",
   "src/middlewared/middlewared/plugins/datastore/util.py",
@@ -57,16 +62,18 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/security/update.py",
   "src/middlewared/middlewared/plugins/smb.py",
   "src/middlewared/middlewared/plugins/smb_/util_smbconf.py",
+  "src/middlewared/middlewared/plugins/system/product.py",
   "src/middlewared/middlewared/plugins/system_general/update.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
   "src/middlewared/middlewared/plugins/vm/info.py",
   "src/middlewared/middlewared/pytest/unit/api/base/server/test_error_traceback_redaction.py",
   "src/middlewared/middlewared/pytest/unit/plugins/apps/test_normalize_gpu_options.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/catalog/test_preferred_trains.py",
   "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_license.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
-  "src/middlewared/middlewared/utils/security.py",
   "src/middlewared/middlewared/utils/network.py",
+  "src/middlewared/middlewared/utils/security.py",
   "src/middlewared_docs/requirements.txt",
 ]
 
