@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "3d92f0fd763e36eb3528afea80c502697f18bc10"
-commit = "3d92f0fd763e36eb3528afea80c502697f18bc10"
+branch = "01aebcade4515560c5aacc89333748bbf2cdcbbb"
+commit = "01aebcade4515560c5aacc89333748bbf2cdcbbb"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -147,6 +147,7 @@ modified_paths = [
   "src/middlewared/middlewared/utils/network.py",
   "src/middlewared/middlewared/utils/security.py",
   "src/middlewared_docs/requirements.txt",
+  "tests/unit/test_memory_ecc_health.py",
   "tests/unit/test_passdb.py",
   "tests/unit/test_utmp.py",
   "tests/unit/test_wtmpdb_y2038.py",
