@@ -23,6 +23,13 @@ def packaged_python(root):
             yield path
 
 
+def packaged_data(root):
+    # Match middlewared/setup.py's package_data directories and alembic.ini.
+    for name in ('alembic', 'assets', 'etc_files', 'migration'):
+        yield from (path for path in (root / name).rglob('*') if path.is_file())
+    yield root / 'alembic.ini'
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -40,9 +47,10 @@ def main():
         path.relative_to(args.source).as_posix()
         for path in chain(
             packaged_python(middleware_root),
+            packaged_data(middleware_root),
             (entry for entry in files_root.rglob('*') if entry.is_file()),
         )
-        if any(marker in path.read_text(errors='replace') for marker in MARKERS)
+        if path.is_file() and any(marker in path.read_text(errors='replace') for marker in MARKERS)
     )
     if marked:
         print(f'{len(marked)} installed source files retain separate Enterprise notices:')
