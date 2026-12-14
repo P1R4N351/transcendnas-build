@@ -65,6 +65,26 @@ class TestCheckoutOrigin(unittest.TestCase):
             self.source.checkout()
         self.assertEqual(output.read_text(), 'keep me')
 
+    def test_ignored_submodule_file_survives_origin_change(self):
+        seed = Path(self.temporary.name, 'seed')
+        seed.mkdir()
+        subprocess.run(['git', '-C', str(seed), 'init', '-q', '-b', 'main'], check=True)
+        (seed / '.gitignore').write_text('build-output/\n')
+        subprocess.run(['git', '-C', str(seed), 'add', '.gitignore'], check=True)
+        subprocess.run([
+            'git', '-C', str(seed), '-c', 'user.name=Test', '-c', 'user.email=test@example.com',
+            'commit', '-qm', 'ignore build output',
+        ], check=True)
+        self.git('-c', 'protocol.file.allow=always', 'submodule', 'add', '-q', str(seed), 'module')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.com',
+                 'commit', '-qam', 'add module')
+        output = self.root / 'module' / 'build-output' / 'artifact.deb'
+        output.parent.mkdir()
+        output.write_text('keep me')
+        with self.assertRaises(CallError):
+            self.source.checkout()
+        self.assertEqual(output.read_text(), 'keep me')
+
 
 if __name__ == '__main__':
     unittest.main()

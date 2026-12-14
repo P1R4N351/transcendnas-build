@@ -36,7 +36,11 @@ class GitPackageMixin:
             'git', '-C', self.source_path, 'status', '--porcelain',
             '--untracked-files=all', '--ignored', '--ignore-submodules=none',
         ], log=False).stdout
-        if status.strip():
+        submodule_status = run([
+            'git', '-C', self.source_path, 'submodule', 'foreach', '--recursive', '--quiet',
+            'git status --porcelain --ignored --untracked-files=all',
+        ], log=False).stdout
+        if status.strip() or submodule_status.strip():
             raise CallError(f'{self.name}: existing checkout contains local or ignored files')
 
     def check_existing_checkout_clean(self):
