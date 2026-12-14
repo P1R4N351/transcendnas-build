@@ -30,23 +30,42 @@ logger = logging.getLogger(__name__)
 
 class GitPackageMixin:
 
+    def run_checkout_step(self, command, *, cleanup_new_clone=False, attempts=3):
+        """Retry checkout steps without resetting a reused source tree."""
+        for attempt in range(1, attempts + 1):
+            result = run(command, check=False)
+            if result.returncode == 0:
+                return result
+            if cleanup_new_clone and os.path.isdir(self.source_path):
+                shutil.rmtree(self.source_path)
+            if attempt == attempts:
+                raise CallError(f'{self.name}: checkout command failed after {attempts} attempts: {command}')
+            logger.warning('%s: retrying checkout step %d/%d', self.name, attempt + 1, attempts)
+
     def check_existing_checkout_clean(self):
         """Permit an incomplete submodule update, but never overwrite edits."""
-        status = run(['git', '-C', self.source_path, 'status', '--porcelain',
-                      '--untracked-files=no', '--ignore-submodules=dirty'], log=False).stdout.splitlines()
-        gitlinks = {
-            line.split('\t', 1)[1]
-            for line in run(['git', '-C', self.source_path, 'ls-files', '--stage'], log=False).stdout.splitlines()
-            if line.startswith('160000 ') and '\t' in line
-        }
-        if any(line[3:] not in gitlinks for line in status):
-            raise CallError(f'{self.name}: existing checkout has local changes')
-        for path in gitlinks:
-            checkout = os.path.join(self.source_path, path)
-            if os.path.isdir(checkout) and run(
-                ['git', '-C', checkout, 'status', '--porcelain', '--untracked-files=no'], log=False
-            ).stdout.strip():
-                raise CallError(f'{self.name}: submodule {path} has local changes')
+        def check_tree(root, nested=False):
+            status = run(['git', '-C', root, 'status', '--porcelain',
+                          '--untracked-files=no', '--ignore-submodules=dirty'], log=False).stdout.splitlines()
+            gitlinks = {
+                line.split('\t', 1)[1]
+                for line in run(['git', '-C', root, 'ls-files', '--stage'], log=False).stdout.splitlines()
+                if line.startswith('160000 ') and '\t' in line
+            }
+            for line in status:
+                path = line[3:]
+                # Only an unstaged gitlink HEAD drift is recoverable by update.
+                if line[:2] != ' M' or path not in gitlinks:
+                    location = f'submodule {root}' if nested else 'existing checkout'
+                    raise CallError(f'{self.name}: {location} has local changes')
+                checkout = os.path.join(root, path)
+                if os.path.isdir(checkout):
+                    actual_root = run(['git', '-C', checkout, 'rev-parse', '--show-toplevel'],
+                                      check=False, log=False)
+                    if actual_root.returncode == 0 and os.path.realpath(actual_root.stdout.strip()) == os.path.realpath(checkout):
+                        check_tree(checkout, True)
+
+        check_tree(self.source_path)
 
     def checkout_archived_candidate(self, branch):
         """Use an explicitly supplied local mirror for unpublished fork commits."""
@@ -77,15 +96,18 @@ class GitPackageMixin:
                 raise CallError(f'{self.name}: existing checkout has a different origin')
             self.check_existing_checkout_clean()
         else:
-            run(self.git_args + ['clone', '--recurse', self.origin, self.source_path])
+            self.run_checkout_step(
+                self.git_args + ['clone', '--recurse', self.origin, self.source_path],
+                cleanup_new_clone=True,
+            )
 
-        run(['git', '-C', self.source_path, 'fetch', '--no-tags', str(mirror), revision])
+        self.run_checkout_step(['git', '-C', self.source_path, 'fetch', '--no-tags', str(mirror), revision])
         resolved = run(['git', '-C', self.source_path, 'rev-parse', 'FETCH_HEAD'],
                        log=False).stdout.strip()
         if resolved != revision:
             raise CallError(f'{self.name}: local mirror did not supply the locked commit')
         run(['git', '-C', self.source_path, 'checkout', '--detach', revision])
-        run(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
+        self.run_checkout_step(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
         self.update_git_manifest()
         logger.info('Checkout of archived source %r at %s complete', self.name, revision)
         return True
@@ -128,9 +150,11 @@ class GitPackageMixin:
             self.check_existing_checkout_clean()
             if run(['git', '-C', self.source_path, 'cat-file', '-e',
                     f'{branch}^{{commit}}'], check=False, log=False).returncode:
-                run(self.git_args + ['-C', self.source_path, 'fetch', '--no-tags', 'origin', branch])
+                self.run_checkout_step(
+                    self.git_args + ['-C', self.source_path, 'fetch', '--no-tags', 'origin', branch]
+                )
             run(['git', '-C', self.source_path, 'checkout', '--detach', branch])
-            run(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
+            self.run_checkout_step(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
             self.update_git_manifest()
             logger.info('Checkout of existing exact source %r at %s complete', self.name, branch)
             return

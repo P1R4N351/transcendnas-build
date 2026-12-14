@@ -113,6 +113,17 @@ class TestExtensionCleanup(unittest.TestCase):
 
 
 class TestExactSourceRetry(unittest.TestCase):
+    def test_transient_fetch_retry_preserves_reused_checkout(self):
+        with tempfile.TemporaryDirectory() as root:
+            marker = Path(root, 'cached-source')
+            marker.write_text('keep')
+            package = SimpleNamespace(source_path=root, name='test')
+            outcomes = [SimpleNamespace(returncode=1), SimpleNamespace(returncode=0)]
+            with patch('scale_build.packages.git.run', side_effect=outcomes) as command:
+                GitPackageMixin.run_checkout_step(package, ['git', 'fetch'])
+            self.assertEqual(command.call_count, 2)
+            self.assertEqual(marker.read_text(), 'keep')
+
     def test_incomplete_submodule_update_retries_without_overwriting_edits(self):
         def git(*args):
             return subprocess.check_output(['git', *args], text=True).strip()
@@ -143,9 +154,56 @@ class TestExactSourceRetry(unittest.TestCase):
             check = GitPackageMixin.check_existing_checkout_clean
             git('-C', str(parent / 'dep'), 'checkout', '-q', second)
             check(package)
+            git('-C', str(parent), 'add', 'dep')
+            with self.assertRaisesRegex(CallError, 'local changes'):
+                check(package)
+            git('-C', str(parent), 'reset', '-q', 'dep')
             (parent / 'dep' / 'content').write_text('user edit')
             with self.assertRaisesRegex(CallError, 'submodule'):
                 check(package)
+
+    def test_nested_submodule_head_drift_can_resume(self):
+        def git(*args):
+            return subprocess.check_output(['git', *args], text=True).strip()
+
+        with tempfile.TemporaryDirectory() as root:
+            grand = Path(root, 'grand')
+            child = Path(root, 'child')
+            parent = Path(root, 'parent')
+            for repo in (grand, child, parent):
+                git('init', '-q', str(repo))
+                git('-C', str(repo), 'config', 'user.email', 'test@example.invalid')
+                git('-C', str(repo), 'config', 'user.name', 'Test')
+            (grand / 'content').write_text('first')
+            git('-C', str(grand), 'add', 'content')
+            git('-C', str(grand), 'commit', '-qm', 'first')
+            first = git('-C', str(grand), 'rev-parse', 'HEAD')
+            (grand / 'content').write_text('second')
+            git('-C', str(grand), 'commit', '-qam', 'second')
+            second = git('-C', str(grand), 'rev-parse', 'HEAD')
+
+            git('-C', str(child), '-c', 'protocol.file.allow=always', 'submodule',
+                'add', '-q', str(grand), 'inner')
+            git('-C', str(child / 'inner'), 'checkout', '-q', first)
+            git('-C', str(child), 'add', '.')
+            git('-C', str(child), 'commit', '-qm', 'pin grand first')
+            child_first = git('-C', str(child), 'rev-parse', 'HEAD')
+            git('-C', str(child / 'inner'), 'checkout', '-q', second)
+            git('-C', str(child), 'add', 'inner')
+            git('-C', str(child), 'commit', '-qm', 'pin grand second')
+            child_second = git('-C', str(child), 'rev-parse', 'HEAD')
+
+            git('-C', str(parent), '-c', 'protocol.file.allow=always', 'submodule',
+                'add', '-q', str(child), 'dep')
+            git('-C', str(parent / 'dep'), 'checkout', '-q', child_first)
+            git('-C', str(parent / 'dep'), '-c', 'protocol.file.allow=always',
+                'submodule', 'update', '-q', '--init', '--recursive')
+            git('-C', str(parent), 'add', '.')
+            git('-C', str(parent), 'commit', '-qm', 'pin child first')
+
+            git('-C', str(parent / 'dep'), 'checkout', '-q', child_second)
+            package = SimpleNamespace(source_path=str(parent), name='test')
+            GitPackageMixin.check_existing_checkout_clean(package)
 
 
 if __name__ == '__main__':
