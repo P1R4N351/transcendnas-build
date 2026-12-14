@@ -5,6 +5,7 @@
 
 """A second-disk failure must restore every EFI loader and shared GRUB modules."""
 
+import ast
 import shutil
 import sys
 import tempfile
@@ -198,11 +199,14 @@ class TestGrubRollback(unittest.TestCase):
                   patch.object(installer, 'get_partition_guid',
                                return_value=installer.EFI_SYSTEM_PARTITION_GUID),
                   patch.object(installer, 'get_partition', side_effect=lambda disk, number: disk)):
-                with self.assertRaisesRegex(RuntimeError, 'GRUB restoration failed'):
+                with self.assertRaisesRegex(RuntimeError, 'GRUB restoration failed') as failure:
                     installer.install_grub_on_boot_disks(str(root), ['disk1', 'disk2'], 'old-root')
 
             self.assertEqual(modules.read_text(), 'new-modules')
             self.assertEqual((partitions['disk1'] / 'EFI/debian/grubx64.efi').read_text(), 'new-loader')
+            backups = ast.literal_eval(str(failure.exception).split('backups retained at ', 1)[1])
+            for backup in backups:
+                shutil.rmtree(backup)
 
 
 if __name__ == '__main__':
