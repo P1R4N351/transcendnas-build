@@ -26,6 +26,7 @@ RETIRED_API_METHODS = {
     ('K8stoDockerMigrationService', 'list_backups'),
     ('K8stoDockerMigrationService', 'migrate'),
 }
+RETIRED_DATABASE_TABLES = {'services_kubernetes'}
 
 
 def git(repo: Path, *args: str) -> str:
@@ -91,6 +92,35 @@ def plugin_api_methods(repo: Path, revision: str) -> set[tuple[str, str]]:
     return methods
 
 
+def plugin_database_models(repo: Path, revision: str) -> dict[str, set[str]]:
+    paths = git(
+        repo, 'ls-tree', '-r', '--name-only', revision,
+        'src/middlewared/middlewared/plugins',
+    ).splitlines()
+    tables = {}
+    for path in paths:
+        if not path.endswith('.py'):
+            continue
+        module = ast.parse(git(repo, 'show', f'{revision}:{path}'), filename=path)
+        for cls in module.body:
+            if not isinstance(cls, ast.ClassDef):
+                continue
+            fields = {}
+            for entry in cls.body:
+                if (isinstance(entry, ast.Assign) and len(entry.targets) == 1 and
+                        isinstance(entry.targets[0], ast.Name)):
+                    fields[entry.targets[0].id] = entry.value
+            name = fields.get('__tablename__')
+            if not isinstance(name, ast.Constant) or not isinstance(name.value, str):
+                continue
+            tables[name.value] = {
+                field for field, value in fields.items()
+                if (isinstance(value, ast.Call) and isinstance(value.func, ast.Attribute) and
+                    value.func.attr == 'Column')
+            }
+    return tables
+
+
 def check(middleware: Path, webui: Path, lock_path: Path) -> None:
     lock = tomllib.loads(lock_path.read_text())
     ui_lock = lock['truenas_webui']
@@ -119,6 +149,19 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
     if missing_methods:
         raise SystemExit(f'25.04 middleware API methods disappeared: {sorted(missing_methods)}')
 
+    baseline_tables = plugin_database_models(middleware, middleware_lock['baseline_commit'])
+    selected_tables = plugin_database_models(middleware, middleware_lock['commit'])
+    missing_tables = baseline_tables.keys() - selected_tables.keys() - RETIRED_DATABASE_TABLES
+    if missing_tables:
+        raise SystemExit(f'25.04 database models disappeared: {sorted(missing_tables)}')
+    missing_columns = {
+        table: sorted(columns - selected_tables[table])
+        for table, columns in baseline_tables.items()
+        if table in selected_tables and columns - selected_tables[table]
+    }
+    if missing_columns:
+        raise SystemExit(f'25.04 database columns disappeared: {missing_columns}')
+
     changed = git(
         middleware, 'diff', '--name-status', middleware_lock['baseline_commit'],
         middleware_lock['commit'], '--', 'src/middlewared/middlewared/plugins',
@@ -131,7 +174,8 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
     print(
         f'25.04 source surfaces retained: {len(ui_routes(webui, ui_lock["baseline_commit"]))} '
         f'UI routes, {len(API_VERSIONS)} API schema versions, '
-        f'{len(baseline_methods) - len(RETIRED_API_METHODS)} middleware API methods; '
+        f'{len(baseline_methods) - len(RETIRED_API_METHODS)} middleware API methods, '
+        f'{len(baseline_tables) - len(RETIRED_DATABASE_TABLES)} database tables; '
         f'{len(deleted)} approved Kubernetes migration plugin files retired.'
     )
 
