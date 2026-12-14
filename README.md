@@ -114,8 +114,8 @@ sudo env GENASIS_NVIDIA_INPUT_DIR=/path/to/nvidia-inputs make update
 sudo make iso
 ```
 
-`make checkout` is configured to pin 37 package sources to the shipped source
-manifest and fork lock. Debian 13 supplies Python, OpenSSL, and util-linux in
+`make checkout` selects the package sources recorded in the build manifest.
+Debian 13 supplies Python, OpenSSL, and util-linux in
 place of the three older Debian 12 forks. The verification targets are also
 prerequisites of the package build.
 Package, update, and ISO targets require root; the pinned fork URLs are accepted
