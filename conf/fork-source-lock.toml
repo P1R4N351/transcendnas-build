@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "8843aa6b4896cdb9341dcc75f9343c960c8fb24f"
-commit = "8843aa6b4896cdb9341dcc75f9343c960c8fb24f"
+branch = "103d33318d2909d2f120834a2eaf66ad8b74b3ee"
+commit = "103d33318d2909d2f120834a2eaf66ad8b74b3ee"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -84,8 +84,8 @@ modified_paths = [
   "src/middlewared/middlewared/api/v25_04_2/nvmet_port_subsys.py",
   "src/middlewared/middlewared/api/v25_04_2/nvmet_subsys.py",
   "src/middlewared/middlewared/api/v25_04_2/pool_snapshottask.py",
-  "src/middlewared/middlewared/api/v25_04_2/reporting.py",
   "src/middlewared/middlewared/api/v25_04_2/rdma.py",
+  "src/middlewared/middlewared/api/v25_04_2/reporting.py",
   "src/middlewared/middlewared/api/v25_04_2/vm.py",
   "src/middlewared/middlewared/apps/websocket_app.py",
   "src/middlewared/middlewared/etc_files/docker/daemon.json.py",
@@ -101,8 +101,8 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/apps_images/update_alerts.py",
   "src/middlewared/middlewared/plugins/audit/backend.py",
   "src/middlewared/middlewared/plugins/catalog/update.py",
-  "src/middlewared/middlewared/plugins/cloud_sync.py",
   "src/middlewared/middlewared/plugins/catalog/utils.py",
+  "src/middlewared/middlewared/plugins/cloud_sync.py",
   "src/middlewared/middlewared/plugins/datastore/connection.py",
   "src/middlewared/middlewared/plugins/datastore/read.py",
   "src/middlewared/middlewared/plugins/datastore/util.py",
