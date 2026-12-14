@@ -158,8 +158,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "c086fb462d0010b9ee30636c6dfb685edc40991e"
-commit = "c086fb462d0010b9ee30636c6dfb685edc40991e"
+branch = "95e6113846a85176bc7f35b75aec84e80e0ee912"
+commit = "95e6113846a85176bc7f35b75aec84e80e0ee912"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "scripts/ui/environment.ts.template",
@@ -177,6 +177,9 @@ modified_paths = [
   "src/app/modules/layout/copyright-line/copyright-line.component.html",
   "src/app/modules/layout/copyright-line/copyright-line.component.spec.ts",
   "src/app/modules/layout/copyright-line/copyright-line.component.ts",
+  "src/app/pages/credentials/kmip/kmip.component.html",
+  "src/app/pages/credentials/kmip/kmip.component.spec.ts",
+  "src/app/pages/credentials/kmip/kmip.component.ts",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.html",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.spec.ts",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.ts",
