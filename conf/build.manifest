@@ -659,7 +659,7 @@ sources:
     - "yarn install --immutable --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: 1990fc07895d600a0dbccc729deef0a1a9b08b98
+  branch: 7ea3916e79f3edf382b66e89023861c0145c2ca7
   secret_env: ["SENTRY_AUTH_TOKEN"]
 
 - name: sedutil

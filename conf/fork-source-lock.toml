@@ -154,12 +154,20 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "1990fc07895d600a0dbccc729deef0a1a9b08b98"
-commit = "1990fc07895d600a0dbccc729deef0a1a9b08b98"
+branch = "7ea3916e79f3edf382b66e89023861c0145c2ca7"
+commit = "7ea3916e79f3edf382b66e89023861c0145c2ca7"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
+  "src/app/helpers/copyright-text.helper.spec.ts",
+  "src/app/helpers/copyright-text.helper.ts",
+  "src/app/helptext/about.ts",
   "src/app/modules/feedback/components/file-ticket-licensed/file-ticket-licensed.component.html",
   "src/app/modules/feedback/components/file-ticket-licensed/file-ticket-licensed.component.spec.ts",
+  "src/app/modules/layout/admin-layout/admin-layout.component.html",
+  "src/app/modules/layout/admin-layout/admin-layout.component.ts",
+  "src/app/modules/layout/copyright-line/copyright-line.component.html",
+  "src/app/modules/layout/copyright-line/copyright-line.component.spec.ts",
+  "src/app/modules/layout/copyright-line/copyright-line.component.ts",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.html",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.spec.ts",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.ts",
@@ -204,6 +212,7 @@ modified_paths = [
   "src/app/pages/system/general-settings/support/eula/eula.component.html",
   "src/app/pages/system/system.routes.ts",
   "src/app/store/eula/eula.effects.ts",
+  "src/environments/environment.prod.ts",
 ]
 
 [truenas_installer]
