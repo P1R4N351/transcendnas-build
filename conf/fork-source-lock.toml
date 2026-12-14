@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "49cae32320ee7552073763c00216b3173061afb1"
-commit = "49cae32320ee7552073763c00216b3173061afb1"
+branch = "54b0a6ada7789a1511e6b513ef051831c7313bea"
+commit = "54b0a6ada7789a1511e6b513ef051831c7313bea"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -20,8 +20,12 @@ modified_paths = [
   "src/middlewared/middlewared/alert/source/bond.py",
   "src/middlewared/middlewared/alert/source/enclosure_status.py",
   "src/middlewared/middlewared/alert/source/failover_disks.py",
+  "src/middlewared/middlewared/alert/source/failover_interfaces.py",
   "src/middlewared/middlewared/alert/source/failover_nics.py",
+  "src/middlewared/middlewared/alert/source/failover_remote_inaccessible.py",
+  "src/middlewared/middlewared/alert/source/failover_sync.py",
   "src/middlewared/middlewared/alert/source/ipmi_sensor_health.py",
+  "src/middlewared/middlewared/alert/source/kmip.py",
   "src/middlewared/middlewared/alert/source/license_status.py",
   "src/middlewared/middlewared/alert/source/memory_ecc_health.py",
   "src/middlewared/middlewared/alert/source/memory_errors.py",
