@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "e1f2927e29cd9ca4aca9f47e52ac7b423acfe3fe"
-commit = "e1f2927e29cd9ca4aca9f47e52ac7b423acfe3fe"
+branch = "f59628704cbd68354039046fec1ed4515e217d30"
+commit = "f59628704cbd68354039046fec1ed4515e217d30"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -150,6 +150,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/trigger_migration.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/utils.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/yaml.py",
+  "src/middlewared/middlewared/plugins/mail.py",
   "src/middlewared/middlewared/plugins/nfs.py",
   "src/middlewared/middlewared/plugins/pool_/dataset_encryption_info.py",
   "src/middlewared/middlewared/plugins/pool_/dataset_encryption_operations.py",
