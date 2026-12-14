@@ -219,8 +219,11 @@ def clean_rootfs():
         if f.startswith('ssh_host_') and (f.endswith('_key') or f.endswith('_key.pub') or f.endswith('key-cert.pub')):
             os.unlink(os.path.join(ssh_keys, f))
 
+    # Keep package documentation: Debian and fork package copyright notices
+    # are installed under /usr/share/doc and must accompany the image.
+    if not glob.glob(os.path.join(CHROOT_BASEDIR, 'usr/share/doc', '*', 'copyright')):
+        raise RuntimeError('Root filesystem has no installed package copyright notices')
     for path in (
-        os.path.join(CHROOT_BASEDIR, 'usr/share/doc'),
         os.path.join(CHROOT_BASEDIR, 'var/cache/apt'),
         os.path.join(CHROOT_BASEDIR, 'var/lib/apt/lists'),
         os.path.join(CHROOT_BASEDIR, 'var/trash'),
