@@ -5,16 +5,20 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "7bf195fc4793271e330cc4d8682c6051b373b9d2"
-commit = "7bf195fc4793271e330cc4d8682c6051b373b9d2"
+branch = "19347423765bd9b484f1a94deddcc80c527d5933"
+commit = "19347423765bd9b484f1a94deddcc80c527d5933"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
   "debian/debian/postinst",
   "debian/debian/preinst",
+  "src/freenas/debian/control",
+  "src/freenas/debian/copyright",
   "src/freenas/debian/truenas-files.links",
   "src/freenas/etc/tmpfiles.d/login-accounting.conf",
   "src/freenas/etc/tmpfiles.d/rpc-pipefs.conf",
+  "src/freenas/usr/lib/netdata/python.d/cputemp.chart.py",
+  "src/freenas/usr/lib/netdata/python.d/third_party/lm_sensors.py",
   "src/freenas/usr/local/sbin/firmware_update.py",
   "src/freenas/usr/local/share/truenas/eula.html",
   "src/middlewared/debian/control",
