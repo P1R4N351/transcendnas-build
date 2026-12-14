@@ -517,7 +517,7 @@ sources:
     - "dpkg-buildpackage -us -uc -b"
 - name: truenas_spdk
   repo: https://github.com/truenas/truenas_spdk
-  branch: dfa4ae6b0c5bb2d1b795eaee7ac02ead409a9f7a
+  branch: 65cb8c7e3a53bd9df89694b185212cfe38bda1c3
   generate_version: false
   env:
     PIP_BREAK_SYSTEM_PACKAGES: "1"
@@ -710,7 +710,7 @@ sources:
   branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: 9300713826c64fd8510f7620bd1b095f36f78de1
+  branch: 6d64e9187c3293a27ff0558f1e67d4a536523bcb
   subdir: debian
   subpackages:
     - name: middlewared

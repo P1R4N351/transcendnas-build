@@ -81,6 +81,8 @@ webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
 check_commit('nfs4xdr_acl_tools')
 spdk = check_commit('truenas_spdk')
+if 'dh_installsystemd --no-enable --no-start' not in (spdk / 'debian/rules').read_text():
+    raise SystemExit('SPDK package starts unconfigured NVMe-oF service by default')
 pyos = check_commit('truenas_pyos')
 pyos_links = (pyos / 'debian/python3-truenas-pyos.links').read_text()
 if any(line.strip() and not line.lstrip().startswith('#') for line in pyos_links.splitlines()):
@@ -95,6 +97,8 @@ if '\n libaio1,\n' in spdk_control or '\n libicu72,\n' in spdk_control:
     raise SystemExit('SPDK package still has Debian 12-only runtime dependencies')
 if '\n ${shlibs:Depends}' not in spdk_control:
     raise SystemExit('SPDK package no longer uses generated shared-library dependencies')
+if 'systemctl mask ipa-epn.service ipa-epn.timer' not in (middleware / 'debian/debian/postinst').read_text():
+    raise SystemExit('IPA notification timer would start its masked service at boot')
 for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'truenas_binaries', 'grub2', 'truenas_ipaclient'):
     check_commit(package)
 check_commit('python_truenas_requirements')
