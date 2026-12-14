@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "6cdf6cc743926f5a3cdd30796df5fee11cd7b800"
-commit = "6cdf6cc743926f5a3cdd30796df5fee11cd7b800"
+branch = "23e3a758efaa54fa6b5c15b7195698f48485a206"
+commit = "23e3a758efaa54fa6b5c15b7195698f48485a206"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -75,6 +75,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/apps_images/update_alerts.py",
   "src/middlewared/middlewared/plugins/audit/backend.py",
   "src/middlewared/middlewared/plugins/catalog/update.py",
+  "src/middlewared/middlewared/plugins/cloud_sync.py",
   "src/middlewared/middlewared/plugins/datastore/connection.py",
   "src/middlewared/middlewared/plugins/datastore/read.py",
   "src/middlewared/middlewared/plugins/datastore/util.py",
@@ -178,6 +179,7 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_license.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_element_types.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_enclosure2_query.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/test_cloud_sync_config_safety.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_ipmi_sensors_model.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
   "src/middlewared/middlewared/pytest/unit/plugins/update/test_download_integrity.py",
