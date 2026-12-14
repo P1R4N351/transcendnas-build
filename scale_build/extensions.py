@@ -101,19 +101,24 @@ class Extension:
         raise NotImplementedError
 
     def build_extension(self, name, dst_path):
-        changed_files = [
-            os.path.relpath(filename, self.chroot)
-            for filename in map(
-                lambda filename: os.path.join(os.getcwd(), filename),
-                run(
-                    ["rsync", "-avn", "--out-format=%f", f"{self.chroot}/", f"{self.chroot_base}/"],
-                    log=False,
-                ).stdout.split("\n")
-            )
-            if os.path.abspath(filename).startswith(os.path.abspath(self.chroot))
-        ]
+        changed_files = set()
+        changes = run(
+            ["rsync", "-aicn", "--out-format=%n", f"{self.chroot}/", f"{self.chroot_base}/"],
+            log=False,
+        ).stdout.splitlines()
+        for name_in_root in changes:
+            relative = Path(name_in_root)
+            if relative.is_absolute() or ".." in relative.parts:
+                raise RuntimeError(f"Unsafe extension path from rsync: {name_in_root!r}")
+            source = Path(self.chroot) / relative
+            if source.is_file() or source.is_symlink():
+                changed_files.add(relative.as_posix())
 
-        sysext_files = [f for f in changed_files if f.startswith("usr/") and not (f.startswith("usr/src/"))]
+        sysext_files = {
+            path for path in changed_files if path.startswith("usr/") and not path.startswith("usr/src/")
+        }
+        if not sysext_files:
+            raise RuntimeError(f"{name} extension has no changed /usr files")
 
         for root, dirs, files in os.walk(self.chroot, topdown=False):
             for f in files:
