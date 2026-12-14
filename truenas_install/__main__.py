@@ -182,6 +182,115 @@ def andjoin(array, singular, plural):
     return ", ".join(array[:-1]) + f" and {array[-1]} {plural}"
 
 
+def install_grub_on_boot_disks(root, disks, old_root):
+    """Keep all EFI loaders and shared modules recoverable until every disk succeeds."""
+    os.makedirs(f"{root}/boot/efi", exist_ok=True)
+    esp_backups = []
+    modules_backup = None
+    retain_backups = False
+    grub_modules = f"{root}/boot/grub/x86_64-efi"
+    try:
+        if old_root is not None:
+            modules_backup = tempfile.mkdtemp(prefix="truenas-grub-modules-")
+            if os.path.isdir(grub_modules):
+                shutil.copytree(grub_modules, os.path.join(modules_backup, "x86_64-efi"))
+
+        for i, disk in enumerate(disks):
+            if old_root is None:
+                efi_partition_number = 2
+                run_command(["chroot", root, "grub-install", "--target=i386-pc", f"/dev/{disk}"])
+            else:
+                partition_1_guid = None
+                with contextlib.suppress(Exception):
+                    partition_1_guid = get_partition_guid(disk, 1)
+                if partition_1_guid == BIOS_BOOT_PARTITION_GUID:
+                    run_command(["chroot", root, "grub-install", "--target=i386-pc", f"/dev/{disk}"])
+
+                efi_partition_number = None
+                if partition_1_guid == EFI_SYSTEM_PARTITION_GUID:
+                    efi_partition_number = 1
+                else:
+                    with contextlib.suppress(Exception):
+                        if get_partition_guid(disk, 2) == EFI_SYSTEM_PARTITION_GUID:
+                            efi_partition_number = 2
+
+            if efi_partition_number is None or get_partition_guid(disk, efi_partition_number) != EFI_SYSTEM_PARTITION_GUID:
+                continue
+
+            partition = get_partition(disk, efi_partition_number)
+            if old_root is None:
+                run_command(["chroot", root, "mkdosfs", "-F", "32", "-s", "1", "-n", "EFI", partition])
+
+            run_command(["chroot", root, "mount", "-t", "vfat", partition, "/boot/efi"])
+            try:
+                if old_root is not None:
+                    backup = tempfile.mkdtemp(prefix="truenas-esp-backup-")
+                    try:
+                        for entry in ("debian", "boot"):
+                            source = f"{root}/boot/efi/EFI/{entry}"
+                            if os.path.isdir(source):
+                                shutil.copytree(source, os.path.join(backup, entry))
+                    except Exception:
+                        shutil.rmtree(backup)
+                        raise
+                    esp_backups.append((partition, backup))
+
+                grub_cmd = ["chroot", root, "grub-install", "--target=x86_64-efi",
+                            "--efi-directory=/boot/efi", "--bootloader-id=debian",
+                            "--recheck", "--no-floppy", "--no-nvram"]
+                run_command(grub_cmd)
+                run_command(["chroot", root, "mkdir", "-p", "/boot/efi/EFI/boot"])
+                run_command(["chroot", root, "cp", "/boot/efi/EFI/debian/grubx64.efi",
+                             "/boot/efi/EFI/boot/bootx64.efi"])
+
+                if os.path.exists("/sys/firmware/efi") and old_root is None:
+                    run_command(["chroot", root, "efibootmgr", "-c", "-d", f"/dev/{disk}",
+                                 "-p", f"{efi_partition_number}", "-L", f"TrueNAS-{i}",
+                                 "-l", "/EFI/debian/grubx64.efi"])
+            finally:
+                run_command(["chroot", root, "umount", "/boot/efi"])
+    except Exception as install_error:
+        restoration_errors = []
+        if old_root is not None:
+            for partition, backup in reversed(esp_backups):
+                try:
+                    run_command(["chroot", root, "mount", "-t", "vfat", partition, "/boot/efi"])
+                    try:
+                        for entry in ("debian", "boot"):
+                            destination = f"{root}/boot/efi/EFI/{entry}"
+                            if os.path.isdir(destination):
+                                shutil.rmtree(destination)
+                            source = os.path.join(backup, entry)
+                            if os.path.isdir(source):
+                                shutil.copytree(source, destination)
+                    finally:
+                        run_command(["chroot", root, "umount", "/boot/efi"])
+                except Exception as error:
+                    restoration_errors.append(f"{partition}: {error}")
+            if modules_backup is not None:
+                try:
+                    if os.path.isdir(grub_modules):
+                        shutil.rmtree(grub_modules)
+                    saved_modules = os.path.join(modules_backup, "x86_64-efi")
+                    if os.path.isdir(saved_modules):
+                        shutil.copytree(saved_modules, grub_modules)
+                except Exception as error:
+                    restoration_errors.append(f"GRUB modules: {error}")
+        if restoration_errors:
+            retain_backups = True
+            raise RuntimeError(
+                f"GRUB restoration failed: {restoration_errors}; backups retained at "
+                f"{[path for _, path in esp_backups] + [modules_backup]}"
+            ) from install_error
+        raise
+    finally:
+        if not retain_backups:
+            for _, backup in esp_backups:
+                shutil.rmtree(backup)
+            if modules_backup is not None:
+                shutil.rmtree(modules_backup)
+
+
 def precheck(old_root):
     services = [
         ("dynamicdns", "Dynamic DNS", "inadyn", None),
@@ -614,92 +723,7 @@ def main():
                                 with contextlib.suppress(Exception):
                                     os.unlink(os.path.join("/sys/firmware/efi/efivars", item))
 
-                    os.makedirs(f"{root}/boot/efi", exist_ok=True)
-                    for i, disk in enumerate(disks):
-                        if old_root is None:
-                            efi_partition_number = 2
-                            run_command([
-                                "chroot", root, "grub-install", "--target=i386-pc", f"/dev/{disk}"
-                            ])
-                        else:
-                            # Upgrades may use either the SCALE or migrated CORE layout.
-                            partition_1_guid = None
-                            with contextlib.suppress(Exception):
-                                partition_1_guid = get_partition_guid(disk, 1)
-                            if partition_1_guid == BIOS_BOOT_PARTITION_GUID:
-                                run_command([
-                                    "chroot", root, "grub-install", "--target=i386-pc", f"/dev/{disk}"
-                                ])
-
-                            efi_partition_number = None
-                            if partition_1_guid == EFI_SYSTEM_PARTITION_GUID:
-                                efi_partition_number = 1
-                            else:
-                                with contextlib.suppress(Exception):
-                                    if get_partition_guid(disk, 2) == EFI_SYSTEM_PARTITION_GUID:
-                                        efi_partition_number = 2
-
-                        if efi_partition_number is None or get_partition_guid(disk, efi_partition_number) != EFI_SYSTEM_PARTITION_GUID:
-                            continue
-
-                        partition = get_partition(disk, efi_partition_number)
-                        if old_root is None:
-                            run_command(["chroot", root, "mkdosfs", "-F", "32", "-s", "1", "-n", "EFI", partition])
-
-                        run_command(["chroot", root, "mount", "-t", "vfat", partition, "/boot/efi"])
-                        esp_backup = None
-                        try:
-                            if old_root is not None:
-                                # Keep the working loaders until their replacements
-                                # are installed. A failed upgrade must still boot.
-                                esp_backup = tempfile.TemporaryDirectory(prefix="truenas-esp-backup-")
-                                for entry in ("debian", "boot"):
-                                    source = f"{root}/boot/efi/EFI/{entry}"
-                                    if os.path.isdir(source):
-                                        shutil.copytree(source, os.path.join(esp_backup.name, entry))
-                                grub_modules = f"{root}/boot/grub/x86_64-efi"
-                                if os.path.isdir(grub_modules):
-                                    shutil.copytree(grub_modules, os.path.join(esp_backup.name, "grub-x86_64-efi"))
-
-                            try:
-                                grub_cmd = ["chroot", root, "grub-install", "--target=x86_64-efi",
-                                            "--efi-directory=/boot/efi",
-                                            "--bootloader-id=debian",
-                                            "--recheck",
-                                            "--no-floppy",
-                                            "--no-nvram"]
-                                run_command(grub_cmd)
-
-                                run_command(["chroot", root, "mkdir", "-p", "/boot/efi/EFI/boot"])
-                                run_command(["chroot", root, "cp", "/boot/efi/EFI/debian/grubx64.efi",
-                                             "/boot/efi/EFI/boot/bootx64.efi"])
-
-                                if os.path.exists("/sys/firmware/efi") and old_root is None:
-                                    run_command(["chroot", root, "efibootmgr", "-c",
-                                                 "-d", f"/dev/{disk}",
-                                                 "-p", f"{efi_partition_number}",
-                                                 "-L", f"TrueNAS-{i}",
-                                                 "-l", "/EFI/debian/grubx64.efi"])
-                            except Exception:
-                                if esp_backup is not None:
-                                    for entry in ("debian", "boot"):
-                                        destination = f"{root}/boot/efi/EFI/{entry}"
-                                        if os.path.isdir(destination):
-                                            shutil.rmtree(destination)
-                                        source = os.path.join(esp_backup.name, entry)
-                                        if os.path.isdir(source):
-                                            shutil.copytree(source, destination)
-                                    grub_modules = f"{root}/boot/grub/x86_64-efi"
-                                    if os.path.isdir(grub_modules):
-                                        shutil.rmtree(grub_modules)
-                                    backed_up_modules = os.path.join(esp_backup.name, "grub-x86_64-efi")
-                                    if os.path.isdir(backed_up_modules):
-                                        shutil.copytree(backed_up_modules, grub_modules)
-                                raise
-                        finally:
-                            if esp_backup is not None:
-                                esp_backup.cleanup()
-                            run_command(["chroot", root, "umount", "/boot/efi"])
+                    install_grub_on_boot_disks(root, disks, old_root)
                 else:
                     write_progress(0.96, "No need to update GRUB in ESP")
             finally:
