@@ -236,14 +236,15 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "9ede9e7940b9c4c99869c1a7833ff796afc63dcc"
-commit = "9ede9e7940b9c4c99869c1a7833ff796afc63dcc"
+branch = "4ba58403010019fae440d91ca38278063c634c0a"
+commit = "4ba58403010019fae440d91ca38278063c634c0a"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
   "scripts/ui/environment.ts.template",
   "src/app/constants/basic-root-nodes.constant.ts",
   "src/app/constants/empty-configs.ts",
+  "src/app/enums/docker-config.interface.ts",
   "src/app/enums/empty-type.enum.ts",
   "src/app/enums/nvme-of.enum.ts",
   "src/app/enums/role.enum.ts",
@@ -302,6 +303,9 @@ modified_paths = [
   "src/app/modules/layout/copyright-line/copyright-line.component.spec.ts",
   "src/app/modules/layout/copyright-line/copyright-line.component.ts",
   "src/app/modules/translate/translate.helper.ts",
+  "src/app/pages/apps/components/catalog-settings/apps-settings.component.html",
+  "src/app/pages/apps/components/catalog-settings/apps-settings.component.spec.ts",
+  "src/app/pages/apps/components/catalog-settings/apps-settings.component.ts",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.html",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.spec.ts",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.ts",
