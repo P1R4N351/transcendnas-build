@@ -5,16 +5,16 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "a127d258394ff61e2e3852119751fd4a8c4beb14"
-commit = "a127d258394ff61e2e3852119751fd4a8c4beb14"
+branch = "1f3cd5ae8c602e05d69f7ad631f665c1bb8a3e1e"
+commit = "1f3cd5ae8c602e05d69f7ad631f665c1bb8a3e1e"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
   "debian/debian/postinst",
   "debian/debian/preinst",
+  "src/freenas/debian/truenas-files.links",
   "src/freenas/etc/tmpfiles.d/login-accounting.conf",
   "src/freenas/etc/tmpfiles.d/rpc-pipefs.conf",
-  "src/freenas/debian/truenas-files.links",
   "src/freenas/usr/local/sbin/firmware_update.py",
   "src/freenas/usr/local/share/truenas/eula.html",
   "src/middlewared/debian/control",
@@ -59,8 +59,8 @@ modified_paths = [
   "src/middlewared/middlewared/api/v25_04_2/k8s_to_docker.py",
   "src/middlewared/middlewared/apps/websocket_app.py",
   "src/middlewared/middlewared/etc_files/docker/daemon.json.py",
-  "src/middlewared/middlewared/etc_files/netdata/netdata.conf.mako",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
+  "src/middlewared/middlewared/etc_files/netdata/netdata.conf.mako",
   "src/middlewared/middlewared/etc_files/nfs.conf.mako",
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
   "src/middlewared/middlewared/plugins/alert.py",
@@ -72,12 +72,18 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/datastore/util.py",
   "src/middlewared/middlewared/plugins/docker/backup.py",
   "src/middlewared/middlewared/plugins/docker/update.py",
+  "src/middlewared/middlewared/plugins/enclosure2.py",
   "src/middlewared/middlewared/plugins/enclosure_/enclosure2.py",
   "src/middlewared/middlewared/plugins/enclosure_/enclosure_class.py",
   "src/middlewared/middlewared/plugins/enclosure_/fseries_drive_identify.py",
+  "src/middlewared/middlewared/plugins/enclosure_/jbof/__init__.py",
+  "src/middlewared/middlewared/plugins/enclosure_/jbof/es24n.py",
+  "src/middlewared/middlewared/plugins/enclosure_/jbof/utils.py",
+  "src/middlewared/middlewared/plugins/enclosure_/jbof_enclosures.py",
   "src/middlewared/middlewared/plugins/enclosure_/map2.py",
   "src/middlewared/middlewared/plugins/enclosure_/nvme2.py",
   "src/middlewared/middlewared/plugins/enclosure_/r30_drive_identify.py",
+  "src/middlewared/middlewared/plugins/enclosure_/ses_enclosures2.py",
   "src/middlewared/middlewared/plugins/enclosure_/slot_mappings.py",
   "src/middlewared/middlewared/plugins/enclosure_/sysfs_disks.py",
   "src/middlewared/middlewared/plugins/etc.py",
@@ -133,11 +139,13 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/smb.py",
   "src/middlewared/middlewared/plugins/smb_/util_passdb.py",
   "src/middlewared/middlewared/plugins/smb_/util_smbconf.py",
+  "src/middlewared/middlewared/plugins/system/identity.py",
   "src/middlewared/middlewared/plugins/system/product.py",
   "src/middlewared/middlewared/plugins/system_general/update.py",
   "src/middlewared/middlewared/plugins/truenas.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
   "src/middlewared/middlewared/plugins/vm/info.py",
+  "src/middlewared/middlewared/pytest/unit/alert/source/test_jbof.py",
   "src/middlewared/middlewared/pytest/unit/api/base/server/test_error_traceback_redaction.py",
   "src/middlewared/middlewared/pytest/unit/api/base/types/test_base.py",
   "src/middlewared/middlewared/pytest/unit/plugins/apps/test_normalize_gpu_options.py",
