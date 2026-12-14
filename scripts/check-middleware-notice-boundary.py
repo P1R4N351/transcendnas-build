@@ -10,6 +10,20 @@ from pathlib import Path
 
 
 MARKERS = ('LICENSE.IX', 'Enterprise License Agreement')
+EXCLUDED_PATHS = Path(__file__).resolve().parents[1] / 'conf' / 'excluded-middleware-paths.txt'
+
+
+def excluded_paths(source):
+    """Check the original separately licensed paths even if their notices disappear."""
+    if not EXCLUDED_PATHS.is_file():
+        raise SystemExit(f'Missing source exclusion list: {EXCLUDED_PATHS}')
+    paths = [line.strip() for line in EXCLUDED_PATHS.read_text().splitlines()
+             if line.strip() and not line.startswith('#')]
+    invalid = [path for path in paths if not path.startswith(('src/middlewared/', 'src/freenas/'))
+               or '..' in Path(path).parts]
+    if invalid:
+        raise SystemExit(f'Invalid source exclusion path: {invalid[0]}')
+    return sorted(path for path in paths if (source / path).exists() or (source / path).is_symlink())
 
 
 def packaged_python(root):
@@ -42,6 +56,13 @@ def main():
     files_root = args.source / 'src' / 'freenas'
     if not (middleware_root / '__init__.py').is_file() or not files_root.is_dir():
         parser.error(f'middleware package or installed files are missing: {args.source}')
+
+    retained = excluded_paths(args.source)
+    if retained:
+        print(f'{len(retained)} excluded middleware source paths remain:')
+        for path in retained:
+            print(f'  {path}')
+        raise SystemExit('Remove or replace these paths before packaging.')
 
     marked = sorted(
         path.relative_to(args.source).as_posix()
