@@ -11,6 +11,7 @@ behavior, physical hardware support, or legal clearance for image contents.
 """
 
 import argparse
+import ast
 import re
 import subprocess
 import tomllib
@@ -21,6 +22,10 @@ ROOT = Path(__file__).resolve().parents[1]
 API_VERSIONS = ('v25_04_0', 'v25_04_1', 'v25_04_2')
 RETIRED_SCHEMA_MODULES = {'k8s_to_docker'}
 RETIRED_PLUGIN_PREFIX = 'src/middlewared/middlewared/plugins/kubernetes_to_docker/'
+RETIRED_API_METHODS = {
+    ('K8stoDockerMigrationService', 'list_backups'),
+    ('K8stoDockerMigrationService', 'migrate'),
+}
 
 
 def git(repo: Path, *args: str) -> str:
@@ -45,6 +50,33 @@ def api_modules(repo: Path, revision: str, version: str) -> set[str]:
     return set(re.findall(r'^from \.([A-Za-z0-9_]+) import \*', source, re.MULTILINE))
 
 
+def plugin_api_methods(repo: Path, revision: str) -> set[tuple[str, str]]:
+    paths = git(
+        repo, 'ls-tree', '-r', '--name-only', revision,
+        'src/middlewared/middlewared/plugins',
+    ).splitlines()
+    methods = set()
+    for path in paths:
+        if not path.endswith('.py'):
+            continue
+        source = git(repo, 'show', f'{revision}:{path}')
+        module = ast.parse(source, filename=path)
+        for cls in module.body:
+            if not isinstance(cls, ast.ClassDef):
+                continue
+            for method in cls.body:
+                if not isinstance(method, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    continue
+                if any(
+                    (isinstance(decorator, ast.Name) and decorator.id == 'api_method') or
+                    (isinstance(decorator, ast.Call) and isinstance(decorator.func, ast.Name) and
+                     decorator.func.id == 'api_method')
+                    for decorator in method.decorator_list
+                ):
+                    methods.add((cls.name, method.name))
+    return methods
+
+
 def check(middleware: Path, webui: Path, lock_path: Path) -> None:
     lock = tomllib.loads(lock_path.read_text())
     ui_lock = lock['truenas_webui']
@@ -61,6 +93,12 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
         if missing:
             raise SystemExit(f'25.04 {version} API schema modules disappeared: {sorted(missing)}')
 
+    baseline_methods = plugin_api_methods(middleware, middleware_lock['baseline_commit'])
+    selected_methods = plugin_api_methods(middleware, middleware_lock['commit'])
+    missing_methods = baseline_methods - selected_methods - RETIRED_API_METHODS
+    if missing_methods:
+        raise SystemExit(f'25.04 middleware API methods disappeared: {sorted(missing_methods)}')
+
     changed = git(
         middleware, 'diff', '--name-status', middleware_lock['baseline_commit'],
         middleware_lock['commit'], '--', 'src/middlewared/middlewared/plugins',
@@ -72,7 +110,8 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
 
     print(
         f'25.04 source surfaces retained: {len(ui_routes(webui, ui_lock["baseline_commit"]))} '
-        f'UI routes, {len(API_VERSIONS)} API schema versions; '
+        f'UI routes, {len(API_VERSIONS)} API schema versions, '
+        f'{len(baseline_methods) - len(RETIRED_API_METHODS)} middleware API methods; '
         f'{len(deleted)} approved Kubernetes migration plugin files retired.'
     )
 
