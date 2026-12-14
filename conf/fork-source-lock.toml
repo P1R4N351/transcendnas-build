@@ -319,17 +319,11 @@ modified_paths = [
 ]
 
 [truenas_binaries]
-repo = "https://github.com/truenas/binaries"
-branch = "8f640fda5b10d5bcff636e79cf6c593f952eff6f"
-commit = "8f640fda5b10d5bcff636e79cf6c593f952eff6f"
-baseline_commit = "663fce2a662678127fc61a7eff09c914dd37c9a9"
-modified_paths = [
-  "files/usr/share/OVMF/OVMF_CODE.fd",
-  "files/usr/share/OVMF/OVMF_CODE.ms.fd",
-  "files/usr/share/OVMF/OVMF_CODE.secboot.fd",
-  "files/usr/share/OVMF/OVMF_VARS.fd",
-  "files/usr/share/OVMF/OVMF_VARS.ms.fd",
-]
+repo = "https://github.com/pi0n00r/genasis-binaries"
+branch = "e25390b8fb06d7adca3f7a1c32c6f3a4e38e0b41"
+commit = "e25390b8fb06d7adca3f7a1c32c6f3a4e38e0b41"
+baseline_commit = "311053a05798a394436a49b184cb6b0d35f51076"
+modified_paths = ["debian/control"]
 
 [grub2]
 # Debian 13 signed EFI version compatibility while retaining the appliance patches.

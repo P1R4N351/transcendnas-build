@@ -99,8 +99,27 @@ if '\n ${shlibs:Depends}' not in spdk_control:
     raise SystemExit('SPDK package no longer uses generated shared-library dependencies')
 if 'systemctl mask ipa-epn.service ipa-epn.timer' not in (middleware / 'debian/debian/postinst').read_text():
     raise SystemExit('IPA notification timer would start its masked service at boot')
-for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'truenas_binaries', 'grub2', 'truenas_ipaclient'):
+for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'grub2', 'truenas_ipaclient'):
     check_commit(package)
+binaries = check_commit('truenas_binaries')
+binary_files = binaries / 'files'
+expected_firmware = {
+    'usr/share/OVMF/OVMF_CODE.fd': 1966080,
+    'usr/share/OVMF/OVMF_CODE.secboot.fd': 1966080,
+    'usr/share/OVMF/OVMF_VARS.fd': 131072,
+    'usr/share/OVMF/OVMF_VARS.ms.fd': 131072,
+}
+actual_files = {
+    str(path.relative_to(binary_files)) for path in binary_files.rglob('*')
+    if path.is_file() or path.is_symlink()
+}
+if actual_files != set(expected_firmware) | {'usr/share/OVMF/OVMF_CODE.ms.fd'}:
+    raise SystemExit(f'Unexpected compatibility binary payload: {sorted(actual_files)}')
+for name, size in expected_firmware.items():
+    if (binary_files / name).stat().st_size != size:
+        raise SystemExit(f'{name}: wrong legacy OVMF size')
+if (binary_files / 'usr/share/OVMF/OVMF_CODE.ms.fd').readlink().as_posix() != 'OVMF_CODE.secboot.fd':
+    raise SystemExit('Legacy Microsoft OVMF symlink differs')
 check_commit('python_truenas_requirements')
 check_upstream_patch('apps_validation', '8cabb62af2039079b2306940bf7d37c837e29b71')
 check_upstream_patch('truenas_samba', 'c4500c3621d74222e5846b337e89ab8f63221656')
