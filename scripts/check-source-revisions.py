@@ -12,6 +12,8 @@ import subprocess
 import tomllib
 from pathlib import Path
 
+import yaml
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OFFICIAL = ROOT / 'conf/upstream-source-revisions-25.04.2.6.txt'
@@ -30,6 +32,23 @@ RETIRED_FOR_TRIXIE = {
     'https://github.com/truenas/openssl',
     'https://github.com/truenas/python',
     'https://github.com/truenas/util-linux',
+}
+ADDED_FOR_TRIXIE = {
+    'truenas-openssl-provider-fips': 'https://github.com/truenas/openssl-fips',
+    'truenas_pylibvirt': 'https://github.com/truenas/truenas_pylibvirt',
+    'truenas_pynetif': 'https://github.com/truenas/truenas_pynetif',
+    'truenas_pylibzfs': 'https://github.com/truenas/truenas_pylibzfs',
+    'truenas_pykeyring': 'https://github.com/truenas/truenas_pykeyring',
+    'truenas_pyos': 'https://github.com/truenas/truenas_pyos',
+    'truenas_pwenc': 'https://github.com/truenas/truenas_pwenc',
+    'truenas_scram': 'https://github.com/truenas/truenas_scram',
+    'truenas_pypam': 'https://github.com/truenas/truenas_pypam',
+    'pam_truenas': 'https://github.com/truenas/pam_truenas',
+    'truenas_pyscstadmin': 'https://github.com/truenas/truenas_pyscstadmin',
+    'truenas_spdk': 'https://github.com/truenas/truenas_spdk',
+    'truenas_crypto_utils': 'https://github.com/truenas/truenas_crypto_utils',
+    'truenas_connect_utils': 'https://github.com/truenas/truenas_connect_utils',
+    'ipmctl': 'https://github.com/kilobyte/ipmctl',
 }
 
 
@@ -55,12 +74,11 @@ def read_official() -> dict[str, str]:
     return refs
 
 
-def read_build_sources() -> dict[str, str]:
-    manifest = (ROOT / 'conf/build.manifest').read_text()
-    entries = re.findall(r'^- name: ([^\n]+)\n  repo: ([^\n]+)', manifest, re.M)
-    if len(entries) != len(set(name for name, _ in entries)):
+def read_build_sources() -> dict[str, tuple[str, str]]:
+    entries = yaml.safe_load((ROOT / 'conf/build.manifest').read_text())['sources']
+    if len(entries) != len({entry['name'] for entry in entries}):
         raise SystemExit('Duplicate build source name')
-    return dict(entries)
+    return {entry['name']: (entry['repo'], entry['branch']) for entry in entries}
 
 
 def source_revisions() -> list[tuple[str, Path, str, str]]:
@@ -68,22 +86,29 @@ def source_revisions() -> list[tuple[str, Path, str, str]]:
     sources = read_build_sources()
     if not RETIRED_FOR_TRIXIE <= set(official):
         raise SystemExit('A retired Debian 12 source is absent from the shipped manifest')
-    if any(url(repo) in RETIRED_FOR_TRIXIE for repo in sources.values()):
+    if any(url(repo) in RETIRED_FOR_TRIXIE for repo, _ in sources.values()):
         raise SystemExit('A retired Debian 12 source remains in the build manifest')
     used = {'https://github.com/truenas/truenas-build'}
+    added = set()
     revisions = []
-    for name, repo in sources.items():
+    for name, (repo, branch) in sources.items():
         upstream = FORK_UPSTREAM.get(name, repo)
         prefix = official.get(url(upstream))
         if prefix is None:
-            raise SystemExit(f'{name}: no shipped 25.04.2.6 revision')
-        used.add(url(upstream))
+            if url(ADDED_FOR_TRIXIE.get(name, '')) != url(repo):
+                raise SystemExit(f'{name}: unapproved source beyond shipped 25.04.2.6')
+            if not re.fullmatch(r'[0-9a-f]{40}', branch):
+                raise SystemExit(f'{name}: added source must use an exact commit')
+            revision = branch
+            added.add(name)
+        else:
+            used.add(url(upstream))
         if name in LOCK:
             if url(repo) != url(LOCK[name]['repo']):
                 raise SystemExit(f'{name}: manifest does not select locked fork')
             revision = LOCK[name]['commit']
             # Fork ancestry is checked separately by verify-fork-payload.py.
-        else:
+        elif prefix is not None:
             if url(repo) != url(upstream):
                 raise SystemExit(f'{name}: source URL differs from shipped release')
             revision = prefix
@@ -101,6 +126,8 @@ def source_revisions() -> list[tuple[str, Path, str, str]]:
     expected = set(official) - RETIRED_FOR_TRIXIE
     if used != expected:
         raise SystemExit(f'Trixie source set differs: {sorted(expected ^ used)}')
+    if added != ADDED_FOR_TRIXIE.keys():
+        raise SystemExit(f'Trixie additions differ: {sorted(added ^ ADDED_FOR_TRIXIE.keys())}')
     return revisions
 
 
