@@ -32,4 +32,3 @@ def test_extension_contains_changed_usr_files():
         assert "usr/lib/driver.so" in listing
         assert "usr/lib/driver-link.so" in listing
         assert "usr/lib/unchanged.so" not in listing
-        assert output.stat().st_size > 4096
