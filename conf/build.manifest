@@ -670,7 +670,7 @@ sources:
     - "yarn install --immutable --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: 658741369bcee0914800e5eb5999b03b9d8f2f67
+  branch: c5c1eb0c65f43588432510a5a2ac2bac5a379942
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil

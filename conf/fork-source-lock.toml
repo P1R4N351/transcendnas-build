@@ -251,8 +251,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "658741369bcee0914800e5eb5999b03b9d8f2f67"
-commit = "658741369bcee0914800e5eb5999b03b9d8f2f67"
+branch = "c5c1eb0c65f43588432510a5a2ac2bac5a379942"
+commit = "c5c1eb0c65f43588432510a5a2ac2bac5a379942"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
@@ -269,6 +269,7 @@ modified_paths = [
   "src/app/helpers/copyright-text.helper.ts",
   "src/app/helptext/about.ts",
   "src/app/helptext/sharing/nvme-of/nvme-of.ts",
+  "src/app/helptext/storage/volumes/volume-list.ts",
   "src/app/interfaces/api/api-call-directory.interface.ts",
   "src/app/interfaces/nvme-of.interface.ts",
   "src/app/modules/details-table/details-item/details-item.component.html",
