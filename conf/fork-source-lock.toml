@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "3e089f8cf3a91e43458a60b388c52b631291e957"
-commit = "3e089f8cf3a91e43458a60b388c52b631291e957"
+branch = "d58b2296568d11133ebd4d0151aecb1fe28d3ba0"
+commit = "d58b2296568d11133ebd4d0151aecb1fe28d3ba0"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -95,6 +95,9 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/disk.py",
   "src/middlewared/middlewared/plugins/disk_/sync.py",
   "src/middlewared/middlewared/plugins/docker/backup.py",
+  "src/middlewared/middlewared/plugins/docker/backup_to_pool.py",
+  "src/middlewared/middlewared/plugins/docker/migrate.py",
+  "src/middlewared/middlewared/plugins/docker/state_utils.py",
   "src/middlewared/middlewared/plugins/docker/update.py",
   "src/middlewared/middlewared/plugins/enclosure2.py",
   "src/middlewared/middlewared/plugins/enclosure_/enclosure2.py",
@@ -179,6 +182,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/pool_/dataset_encryption_operations.py",
   "src/middlewared/middlewared/plugins/rdma/constants.py",
   "src/middlewared/middlewared/plugins/rdma/rdma.py",
+  "src/middlewared/middlewared/plugins/replication.py",
   "src/middlewared/middlewared/plugins/security/info.py",
   "src/middlewared/middlewared/plugins/security/update.py",
   "src/middlewared/middlewared/plugins/service.py",
@@ -197,6 +201,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/vm/info.py",
   "src/middlewared/middlewared/plugins/vm/supervisor/domain_xml.py",
   "src/middlewared/middlewared/plugins/vm/vms.py",
+  "src/middlewared/middlewared/plugins/zettarepl.py",
   "src/middlewared/middlewared/plugins/zfs_/dataset_encryption.py",
   "src/middlewared/middlewared/pytest/unit/alert/source/test_jbof.py",
   "src/middlewared/middlewared/pytest/unit/api/base/server/test_error_traceback_redaction.py",
@@ -225,6 +230,8 @@ modified_paths = [
   "tests/api2/test_fibre_channel.py",
   "tests/api2/test_nvmet_tcp.py",
   "tests/api2/test_smb_veeam_repo.py",
+  "tests/unit/test_docker_backup_to_pool.py",
+  "tests/unit/test_docker_migration.py",
   "tests/unit/test_memory_ecc_health.py",
   "tests/unit/test_nvmet_single_controller.py",
   "tests/unit/test_passdb.py",
@@ -235,8 +242,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "4ba58403010019fae440d91ca38278063c634c0a"
-commit = "4ba58403010019fae440d91ca38278063c634c0a"
+branch = "658741369bcee0914800e5eb5999b03b9d8f2f67"
+commit = "658741369bcee0914800e5eb5999b03b9d8f2f67"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
@@ -244,6 +251,7 @@ modified_paths = [
   "src/app/constants/basic-root-nodes.constant.ts",
   "src/app/constants/empty-configs.ts",
   "src/app/enums/docker-config.interface.ts",
+  "src/app/enums/docker-status.enum.ts",
   "src/app/enums/empty-type.enum.ts",
   "src/app/enums/nvme-of.enum.ts",
   "src/app/enums/role.enum.ts",
@@ -305,6 +313,10 @@ modified_paths = [
   "src/app/pages/apps/components/catalog-settings/apps-settings.component.html",
   "src/app/pages/apps/components/catalog-settings/apps-settings.component.spec.ts",
   "src/app/pages/apps/components/catalog-settings/apps-settings.component.ts",
+  "src/app/pages/apps/components/select-pool-dialog/select-pool-dialog.component.html",
+  "src/app/pages/apps/components/select-pool-dialog/select-pool-dialog.component.spec.ts",
+  "src/app/pages/apps/components/select-pool-dialog/select-pool-dialog.component.ts",
+  "src/app/pages/apps/store/docker.store.ts",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.html",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.spec.ts",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.ts",
