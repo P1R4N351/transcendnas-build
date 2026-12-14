@@ -158,10 +158,11 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "95e6113846a85176bc7f35b75aec84e80e0ee912"
-commit = "95e6113846a85176bc7f35b75aec84e80e0ee912"
+branch = "b73f35c2ad11425d7a86120a5b3294646a85ad72"
+commit = "b73f35c2ad11425d7a86120a5b3294646a85ad72"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
+  "debian/control",
   "scripts/ui/environment.ts.template",
   "src/app/helpers/copyright-text.helper.spec.ts",
   "src/app/helpers/copyright-text.helper.ts",
