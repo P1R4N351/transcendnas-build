@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "7fb3697881b1b8936ef928ad34cffd0077c58072"
-commit = "7fb3697881b1b8936ef928ad34cffd0077c58072"
+branch = "202367645ca6d036c538f26e8c6f2b83483bfd1d"
+commit = "202367645ca6d036c538f26e8c6f2b83483bfd1d"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -26,6 +26,7 @@ modified_paths = [
   "src/middlewared/middlewared/alert/source/sensors.py",
   "src/middlewared/middlewared/alert/source/usb_block_health.py",
   "src/middlewared/middlewared/alert/source/usb_storage.py",
+  "src/middlewared/middlewared/api/base/model.py",
   "src/middlewared/middlewared/api/base/server/ws_handler/rpc.py",
   "src/middlewared/middlewared/api/v25_04_0/__init__.py",
   "src/middlewared/middlewared/api/v25_04_0/k8s_to_docker.py",
@@ -74,6 +75,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/virt/license.py",
   "src/middlewared/middlewared/plugins/vm/info.py",
   "src/middlewared/middlewared/pytest/unit/api/base/server/test_error_traceback_redaction.py",
+  "src/middlewared/middlewared/pytest/unit/api/base/types/test_base.py",
   "src/middlewared/middlewared/pytest/unit/plugins/apps/test_normalize_gpu_options.py",
   "src/middlewared/middlewared/pytest/unit/plugins/catalog/test_preferred_trains.py",
   "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_license.py",
