@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "f59628704cbd68354039046fec1ed4515e217d30"
-commit = "f59628704cbd68354039046fec1ed4515e217d30"
+branch = "3d0e508f5fa17e58d7389e6e919535ad33a680af"
+commit = "3d0e508f5fa17e58d7389e6e919535ad33a680af"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -86,6 +86,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/datastore/read.py",
   "src/middlewared/middlewared/plugins/datastore/util.py",
   "src/middlewared/middlewared/plugins/disk.py",
+  "src/middlewared/middlewared/plugins/disk_/disk_info.py",
   "src/middlewared/middlewared/plugins/disk_/sync.py",
   "src/middlewared/middlewared/plugins/docker/backup.py",
   "src/middlewared/middlewared/plugins/docker/update.py",
@@ -160,6 +161,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/rsync_/utils.py",
   "src/middlewared/middlewared/plugins/security/info.py",
   "src/middlewared/middlewared/plugins/security/update.py",
+  "src/middlewared/middlewared/plugins/service_/services/iscsitarget.py",
   "src/middlewared/middlewared/plugins/service_/services/pseudo/misc.py",
   "src/middlewared/middlewared/plugins/smb.py",
   "src/middlewared/middlewared/plugins/smb_/util_passdb.py",
@@ -178,6 +180,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/usage_/firstboot.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
   "src/middlewared/middlewared/plugins/vm/info.py",
+  "src/middlewared/middlewared/plugins/zfs_/pool.py",
   "src/middlewared/middlewared/pytest/unit/alert/source/test_jbof.py",
   "src/middlewared/middlewared/pytest/unit/api/base/server/test_error_traceback_redaction.py",
   "src/middlewared/middlewared/pytest/unit/api/base/types/test_base.py",
