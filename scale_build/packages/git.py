@@ -1,7 +1,14 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import logging
 import os
 import shutil
 import contextlib
+import tomllib
+from pathlib import Path
 
 from scale_build.config import (
     BRANCH_OVERRIDES, IDENTITY_FILE_PATH_OVERRIDE_SUFFIX, PACKAGE_IDENTITY_FILE_PATH_OVERRIDES,
@@ -21,6 +28,45 @@ logger = logging.getLogger(__name__)
 
 
 class GitPackageMixin:
+
+    def checkout_archived_candidate(self, branch):
+        """Use an explicitly supplied local mirror for unpublished fork commits."""
+        archive = os.environ.get('GENASIS_PRIVATE_SOURCE_ARCHIVE')
+        mirrors = {'truenas': 'middleware.git', 'truenas_webui': 'webui.git'}
+        if not archive or self.name not in mirrors:
+            return False
+
+        root = Path(__file__).resolve().parents[2]
+        lock = tomllib.loads((root / 'conf/fork-source-lock.toml').read_text())[self.name]
+        revision = lock['commit']
+        if branch != revision or self.origin.rstrip('/').removesuffix('.git') != lock['repo']:
+            raise CallError(f'{self.name}: archived source differs from the source lock')
+
+        mirror = Path(archive).resolve() / 'repos' / mirrors[self.name]
+        if not mirror.is_dir():
+            raise CallError(f'{self.name}: missing local source mirror {mirror}')
+        run(['git', '--git-dir', str(mirror), 'cat-file', '-e', f'{revision}^{{commit}}'])
+
+        if self.exists:
+            origin = self.retrieve_current_remote_origin_and_sha()['url']
+            if origin.rstrip('/').removesuffix('.git') != self.origin.rstrip('/').removesuffix('.git'):
+                raise CallError(f'{self.name}: existing checkout has a different origin')
+            if run(['git', '-C', self.source_path, 'status', '--porcelain',
+                    '--untracked-files=no'], log=False).stdout.strip():
+                raise CallError(f'{self.name}: existing checkout has local changes')
+        else:
+            run(self.git_args + ['clone', '--recurse', self.origin, self.source_path])
+
+        run(['git', '-C', self.source_path, 'fetch', '--no-tags', str(mirror), revision])
+        resolved = run(['git', '-C', self.source_path, 'rev-parse', 'FETCH_HEAD'],
+                       log=False).stdout.strip()
+        if resolved != revision:
+            raise CallError(f'{self.name}: local mirror did not supply the locked commit')
+        run(['git', '-C', self.source_path, 'checkout', '--detach', revision])
+        run(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
+        self.update_git_manifest()
+        logger.info('Checkout of archived source %r at %s complete', self.name, revision)
+        return True
 
     def branch_out(self, new_branch_name, base_branch_override=None):
         create_branch(self.source_path, base_branch_override or self.branch, new_branch_name)
@@ -54,6 +100,8 @@ class GitPackageMixin:
 
         origin_url = self.retrieve_current_remote_origin_and_sha()['url']
         branch = branch_override or self.branch
+        if self.checkout_archived_candidate(branch):
+            return
         update = (branch == self.existing_branch) and self.origin == origin_url
         if update:
             cmds = (
