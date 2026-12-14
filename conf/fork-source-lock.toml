@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "18485525f9a75ba37f25c16c27667e876ea69f85"
-commit = "18485525f9a75ba37f25c16c27667e876ea69f85"
+branch = "901a622b97d1f4c3f27794998b9c3d71087f8586"
+commit = "901a622b97d1f4c3f27794998b9c3d71087f8586"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -19,6 +19,8 @@ modified_paths = [
   "src/middlewared/middlewared/alembic/versions/26.1/2026-12-13_08-00_docker_registry_mirrors.py",
   "src/middlewared/middlewared/alert/source/bond.py",
   "src/middlewared/middlewared/alert/source/enclosure_status.py",
+  "src/middlewared/middlewared/alert/source/failover_disks.py",
+  "src/middlewared/middlewared/alert/source/failover_nics.py",
   "src/middlewared/middlewared/alert/source/ipmi_sensor_health.py",
   "src/middlewared/middlewared/alert/source/license_status.py",
   "src/middlewared/middlewared/alert/source/memory_ecc_health.py",
