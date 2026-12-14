@@ -95,6 +95,8 @@ def source_revisions() -> list[tuple[str, Path, str, str]]:
     added = set()
     revisions = []
     for name, (repo, branch) in sources.items():
+        if not re.fullmatch(r'[0-9a-f]{40}', branch):
+            raise SystemExit(f'{name}: build manifest must select an exact commit')
         upstream = FORK_UPSTREAM.get(name, repo)
         prefix = official.get(url(upstream))
         if prefix is None:
@@ -114,7 +116,9 @@ def source_revisions() -> list[tuple[str, Path, str, str]]:
         elif prefix is not None:
             if url(repo) != url(upstream):
                 raise SystemExit(f'{name}: source URL differs from shipped release')
-            revision = prefix
+            # The shipped manifest establishes source lineage, while this
+            # build manifest selects the exact revision to compile.
+            revision = branch
         source = ROOT / 'sources' / name
         if not source.is_dir():
             raise SystemExit(f'{name}: missing source checkout; run make checkout')
