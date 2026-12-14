@@ -5,11 +5,13 @@
 
 """Check the pinned source and required configuration surfaces before package builds."""
 
+import hashlib
 import sqlite3
 import subprocess
 import tomllib
 import runpy
 from pathlib import Path
+import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,22 +48,91 @@ def check_commit(name: str) -> Path:
         check=False,
     )
     if ancestor.returncode:
-        raise SystemExit(f'{name}: official 25.04.2.6 commit is not an ancestor')
+        raise SystemExit(f'{name}: locked baseline is not an ancestor')
     changed = set(subprocess.check_output(
         ['git', '-C', str(source), 'diff', '--name-only', baseline, actual],
         text=True,
     ).splitlines())
-    expected_paths = set(LOCK[name]['modified_paths'])
-    if changed != expected_paths:
-        raise SystemExit(f'{name}: fork changes differ from source lock: {sorted(changed ^ expected_paths)}')
+    if 'modified_paths' in LOCK[name]:
+        expected_paths = set(LOCK[name]['modified_paths'])
+        if changed != expected_paths:
+            raise SystemExit(f'{name}: source changes differ from lock: {sorted(changed ^ expected_paths)}')
+    else:
+        digest = hashlib.sha256(('\n'.join(sorted(changed)) + '\n').encode()).hexdigest()
+        if digest != LOCK[name]['changed_paths_sha256']:
+            raise SystemExit(f'{name}: source change paths differ from lock')
     return source
+
+
+def check_upstream_patch(name: str, commit: str) -> None:
+    source = ROOT / 'sources' / name
+    recipe = f'git show --format= {commit} | git apply'
+    entry = SOURCES.split(f'- name: {name}\n', 1)[1].split('\n- name:', 1)[0]
+    if recipe not in entry:
+        raise SystemExit(f'{name}: missing pinned upstream patch {commit}')
+    patch = subprocess.check_output(['git', '-C', str(source), 'show', '--format=', commit])
+    result = subprocess.run(['git', '-C', str(source), 'apply', '--check', '-'], input=patch, check=False)
+    if result.returncode:
+        raise SystemExit(f'{name}: upstream patch {commit} does not apply')
 
 
 middleware = check_commit('truenas')
 webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
+check_commit('nfs4xdr_acl_tools')
+spdk = check_commit('truenas_spdk')
+if 'dh_installsystemd --no-enable --no-start' not in (spdk / 'debian/rules').read_text():
+    raise SystemExit('SPDK package starts unconfigured NVMe-oF service by default')
+pyos = check_commit('truenas_pyos')
+pyos_links = (pyos / 'debian/python3-truenas-pyos.links').read_text()
+if any(line.strip() and not line.lstrip().startswith('#') for line in pyos_links.splitlines()):
+    raise SystemExit('truenas_pyos still claims standalone NFS tool paths')
+spdk_exclusions = (spdk / 'debian/not-installed').read_text()
+if 'usr/local/lib/python3.11/dist-packages/spdk' in spdk_exclusions:
+    raise SystemExit('SPDK exclusions still hard-code Debian 12 Python')
+if 'usr/local/lib/python*/dist-packages/spdk/sma' not in spdk_exclusions:
+    raise SystemExit('SPDK source omits version-independent Python exclusions')
+spdk_control = (spdk / 'debian/control').read_text()
+if '\n libaio1,\n' in spdk_control or '\n libicu72,\n' in spdk_control:
+    raise SystemExit('SPDK package still has Debian 12-only runtime dependencies')
+if '\n ${shlibs:Depends}' not in spdk_control:
+    raise SystemExit('SPDK package no longer uses generated shared-library dependencies')
+if 'systemctl mask ipa-epn.service ipa-epn.timer' not in (middleware / 'debian/debian/postinst').read_text():
+    raise SystemExit('IPA notification timer would start its masked service at boot')
+for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'truenas_binaries', 'grub2', 'truenas_ipaclient'):
+    check_commit(package)
+check_commit('python_truenas_requirements')
+check_upstream_patch('apps_validation', '8cabb62af2039079b2306940bf7d37c837e29b71')
+check_upstream_patch('truenas_samba', 'c4500c3621d74222e5846b337e89ab8f63221656')
+check_upstream_patch('truenas_samba', '5f36b9b3c0ac253f790cc8ee20aa867c102c55d5')
+samba = check_commit('truenas_samba')
+samba_control = (samba / 'debian/control').read_text()
+samba_recipe = next(
+    source for source in yaml.safe_load(MANIFEST)['sources']
+    if source['name'] == 'truenas_samba'
+)
+for anchor, dependency, recipe in (
+    ('               libtasn1-bin,\n', 'libtirpc-dev',
+     "sed -i '/^               libtasn1-bin,$/a\\               libtirpc-dev,' debian/control"),
+    ('               python3,\n', 'rpcsvc-proto',
+     "sed -i '/^               python3,$/a\\               rpcsvc-proto,' debian/control"),
+):
+    if samba_control.count(anchor) != 1 or dependency in samba_control or recipe not in samba_recipe['predepscmd']:
+        raise SystemExit(f'Trixie preflight: Samba {dependency} build dependency recipe has drifted')
+if '               libzfs6,\n' not in samba_control or '               libzfs6-devel,\n' not in samba_control:
+    raise SystemExit('Selected Samba source does not target the OpenZFS 2.3.9 libzfs6 ABI')
 check_manifest('kernel')
 check_manifest('openzfs')
+openzfs_control = (ROOT / 'sources/openzfs/contrib/debian/control').read_text()
+if 'Provides: libzfs6\n' not in openzfs_control or 'libzfs6-devel\n' not in openzfs_control:
+    raise SystemExit('Selected OpenZFS packages do not provide Samba libzfs6 dependencies')
+
+python_requirements = (ROOT / 'sources/python_truenas_requirements/debian/control').read_text()
+if 'python3-urllib3 (<< 1.27)' in python_requirements:
+    raise SystemExit('Trixie preflight: Python requirements still constrain urllib3 below Debian 13')
+etc_renderer = (middleware / 'src/middlewared/middlewared/plugins/etc.py').read_text()
+if '\nimport imp\n' in etc_renderer:
+    raise SystemExit('Trixie preflight: middleware etc renderer still imports removed Python imp module')
 
 kernel_source = ROOT / 'sources/kernel/Makefile'
 kernel_makefile = kernel_source.read_text()
@@ -79,13 +150,17 @@ if f"Version:       {LOCK['openzfs']['version']}\n" not in openzfs_meta:
 seed = middleware / 'src/middlewared/middlewared/alembic/initial.sql'
 db = sqlite3.connect(':memory:')
 db.executescript(seed.read_text())
+if db.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
+    raise SystemExit('Factory database failed SQLite integrity check')
+if db.execute('SELECT version_num FROM alembic_version').fetchone()[0] != '9fbe2e3c32b6':
+    raise SystemExit('Factory database is not at the supported migration head')
 ssh = db.execute('SELECT ssh_options FROM services_ssh').fetchone()[0]
 nfs = db.execute('''
-    SELECT nfs_srv_allow_nonroot, nfs_srv_v4, nfs_srv_mountd_port,
+    SELECT nfs_srv_allow_nonroot, nfs_srv_protocols, nfs_srv_mountd_port,
            nfs_srv_rpcstatd_port, nfs_srv_rpclockd_port, nfs_srv_mountd_log
     FROM services_nfs
 ''').fetchone()
-if ssh != '' or nfs != (1, 1, 892, 662, 4045, 'False'):
+if ssh != '' or nfs != (1, '["NFSV3", "NFSV4"]', 892, 662, 4045, 0):
     raise SystemExit(f'Unexpected factory SSH/NFS defaults: {ssh!r}, {nfs!r}')
 
 nfs_model = (middleware / 'src/middlewared/middlewared/plugins/nfs.py').read_text()
@@ -121,7 +196,7 @@ db.executescript(installation_sql('', optimize_for_nextcloud=True))
 if db.execute('SELECT ssh_options FROM services_ssh').fetchone()[0] != 'StrictModes no':
     raise SystemExit('Opt-in Nextcloud profile did not set SSH StrictModes')
 if db.execute('''
-    SELECT nfs_srv_allow_nonroot, nfs_srv_v4, nfs_srv_mountd_port,
+    SELECT nfs_srv_allow_nonroot, nfs_srv_protocols, nfs_srv_mountd_port,
            nfs_srv_rpcstatd_port, nfs_srv_rpclockd_port, nfs_srv_mountd_log
     FROM services_nfs
 ''').fetchone() != nfs:

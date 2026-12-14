@@ -12,7 +12,9 @@ import yaml
 from pathlib import Path
 from urllib.parse import urlparse
 
-from scale_build.config import APT_BASE_CUSTOM, APT_INTERNAL_BUILD, SKIP_SOURCE_REPO_VALIDATION, TRAIN
+from scale_build.config import (
+    APT_BASE_CUSTOM, APT_INTERNAL_BUILD, GENASIS_VENDOR_APT_BASE, SKIP_SOURCE_REPO_VALIDATION, TRAIN,
+)
 from scale_build.exceptions import CallError, MissingManifest
 from scale_build.utils.paths import MANIFEST
 
@@ -90,6 +92,7 @@ MANIFEST_SCHEMA = {
                 'base-url': {'type': 'string', 'pattern': '.*/$'},
                 'base-url-internal': {'type': 'string', 'pattern': '.*/$'},
                 'url': {'type': 'string'},
+                'key': {'type': 'string'},
                 'distribution': {'type': 'string'},
                 'components': {'type': 'string'},
                 'additional': {
@@ -106,7 +109,7 @@ MANIFEST_SCHEMA = {
                     }
                 }
             },
-            'required': ['url', 'distribution', 'components', 'additional'],
+            'required': ['url', 'key', 'distribution', 'components', 'additional'],
         },
         'base-packages': {
             'type': 'array',
@@ -303,8 +306,29 @@ def get_apt_base_url(check_custom: bool) -> str:
 def get_apt_repos(check_custom: bool) -> dict:
     apt_repos = copy.deepcopy(get_manifest()['apt-repos'])
     base_url = get_apt_base_url(check_custom)
-    apt_repos['url'] = f'{base_url}{apt_repos["url"]}'
+
+    def resolve_url(value: str) -> str:
+        parsed = urlparse(value)
+        if parsed.scheme in ('http', 'https') and parsed.netloc:
+            return value if value.endswith('/') else value + '/'
+        if parsed.scheme or value.startswith('/'):
+            raise CallError(f'Invalid APT repository URL: {value!r}')
+        return f'{base_url}{value}'
+
+    apt_repos['url'] = resolve_url(apt_repos['url'])
     for repo in apt_repos['additional']:
-        repo['url'] = f'{base_url}{repo["url"]}'
+        repo['url'] = resolve_url(repo['url'])
+
+    # A disposable build can use an archived, signed mirror of the vendor inputs.
+    # Do not embed that temporary address in the installed system's APT sources.
+    if check_custom and GENASIS_VENDOR_APT_BASE:
+        base = GENASIS_VENDOR_APT_BASE
+        parsed = urlparse(base)
+        if parsed.scheme not in ('http', 'https') or not parsed.netloc or not base.endswith('/'):
+            raise CallError('GENASIS_VENDOR_APT_BASE must be an HTTP(S) URL ending with /')
+        vendor_prefix = 'https://apt.sys.truenas.net/halfmoon/nightlies/'
+        for repo in apt_repos['additional']:
+            if repo['url'].startswith(vendor_prefix):
+                repo['url'] = base + repo['url'][len(vendor_prefix):]
 
     return apt_repos

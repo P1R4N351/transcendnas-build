@@ -7,11 +7,11 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 
 # Golden Gate 26.0.2 build record
 
-Golden Gate 26.0.2 starts from the shipped TrueNAS SCALE 25.04.2.6 source.
+Golden Gate 26.0.2 uses shipped TrueNAS Community Edition 25.04.2.6 source
+as its primary baseline, with selected newer components and geNASis changes.
 The manifest retains the upstream `Fangtooth` code name to identify that
 source base. The project is independent of iXsystems and TrueNAS; inherited
-branding is pending removal. The shipped 24.10.2.4 source remains a separate
-historical reference, not the build base.
+branding is pending removal.
 
 | Component | Golden Gate source revision |
 | --- | --- |

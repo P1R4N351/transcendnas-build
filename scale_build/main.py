@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import argparse
 import coloredlogs
 import logging
@@ -14,6 +19,7 @@ from .iso import build_iso
 from .package import build_packages
 from .preflight import preflight_check
 from .update_image import build_update_image
+from .utils.cpu_profile import require_compatible_build_cpu
 from .utils.logger import ConsoleFilter, LogHandler
 from .utils.manifest import get_manifest
 from .validate import validate
@@ -81,14 +87,19 @@ def main():
     elif args.action == 'check_upstream_package_updates':
         check_upstream_package_updates()
     elif args.action == 'packages':
+        require_compatible_build_cpu()
         validate()
         check_epoch()
         build_packages(args.packages)
     elif args.action == 'update':
+        require_compatible_build_cpu()
         validate()
+        check_epoch()
         build_update_image()
     elif args.action == 'iso':
+        require_compatible_build_cpu()
         validate()
+        check_epoch()
         build_iso()
     elif args.action == 'clean':
         complete_cleanup()

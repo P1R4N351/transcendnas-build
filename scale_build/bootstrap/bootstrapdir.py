@@ -1,10 +1,18 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import logging
 import os
 import shutil
+import tempfile
 
 from scale_build.clean import clean_packages
+from scale_build.exceptions import CallError
+from scale_build.utils.apt_keyring import keyring_filename
 from scale_build.utils.manifest import get_manifest, get_apt_repos
-from scale_build.utils.paths import BUILDER_DIR, CHROOT_BASEDIR, REFERENCE_FILES, REFERENCE_FILES_DIR
+from scale_build.utils.paths import BUILDER_DIR, CHROOT_BASEDIR, PKG_DIR, REFERENCE_FILES, REFERENCE_FILES_DIR
 from scale_build.utils.run import run
 
 from .cache import CacheMixin
@@ -13,6 +21,16 @@ from .utils import get_apt_preferences
 
 
 logger = logging.getLogger(__name__)
+
+
+def materialize_keyring(key: str, destination: str) -> None:
+    source = key if os.path.isabs(key) else os.path.join(BUILDER_DIR, key)
+    with open(source, 'rb') as stream:
+        armored = stream.read(32).startswith(b'-----BEGIN PGP')
+    if armored:
+        run(['gpg', '--batch', '--yes', '--dearmor', '--output', destination, source])
+    else:
+        shutil.copyfile(source, destination)
 
 
 class BootstrapDir(CacheMixin, HashMixin):
@@ -28,15 +46,18 @@ class BootstrapDir(CacheMixin, HashMixin):
         finally:
             self.clean_setup()
 
-    def debootstrap_debian(self):
+    def _debootstrap_first_stage(self, foreign=False):
         manifest = get_manifest()
-        run(
-            ['debootstrap'] + self.deopts + [
-                '--keyring', '/etc/apt/trusted.gpg.d/debian-archive-truenas-automatic.gpg',
-                manifest['debian_release'],
-                self.chroot_basedir, get_apt_repos(check_custom=True)['url']
-            ]
-        )
+        with tempfile.TemporaryDirectory(prefix='genasis-keyring-') as directory:
+            keyring = os.path.join(directory, 'archive.gpg')
+            materialize_keyring(manifest['apt-repos']['key'], keyring)
+            options = ['--foreign'] if foreign else []
+            run(['debootstrap', *self.deopts, *options, '--keyring', keyring,
+                 manifest['debian_release'], self.chroot_basedir,
+                 get_apt_repos(check_custom=True)['url']])
+
+    def debootstrap_debian(self):
+        self._debootstrap_first_stage()
 
     def setup_impl(self):
         if self.mirror_cache_intact:
@@ -44,7 +65,6 @@ class BootstrapDir(CacheMixin, HashMixin):
             self.logger.debug('Basechroot cache is intact and does not need to be changed')
             return
 
-        self.add_trusted_apt_key()
         apt_repos = get_apt_repos(check_custom=True)
         self.debootstrap_debian()
         self.setup_mounts()
@@ -52,34 +72,46 @@ class BootstrapDir(CacheMixin, HashMixin):
         self.logger.debug('Updating apt preferences')
         apt_path = os.path.join(self.chroot_basedir, 'etc/apt')
         apt_sources_path = os.path.join(apt_path, 'sources.list')
-        # Set bullseye repo as the priority
+
+        # Set up apt preferences
         with open(os.path.join(apt_path, 'preferences'), 'w') as f:
             f.write(get_apt_preferences())
 
-        run(['chroot', self.chroot_basedir, 'apt', 'update'])
-        # We need to have gnupg installed before adding apt mirrors because apt-key needs it
-        run(['chroot', self.chroot_basedir, 'apt', 'install', '-y', 'gnupg'])
+        # Create keyrings directory in chroot
+        keyring_dir = os.path.join(self.chroot_basedir, 'etc/apt/keyrings')
+        os.makedirs(keyring_dir, exist_ok=True)
 
-        # Save the correct repo in sources.list
-        apt_sources = [f'deb {apt_repos["url"]} {apt_repos["distribution"]} {apt_repos["components"]}']
+        # Keep each repository bound to the key declared in the manifest.
+        archive_key = apt_repos['key']
+        archive_key_name = keyring_filename(archive_key, apt_repos)
+        materialize_keyring(archive_key, os.path.join(keyring_dir, archive_key_name))
+
+        # Build sources.list with signed-by directives
+        # Main repository
+        apt_sources = [
+            f'deb [signed-by=/etc/apt/keyrings/{archive_key_name}] '
+            f'{apt_repos["url"]} {apt_repos["distribution"]} {apt_repos["components"]}'
+        ]
 
         # Add additional repos
         for repo in apt_repos['additional']:
             self.logger.debug('Adding additional repo: %r', repo['url'])
-            if repo.get('key'):
-                shutil.copy(os.path.join(BUILDER_DIR, repo['key']), os.path.join(self.chroot_basedir, 'apt.key'))
-                run(['chroot', self.chroot_basedir, 'apt-key', 'add', '/apt.key'])
-                os.unlink(os.path.join(self.chroot_basedir, 'apt.key'))
+            key = repo.get('key') or archive_key
+            key_name = keyring_filename(key, apt_repos)
+            key_path = os.path.join(keyring_dir, key_name)
+            if not os.path.exists(key_path):
+                materialize_keyring(key, key_path)
+            apt_sources.append(
+                f'deb [signed-by=/etc/apt/keyrings/{key_name}] '
+                f'{repo["url"]} {repo["distribution"]} {repo["component"]}'
+            )
 
-            apt_sources.append(f'deb {repo["url"]} {repo["distribution"]} {repo["component"]}')
-
+        # Write initial sources.list
         with open(apt_sources_path, 'w') as f:
             f.write('\n'.join(apt_sources))
 
-        # Update apt
+        # Update and upgrade
         run(['chroot', self.chroot_basedir, 'apt', 'update'])
-        # Upgrade apt so that packages which were pulled in by debootstrap i.e libssl, they also
-        # respect the apt preferences we have specified
         run(['chroot', self.chroot_basedir, 'apt', 'upgrade', '-y'])
 
         if self.extra_packages_to_install:
@@ -100,12 +132,6 @@ class BootstrapDir(CacheMixin, HashMixin):
     def after_extra_packages_installation_steps(self):
         pass
 
-    def add_trusted_apt_key(self):
-        run([
-            'apt-key', '--keyring', '/etc/apt/trusted.gpg.d/debian-archive-truenas-automatic.gpg', 'add',
-            os.path.join(BUILDER_DIR, 'keys/truenas.gpg')
-        ])
-
     @property
     def extra_packages_to_install(self):
         raise NotImplementedError
@@ -121,9 +147,13 @@ class BootstrapDir(CacheMixin, HashMixin):
     def clean_mounts(self):
         for command in (
             ['umount', '-f', os.path.join(self.chroot_basedir, 'proc')],
+            ['umount', '-f', os.path.join(self.chroot_basedir, 'sys/firmware/efi/efivars')],
             ['umount', '-f', os.path.join(self.chroot_basedir, 'sys')],
         ):
             run(command, check=False, log=False)
+        for path in ('proc', 'sys/firmware/efi/efivars', 'sys'):
+            if os.path.ismount(os.path.join(self.chroot_basedir, path)):
+                raise RuntimeError(f'Cannot remove mounted bootstrap directory: {path}')
 
     def clean_setup(self):
         self.clean_mounts()
@@ -146,14 +176,7 @@ class RootfsBootstrapDir(BootstrapDir):
         return 'basechroot-rootfs.squashfs'
 
     def debootstrap_debian(self):
-        manifest = get_manifest()
-        run(
-            ['debootstrap'] + self.deopts + [
-                '--foreign', '--keyring', '/etc/apt/trusted.gpg.d/debian-archive-truenas-automatic.gpg',
-                manifest['debian_release'],
-                self.chroot_basedir, get_apt_repos(check_custom=True)['url']
-            ]
-        )
+        self._debootstrap_first_stage(foreign=True)
         for reference_file in REFERENCE_FILES:
             shutil.copyfile(
                 os.path.join(REFERENCE_FILES_DIR, reference_file),
@@ -179,6 +202,15 @@ class PackageBootstrapDir(RootfsBootstrapDir):
 
     def after_extra_packages_installation_steps(self):
         if self.installed_packages_in_cache_changed:
+            self.mark_package_output_invalid()
+            existing = os.path.isdir(PKG_DIR) and any(
+                name.endswith(('.deb', '.udeb')) for name in os.listdir(PKG_DIR)
+            )
+            if existing and os.environ.get('GENASIS_ALLOW_PACKAGE_CACHE_RESET') != '1':
+                raise CallError(
+                    'Base package inventory changed; preserve a verified VM snapshot before setting '
+                    'GENASIS_ALLOW_PACKAGE_CACHE_RESET=1 to discard existing package output'
+                )
             clean_packages()
 
 

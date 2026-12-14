@@ -1,11 +1,14 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import logging
 import os
 
 from .bootstrap.bootstrapdir import RootfsBootstrapDir
 from .exceptions import CallError
-from .image.bootstrap import (
-    clean_mounts, setup_chroot_basedir, umount_chroot_basedir, umount_tmpfs_and_clean_chroot_dir
-)
+from .image.bootstrap import clean_mounts, setup_chroot_basedir
 from .image.manifest import update_file_path
 from .image.update import install_rootfs_packages, build_rootfs_image
 from .utils.logger import LoggingContext
@@ -75,7 +78,6 @@ def build_update_image_impl():
         with LoggingContext('rootfs-image', 'w'):
             build_rootfs_image()
     finally:
-        umount_chroot_basedir()
-        umount_tmpfs_and_clean_chroot_dir()
+        clean_mounts()
 
     logger.info('Success! Update image created at: %s', update_file_path())

@@ -1,3 +1,8 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import logging
 import os
 import shutil
@@ -24,6 +29,12 @@ def setup_chroot_basedir(bootstrapdir_obj):
 
 
 def umount_tmpfs_and_clean_chroot_dir():
+    umount_chroot_basedir()
+    for path in (PACKAGE_PATH, os.path.join(CHROOT_BASEDIR, 'proc'),
+                 os.path.join(CHROOT_BASEDIR, 'sys/firmware/efi/efivars'),
+                 os.path.join(CHROOT_BASEDIR, 'sys')):
+        if os.path.ismount(path):
+            raise RuntimeError(f'Cannot remove mounted image directory: {path}')
     if os.path.exists(CHROOT_BASEDIR):
         shutil.rmtree(CHROOT_BASEDIR)
     run(['umount', '-f', TMPFS], check=False, log=False)
@@ -33,11 +44,11 @@ def umount_chroot_basedir():
     for command in (
         ['umount', '-f', PACKAGE_PATH],
         ['umount', '-f', os.path.join(CHROOT_BASEDIR, 'proc')],
+        ['umount', '-f', os.path.join(CHROOT_BASEDIR, 'sys/firmware/efi/efivars')],
         ['umount', '-f', os.path.join(CHROOT_BASEDIR, 'sys')],
     ):
         run(command, check=False, log=False)
 
 
 def clean_mounts():
-    umount_chroot_basedir()
     umount_tmpfs_and_clean_chroot_dir()
