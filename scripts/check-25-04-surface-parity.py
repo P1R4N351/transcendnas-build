@@ -50,6 +50,20 @@ def api_modules(repo: Path, revision: str, version: str) -> set[str]:
     return set(re.findall(r'^from \.([A-Za-z0-9_]+) import \*', source, re.MULTILINE))
 
 
+def api_symbols(repo: Path, revision: str, version: str) -> set[tuple[str, str]]:
+    prefix = f'src/middlewared/middlewared/api/{version}/'
+    paths = git(repo, 'ls-tree', '-r', '--name-only', revision, prefix).splitlines()
+    symbols = set()
+    for path in paths:
+        if not path.endswith('.py') or Path(path).stem in RETIRED_SCHEMA_MODULES:
+            continue
+        module = ast.parse(git(repo, 'show', f'{revision}:{path}'), filename=path)
+        for entry in module.body:
+            if isinstance(entry, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                symbols.add((path.removeprefix(prefix), entry.name))
+    return symbols
+
+
 def plugin_api_methods(repo: Path, revision: str) -> set[tuple[str, str]]:
     paths = git(
         repo, 'ls-tree', '-r', '--name-only', revision,
@@ -92,6 +106,12 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
         missing = baseline - selected - RETIRED_SCHEMA_MODULES
         if missing:
             raise SystemExit(f'25.04 {version} API schema modules disappeared: {sorted(missing)}')
+        missing_symbols = (
+            api_symbols(middleware, middleware_lock['baseline_commit'], version) -
+            api_symbols(middleware, middleware_lock['commit'], version)
+        )
+        if missing_symbols:
+            raise SystemExit(f'25.04 {version} API schema symbols disappeared: {sorted(missing_symbols)}')
 
     baseline_methods = plugin_api_methods(middleware, middleware_lock['baseline_commit'])
     selected_methods = plugin_api_methods(middleware, middleware_lock['commit'])
