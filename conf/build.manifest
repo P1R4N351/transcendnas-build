@@ -29,10 +29,6 @@ apt-repos:
     distribution: trixie-debug
     component: main
     key: keys/truenas.gpg
-  - url: https://apt.sys.truenas.net/halfmoon/nightlies/yarn/
-    distribution: stable
-    component: main
-    key: keys/truenas.gpg
   - url: https://apt.sys.truenas.net/halfmoon/nightlies/netdata/
     distribution: trixie
     component: main
