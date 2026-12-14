@@ -154,12 +154,15 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "3aa45bd1eddd8643ae57c63d6296de992a43642d"
-commit = "3aa45bd1eddd8643ae57c63d6296de992a43642d"
+branch = "1990fc07895d600a0dbccc729deef0a1a9b08b98"
+commit = "1990fc07895d600a0dbccc729deef0a1a9b08b98"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/modules/feedback/components/file-ticket-licensed/file-ticket-licensed.component.html",
   "src/app/modules/feedback/components/file-ticket-licensed/file-ticket-licensed.component.spec.ts",
+  "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.html",
+  "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.spec.ts",
+  "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.ts",
   "src/app/pages/dashboard/widgets/system/common/widget-sys-info.scss",
   "src/app/pages/dashboard/widgets/system/common/widget-sys-info.utils.spec.ts",
   "src/app/pages/dashboard/widgets/system/common/widget-sys-info.utils.ts",
@@ -173,9 +176,13 @@ modified_paths = [
   "src/app/pages/services/components/service-nfs/service-nfs.component.html",
   "src/app/pages/services/components/service-nfs/service-nfs.component.spec.ts",
   "src/app/pages/services/components/service-nfs/service-nfs.component.ts",
+  "src/app/pages/sharing/iscsi/global-target-configuration/global-target-configuration.component.spec.ts",
+  "src/app/pages/sharing/iscsi/global-target-configuration/global-target-configuration.component.ts",
   "src/app/pages/sharing/nfs/nfs-form/nfs-form.component.html",
   "src/app/pages/sharing/nfs/nfs-form/nfs-form.component.spec.ts",
   "src/app/pages/sharing/nfs/nfs-form/nfs-form.component.ts",
+  "src/app/pages/sharing/nfs/nfs-list/nfs-list.component.spec.ts",
+  "src/app/pages/sharing/nfs/nfs-list/nfs-list.component.ts",
   "src/app/pages/storage/modules/devices/components/hardware-disk-encryption/hardware-disk-encryption.component.html",
   "src/app/pages/storage/modules/devices/components/hardware-disk-encryption/hardware-disk-encryption.component.spec.ts",
   "src/app/pages/storage/modules/devices/components/hardware-disk-encryption/hardware-disk-encryption.component.ts",
