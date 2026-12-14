@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "d2f529ca99f21a67818b3bd2be6c45c84c128d16"
-commit = "d2f529ca99f21a67818b3bd2be6c45c84c128d16"
+branch = "1f7e4caa"
+commit = "1f7e4caa"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -141,6 +141,7 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/api/base/server/test_error_traceback_redaction.py",
   "src/middlewared/middlewared/pytest/unit/api/base/types/test_base.py",
   "src/middlewared/middlewared/pytest/unit/plugins/apps/test_normalize_gpu_options.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/audit/test_backend.py",
   "src/middlewared/middlewared/pytest/unit/plugins/catalog/test_preferred_trains.py",
   "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_license.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_element_types.py",
