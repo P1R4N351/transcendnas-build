@@ -206,8 +206,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "0c89904119ea21f9e2781a439e60b6967cd8d85c"
-commit = "0c89904119ea21f9e2781a439e60b6967cd8d85c"
+branch = "acb8246a5660e0f821b53f75d0093870c073192b"
+commit = "acb8246a5660e0f821b53f75d0093870c073192b"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
@@ -216,6 +216,7 @@ modified_paths = [
   "src/app/helpers/copyright-text.helper.ts",
   "src/app/helptext/about.ts",
   "src/app/helptext/system/general.ts",
+  "src/app/interfaces/system-info.interface.ts",
   "src/app/modules/feedback/components/feedback-dialog/feedback-dialog.component.html",
   "src/app/modules/feedback/components/feedback-dialog/feedback-dialog.component.spec.ts",
   "src/app/modules/feedback/components/file-ticket-licensed/file-ticket-licensed.component.html",
@@ -237,6 +238,7 @@ modified_paths = [
   "src/app/pages/dashboard/widgets/system/common/widget-sys-info.utils.spec.ts",
   "src/app/pages/dashboard/widgets/system/common/widget-sys-info.utils.ts",
   "src/app/pages/dashboard/widgets/system/widget-sys-info-active/widget-sys-info-active.component.html",
+  "src/app/pages/dashboard/widgets/system/widget-sys-info-active/widget-sys-info-active.component.scss",
   "src/app/pages/dashboard/widgets/system/widget-sys-info-active/widget-sys-info-active.component.spec.ts",
   "src/app/pages/dashboard/widgets/system/widget-sys-info-active/widget-sys-info-active.component.ts",
   "src/app/pages/dashboard/widgets/system/widget-sys-info-passive/widget-sys-info-passive.component.html",
@@ -287,6 +289,8 @@ modified_paths = [
   "src/app/services/navigation/navigation.service.ts",
   "src/app/services/sentry.service.ts",
   "src/app/store/eula/eula.effects.ts",
+  "src/assets/images/genasis-planet-genesis.png",
+  "src/assets/images/supporter-badge-genesis-selected.png",
   "src/environments/environment.interface.ts",
   "src/environments/environment.prod.ts",
 ]
