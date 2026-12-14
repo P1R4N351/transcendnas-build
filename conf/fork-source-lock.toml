@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "2bc9b60fe36185b41487e6dda329af5c10f6bc99"
-commit = "2bc9b60fe36185b41487e6dda329af5c10f6bc99"
+branch = "61c31d152b35b93e9bdbb17263a2442e0528234f"
+commit = "61c31d152b35b93e9bdbb17263a2442e0528234f"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -157,9 +157,12 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/system_general/update.py",
   "src/middlewared/middlewared/plugins/truenas.py",
   "src/middlewared/middlewared/plugins/update.py",
+  "src/middlewared/middlewared/plugins/update_/download.py",
   "src/middlewared/middlewared/plugins/update_/pending_linux.py",
   "src/middlewared/middlewared/plugins/update_/trains.py",
   "src/middlewared/middlewared/plugins/update_/utils.py",
+  "src/middlewared/middlewared/plugins/usage.py",
+  "src/middlewared/middlewared/plugins/usage_/firstboot.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
   "src/middlewared/middlewared/plugins/vm/info.py",
   "src/middlewared/middlewared/pytest/unit/alert/source/test_jbof.py",
@@ -173,6 +176,7 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_enclosure2_query.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_ipmi_sensors_model.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/update/test_download_integrity.py",
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
   "src/middlewared/middlewared/utils/account/utmp.py",
   "src/middlewared/middlewared/utils/account/wtmpdb.py",
@@ -187,8 +191,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "ac98a57ab7df2499f95cd0934045cf78ca21d4b6"
-commit = "ac98a57ab7df2499f95cd0934045cf78ca21d4b6"
+branch = "0c89904119ea21f9e2781a439e60b6967cd8d85c"
+commit = "0c89904119ea21f9e2781a439e60b6967cd8d85c"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
@@ -196,6 +200,7 @@ modified_paths = [
   "src/app/helpers/copyright-text.helper.spec.ts",
   "src/app/helpers/copyright-text.helper.ts",
   "src/app/helptext/about.ts",
+  "src/app/helptext/system/general.ts",
   "src/app/modules/feedback/components/feedback-dialog/feedback-dialog.component.html",
   "src/app/modules/feedback/components/feedback-dialog/feedback-dialog.component.spec.ts",
   "src/app/modules/feedback/components/file-ticket-licensed/file-ticket-licensed.component.html",
@@ -207,14 +212,12 @@ modified_paths = [
   "src/app/modules/layout/copyright-line/copyright-line.component.html",
   "src/app/modules/layout/copyright-line/copyright-line.component.spec.ts",
   "src/app/modules/layout/copyright-line/copyright-line.component.ts",
-  "src/app/pages/credentials/kmip/kmip.component.html",
-  "src/app/pages/credentials/kmip/kmip.component.spec.ts",
-  "src/app/pages/credentials/kmip/kmip.component.ts",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.html",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.spec.ts",
   "src/app/pages/credentials/groups/privilege/privilege-form/privilege-form.component.ts",
-  "src/app/pages/datasets/components/dataset-form/sections/other-options-section/other-options-section.component.spec.ts",
-  "src/app/pages/datasets/components/dataset-form/sections/other-options-section/other-options-section.component.ts",
+  "src/app/pages/credentials/kmip/kmip.component.html",
+  "src/app/pages/credentials/kmip/kmip.component.spec.ts",
+  "src/app/pages/credentials/kmip/kmip.component.ts",
   "src/app/pages/dashboard/widgets/system/common/widget-sys-info.scss",
   "src/app/pages/dashboard/widgets/system/common/widget-sys-info.utils.spec.ts",
   "src/app/pages/dashboard/widgets/system/common/widget-sys-info.utils.ts",
@@ -224,6 +227,8 @@ modified_paths = [
   "src/app/pages/dashboard/widgets/system/widget-sys-info-passive/widget-sys-info-passive.component.html",
   "src/app/pages/dashboard/widgets/system/widget-sys-info-passive/widget-sys-info-passive.component.spec.ts",
   "src/app/pages/dashboard/widgets/system/widget-sys-info-passive/widget-sys-info-passive.component.ts",
+  "src/app/pages/datasets/components/dataset-form/sections/other-options-section/other-options-section.component.spec.ts",
+  "src/app/pages/datasets/components/dataset-form/sections/other-options-section/other-options-section.component.ts",
   "src/app/pages/instances/components/common/volumes-dialog/new-volume-dialog/new-volume-dialog.component.ts",
   "src/app/pages/services/components/service-nfs/service-nfs.component.html",
   "src/app/pages/services/components/service-nfs/service-nfs.component.spec.ts",
@@ -253,12 +258,18 @@ modified_paths = [
   "src/app/pages/system/enclosure/components/jbof-list/jbof-list.component.ts",
   "src/app/pages/system/enclosure/enclosure-dashboard.component.html",
   "src/app/pages/system/enclosure/enclosure-dashboard.component.ts",
+  "src/app/pages/system/general-settings/gui/gui-card/gui-card.component.html",
+  "src/app/pages/system/general-settings/gui/gui-card/gui-card.component.spec.ts",
+  "src/app/pages/system/general-settings/gui/gui-card/gui-card.elements.ts",
+  "src/app/pages/system/general-settings/gui/gui-form/gui-form.component.html",
+  "src/app/pages/system/general-settings/gui/gui-form/gui-form.component.spec.ts",
+  "src/app/pages/system/general-settings/gui/gui-form/gui-form.component.ts",
   "src/app/pages/system/general-settings/support/eula/eula.component.html",
   "src/app/pages/system/system.routes.ts",
+  "src/app/services/error-handler.service.ts",
   "src/app/services/iscsi.service.ts",
   "src/app/services/navigation/navigation.service.spec.ts",
   "src/app/services/navigation/navigation.service.ts",
-  "src/app/services/error-handler.service.ts",
   "src/app/services/sentry.service.ts",
   "src/app/store/eula/eula.effects.ts",
   "src/environments/environment.interface.ts",
