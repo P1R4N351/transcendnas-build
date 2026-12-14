@@ -25,6 +25,7 @@ FORK_UPSTREAM = {
     'truenas_installer': 'https://github.com/truenas/truenas-installer',
     'truenas_ipaclient': 'https://github.com/truenas/freeipa',
     'grub2': 'https://github.com/truenas/grub2',
+    'truenas_spdk': 'https://github.com/truenas/truenas_spdk',
 }
 # Debian 13 supplies these components. Building the 25.04 Debian 12 forks
 # would replace Trixie's Python, OpenSSL, and util-linux with older binaries.
@@ -95,7 +96,7 @@ def source_revisions() -> list[tuple[str, Path, str, str]]:
         upstream = FORK_UPSTREAM.get(name, repo)
         prefix = official.get(url(upstream))
         if prefix is None:
-            if url(ADDED_FOR_TRIXIE.get(name, '')) != url(repo):
+            if url(ADDED_FOR_TRIXIE.get(name, '')) != url(upstream):
                 raise SystemExit(f'{name}: unapproved source beyond shipped 25.04.2.6')
             if not re.fullmatch(r'[0-9a-f]{40}', branch):
                 raise SystemExit(f'{name}: added source must use an exact commit')
