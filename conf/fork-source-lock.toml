@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "f4108fd6966a065356675ba2fb7908f2b105c559"
-commit = "f4108fd6966a065356675ba2fb7908f2b105c559"
+branch = "643a63bdb4deb9b8536dcc8807a893e5721fec7b"
+commit = "643a63bdb4deb9b8536dcc8807a893e5721fec7b"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -83,6 +83,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/security/info.py",
   "src/middlewared/middlewared/plugins/security/update.py",
   "src/middlewared/middlewared/plugins/smb.py",
+  "src/middlewared/middlewared/plugins/smb_/util_passdb.py",
   "src/middlewared/middlewared/plugins/smb_/util_smbconf.py",
   "src/middlewared/middlewared/plugins/system/product.py",
   "src/middlewared/middlewared/plugins/system_general/update.py",
@@ -100,6 +101,7 @@ modified_paths = [
   "src/middlewared/middlewared/utils/network.py",
   "src/middlewared/middlewared/utils/security.py",
   "src/middlewared_docs/requirements.txt",
+  "tests/unit/test_passdb.py",
   "tests/unit/test_utmp.py",
   "tests/unit/test_wtmpdb_y2038.py",
 ]
