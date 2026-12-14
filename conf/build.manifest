@@ -165,8 +165,6 @@ base-packages:
 - name: truenas-audit-rules
   install_recommends: false
 
-- name: truenas-openssl-provider-fips
-  install_recommends: true
 - name: grub2-common
   install_recommends: true
 - name: python3-truenas-pylibzfs
@@ -519,7 +517,7 @@ sources:
     - "dpkg-buildpackage -us -uc -b"
 - name: truenas_spdk
   repo: https://github.com/truenas/truenas_spdk
-  branch: cfe159e59c540701c66cb7040a399c7be6f98446
+  branch: dfa4ae6b0c5bb2d1b795eaee7ac02ead409a9f7a
   generate_version: false
   env:
     PIP_BREAK_SYSTEM_PACKAGES: "1"

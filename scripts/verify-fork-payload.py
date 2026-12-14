@@ -86,6 +86,11 @@ if 'usr/local/lib/python3.11/dist-packages/spdk' in spdk_exclusions:
     raise SystemExit('SPDK exclusions still hard-code Debian 12 Python')
 if 'usr/local/lib/python*/dist-packages/spdk/sma' not in spdk_exclusions:
     raise SystemExit('SPDK source omits version-independent Python exclusions')
+spdk_control = (spdk / 'debian/control').read_text()
+if '\n libaio1,\n' in spdk_control or '\n libicu72,\n' in spdk_control:
+    raise SystemExit('SPDK package still has Debian 12-only runtime dependencies')
+if '\n ${shlibs:Depends}' not in spdk_control:
+    raise SystemExit('SPDK package no longer uses generated shared-library dependencies')
 for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'truenas_binaries', 'grub2', 'truenas_ipaclient'):
     check_commit(package)
 check_commit('python_truenas_requirements')
