@@ -89,6 +89,28 @@ class TestBootstrapCacheReuse(unittest.TestCase):
             self.assertTrue(Path(cache.saved_packages_file_path).exists())
             self.assertTrue(Path(cache.package_output_invalid_file_path).exists())
 
+    def test_missing_squashfs_detects_reference_change_after_failed_refresh(self):
+        with tempfile.TemporaryDirectory() as root:
+            cache = self.make_cache(root, {'base': {'version': '1'}})
+            Path(cache.reference_files_hash_file_path).write_text('old-reference')
+            Path(cache.cache_file_path).unlink()
+            with patch.object(cache_module, 'get_reference_files_hash', return_value='new-reference'):
+                self.assertFalse(cache.mirror_cache_intact)
+            self.assertTrue(cache.installed_packages_in_cache_changed)
+            self.assertTrue(Path(cache.package_output_invalid_file_path).exists())
+
+    def test_invalid_inventory_marks_package_output_before_reconstruction(self):
+        with tempfile.TemporaryDirectory() as root:
+            cache = self.make_cache(root, {'base': {'version': '1'}})
+            Path(cache.saved_packages_file_path).write_text('{invalid')
+            with (
+                patch.object(cache_module, 'get_all_repo_hash', return_value='old'),
+                patch.object(cache_module, 'compare_reference_files', return_value=[]),
+            ):
+                self.assertFalse(cache.mirror_cache_intact)
+            self.assertTrue(cache.installed_packages_in_cache_changed)
+            self.assertTrue(Path(cache.package_output_invalid_file_path).exists())
+
     def test_failed_repository_hash_does_not_replace_saved_inventory(self):
         with tempfile.TemporaryDirectory() as root:
             cache = self.make_cache(root, {'base': {'version': '2'}})

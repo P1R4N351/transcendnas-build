@@ -30,6 +30,24 @@ logger = logging.getLogger(__name__)
 
 class GitPackageMixin:
 
+    def check_existing_checkout_clean(self):
+        """Permit an incomplete submodule update, but never overwrite edits."""
+        status = run(['git', '-C', self.source_path, 'status', '--porcelain',
+                      '--untracked-files=no', '--ignore-submodules=dirty'], log=False).stdout.splitlines()
+        gitlinks = {
+            line.split('\t', 1)[1]
+            for line in run(['git', '-C', self.source_path, 'ls-files', '--stage'], log=False).stdout.splitlines()
+            if line.startswith('160000 ') and '\t' in line
+        }
+        if any(line[3:] not in gitlinks for line in status):
+            raise CallError(f'{self.name}: existing checkout has local changes')
+        for path in gitlinks:
+            checkout = os.path.join(self.source_path, path)
+            if os.path.isdir(checkout) and run(
+                ['git', '-C', checkout, 'status', '--porcelain', '--untracked-files=no'], log=False
+            ).stdout.strip():
+                raise CallError(f'{self.name}: submodule {path} has local changes')
+
     def checkout_archived_candidate(self, branch):
         """Use an explicitly supplied local mirror for unpublished fork commits."""
         archive = os.environ.get('GENASIS_PRIVATE_SOURCE_ARCHIVE')
@@ -57,9 +75,7 @@ class GitPackageMixin:
             origin = self.retrieve_current_remote_origin_and_sha()['url']
             if origin.rstrip('/').removesuffix('.git') != self.origin.rstrip('/').removesuffix('.git'):
                 raise CallError(f'{self.name}: existing checkout has a different origin')
-            if run(['git', '-C', self.source_path, 'status', '--porcelain',
-                    '--untracked-files=no'], log=False).stdout.strip():
-                raise CallError(f'{self.name}: existing checkout has local changes')
+            self.check_existing_checkout_clean()
         else:
             run(self.git_args + ['clone', '--recurse', self.origin, self.source_path])
 
@@ -109,12 +125,10 @@ class GitPackageMixin:
         if self.checkout_archived_candidate(branch):
             return
         if self.exists and self.origin == origin_url and re.fullmatch(r'[0-9a-f]{40}', branch):
-            if run(['git', '-C', self.source_path, 'status', '--porcelain',
-                    '--untracked-files=no'], log=False).stdout.strip():
-                raise CallError(f'{self.name}: existing checkout has local changes')
+            self.check_existing_checkout_clean()
             if run(['git', '-C', self.source_path, 'cat-file', '-e',
                     f'{branch}^{{commit}}'], check=False, log=False).returncode:
-                run(['git', '-C', self.source_path, 'fetch', '--no-tags', 'origin', branch])
+                run(self.git_args + ['-C', self.source_path, 'fetch', '--no-tags', 'origin', branch])
             run(['git', '-C', self.source_path, 'checkout', '--detach', branch])
             run(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
             self.update_git_manifest()

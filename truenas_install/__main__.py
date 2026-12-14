@@ -657,6 +657,9 @@ def main():
                                     source = f"{root}/boot/efi/EFI/{entry}"
                                     if os.path.isdir(source):
                                         shutil.copytree(source, os.path.join(esp_backup.name, entry))
+                                grub_modules = f"{root}/boot/grub/x86_64-efi"
+                                if os.path.isdir(grub_modules):
+                                    shutil.copytree(grub_modules, os.path.join(esp_backup.name, "grub-x86_64-efi"))
 
                             try:
                                 grub_cmd = ["chroot", root, "grub-install", "--target=x86_64-efi",
@@ -686,6 +689,12 @@ def main():
                                         source = os.path.join(esp_backup.name, entry)
                                         if os.path.isdir(source):
                                             shutil.copytree(source, destination)
+                                    grub_modules = f"{root}/boot/grub/x86_64-efi"
+                                    if os.path.isdir(grub_modules):
+                                        shutil.rmtree(grub_modules)
+                                    backed_up_modules = os.path.join(esp_backup.name, "grub-x86_64-efi")
+                                    if os.path.isdir(backed_up_modules):
+                                        shutil.copytree(backed_up_modules, grub_modules)
                                 raise
                         finally:
                             if esp_backup is not None:

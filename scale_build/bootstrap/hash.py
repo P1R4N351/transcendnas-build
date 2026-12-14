@@ -15,7 +15,7 @@ import urllib.parse
 from scale_build.utils.manifest import get_apt_repos
 from scale_build.utils.apt_keyring import keyring_filename
 from scale_build.utils.run import run
-from scale_build.utils.paths import BUILDER_DIR, CACHE_DIR, HASH_DIR
+from scale_build.utils.paths import BUILDER_DIR, CACHE_DIR, HASH_DIR, REFERENCE_FILES, REFERENCE_FILES_DIR
 
 from .utils import get_apt_preferences
 
@@ -35,6 +35,15 @@ def atomic_write_text(path, value):
     finally:
         if os.path.exists(temporary_path):
             os.unlink(temporary_path)
+
+
+def get_reference_files_hash():
+    digest = hashlib.sha256()
+    for name in REFERENCE_FILES:
+        digest.update(name.encode() + b'\0')
+        with open(os.path.join(REFERENCE_FILES_DIR, name), 'rb') as stream:
+            digest.update(stream.read())
+    return digest.hexdigest()
 
 
 def get_repo_hash(repo_url: str, distribution: str) -> str:
@@ -85,10 +94,31 @@ class HashMixin:
         return os.path.join(HASH_DIR, f'{os.path.splitext(self.cache_filename)[0]}_packages.json')
 
     @property
+    def reference_files_hash_file_path(self):
+        return f'{self.saved_packages_file_path}.references'
+
+    @property
+    def saved_reference_files_hash(self):
+        if os.path.exists(self.reference_files_hash_file_path):
+            with open(self.reference_files_hash_file_path) as stream:
+                return stream.read().strip()
+
+    def update_reference_files_hash(self):
+        atomic_write_text(self.reference_files_hash_file_path, get_reference_files_hash())
+
+    @property
     def installed_packages_in_cache(self):
         if os.path.exists(self.saved_packages_file_path):
-            with open(self.saved_packages_file_path, 'r') as f:
-                return json.loads(f.read().strip())
+            try:
+                with open(self.saved_packages_file_path, 'r') as f:
+                    value = json.load(f)
+                if isinstance(value, dict) and all(
+                    isinstance(name, str) and isinstance(package, dict) for name, package in value.items()
+                ):
+                    return value
+            except (ValueError, OSError):
+                pass
+            return None
         else:
             return None
 

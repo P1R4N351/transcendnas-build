@@ -93,7 +93,7 @@ def prepare(source, target):
         package = source / item['filename']
         if package.stat().st_size != item['bytes'] or digest(package) != item['sha256']:
             raise ValueError(f'Archived package digest mismatch: {package}')
-        repo_dir = target / repo
+        repo_dir = target / ('debian-debug' if repo == 'debug' else repo)
         destination = repo_dir / record['Filename']
         if not destination.resolve().is_relative_to(repo_dir.resolve()):
             raise ValueError(f'Invalid indexed package path: {record["Filename"]}')

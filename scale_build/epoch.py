@@ -61,8 +61,8 @@ def check_epoch():
                         '"FORCE_CLEANUP_WITH_EPOCH_CHANGE" environment variable to proceed.'
                     )
     else:
-        if CPU_PROFILE != 'generic' and os.path.isdir(PKG_DIR) and any(
+        if os.path.isdir(PKG_DIR) and any(
             name.endswith(('.deb', '.udeb')) for name in os.listdir(PKG_DIR)
         ):
-            raise CallError('Existing packages have no CPU profile marker; run "make clean" first.')
+            raise CallError('Existing packages have no build profile marker; run "make clean" first.')
         update_epoch(current_epoch)

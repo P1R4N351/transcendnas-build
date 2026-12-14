@@ -310,7 +310,7 @@ def get_apt_repos(check_custom: bool) -> dict:
     def resolve_url(value: str) -> str:
         parsed = urlparse(value)
         if parsed.scheme in ('http', 'https') and parsed.netloc:
-            return value
+            return value if value.endswith('/') else value + '/'
         if parsed.scheme or value.startswith('/'):
             raise CallError(f'Invalid APT repository URL: {value!r}')
         return f'{base_url}{value}'

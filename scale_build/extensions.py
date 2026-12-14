@@ -6,6 +6,7 @@ import errno
 import hashlib
 import logging
 import os
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -18,6 +19,21 @@ from .utils.paths import TMP_DIR, PKG_DIR
 from .utils.run import run
 
 logger = logging.getLogger(__name__)
+
+
+def mounted_paths_under(directory):
+    """Find mounts in a tree, including bind mounts on the same filesystem."""
+    root = os.path.realpath(directory)
+    with open('/proc/self/mountinfo') as stream:
+        mounts = []
+        for line in stream:
+            fields = line.split()
+            if len(fields) < 5:
+                raise RuntimeError('Invalid mountinfo entry during extension cleanup')
+            mount = re.sub(r'\\([0-7]{3})', lambda match: chr(int(match.group(1), 8)), fields[4])
+            if os.path.commonpath((root, os.path.realpath(mount))) == root:
+                mounts.append(mount)
+    return mounts
 
 
 def build_extensions(rootfs_image, dst_dir):
@@ -34,14 +50,7 @@ def build_extensions(rootfs_image, dst_dir):
         for klass, name in [(DevToolsExtension, "dev-tools"), (NvidiaExtension, "nvidia")]:
             klass(rootfs_image, chroot_base, chroot).build(name, f"{dst_dir}/{name}.raw")
     finally:
-        mounted = [
-            path for path in (
-                os.path.join(chroot, "proc"),
-                os.path.join(chroot, "sys/firmware/efi/efivars"),
-                os.path.join(chroot, "sys"),
-                os.path.join(chroot, "packages"),
-            ) if os.path.ismount(path)
-        ]
+        mounted = mounted_paths_under(extension_root)
         if mounted:
             raise RuntimeError(f"Cannot remove mounted extension directory: {mounted}")
         shutil.rmtree(extension_root)
@@ -217,6 +226,10 @@ class NvidiaExtension(Extension):
         destination.mkdir(parents=True, exist_ok=False)
         for filename in filenames:
             shutil.copy2(source_dir / filename, destination / filename)
+            with (destination / filename).open('rb') as stream:
+                copied_digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if copied_digest != checksums[filename] or copied_digest != self.expected_sha256[filename]:
+                raise RuntimeError(f"Copied NVIDIA input checksum mismatch: {filename}")
         os.chmod(destination / filenames[0], 0o755)
         return destination, filenames
 

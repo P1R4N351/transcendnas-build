@@ -79,7 +79,7 @@ update, and ISO creation. For example:
 
 ```sh
 sudo env GENASIS_CPU_PROFILE=x86-64-v3 PARALLEL_BUILDS=1 make packages
-sudo env GENASIS_CPU_PROFILE=x86-64-v3 make update
+sudo env GENASIS_CPU_PROFILE=x86-64-v3 GENASIS_NVIDIA_INPUT_DIR=/path/to/nvidia-inputs make update
 sudo env GENASIS_CPU_PROFILE=x86-64-v3 make iso
 ```
 

@@ -238,7 +238,7 @@ modified_paths = [
 ]
 
 [truenas_pyos]
-repo = "https://github.com/truenas/truenas_pyos"
+repo = "https://github.com/pi0n00r/truenas_pyos"
 branch = "6f2d25f669a8418b70f972b703f583fd33bd303e"
 commit = "6f2d25f669a8418b70f972b703f583fd33bd303e"
 baseline_commit = "f4ff107448fd618874fc24f1384983e30f884cad"

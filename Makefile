@@ -30,10 +30,10 @@ clean: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build clean
 checkout: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build checkout
-	@${PYTHON} scripts/check-source-revisions.py --apply
-	@${PYTHON} scripts/verify-fork-payload.py
-verify_source_revisions:
-	@${PYTHON} scripts/check-source-revisions.py
+	@./venv-${COMMIT_HASH}/bin/python3 scripts/check-source-revisions.py --apply
+	@./venv-${COMMIT_HASH}/bin/python3 scripts/verify-fork-payload.py
+verify_source_revisions: check
+	@./venv-${COMMIT_HASH}/bin/python3 scripts/check-source-revisions.py
 check_upstream_package_updates: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build check_upstream_package_updates
 check_middleware_notice_boundary:
@@ -43,8 +43,8 @@ check_25_04_surface_parity:
 
 iso: check_middleware_notice_boundary check_25_04_surface_parity check verify_source_revisions
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build iso
-verify_fork_payload:
-	@${PYTHON} scripts/verify-fork-payload.py
+verify_fork_payload: check
+	@./venv-${COMMIT_HASH}/bin/python3 scripts/verify-fork-payload.py
 
 packages: check_middleware_notice_boundary check_25_04_surface_parity check verify_fork_payload verify_source_revisions
 ifeq ($(PACKAGES),"")

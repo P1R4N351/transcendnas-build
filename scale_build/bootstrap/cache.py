@@ -10,7 +10,7 @@ from scale_build.utils.reference_files import compare_reference_files
 from scale_build.utils.run import run
 from scale_build.exceptions import CallError
 
-from .hash import atomic_write_text, get_all_repo_hash
+from .hash import atomic_write_text, get_all_repo_hash, get_reference_files_hash
 
 
 class CacheMixin:
@@ -60,6 +60,7 @@ class CacheMixin:
         mirror_hash = get_all_repo_hash()
         run(['mksquashfs', self.chroot_basedir, self.cache_file_path])
         self.update_saved_packages_list(installed_packages)
+        self.update_reference_files_hash()
         self.update_mirror_cache(mirror_hash)
         # The package bootstrap has completed its cleanup before this point.
         self.clear_package_output_invalid()
@@ -69,12 +70,23 @@ class CacheMixin:
         # Compare against the last completed bootstrap inventory. A repository
         # Release change alone does not mean built packages changed.
         self._previous_installed_packages = self.installed_packages_in_cache
-        self._reference_files_changed = False
+        current_reference_hash = get_reference_files_hash()
+        saved_reference_hash = self.saved_reference_files_hash
+        self._reference_files_changed = bool(
+            saved_reference_hash and saved_reference_hash != current_reference_hash
+        )
         intact = not os.path.exists(self.package_output_invalid_file_path)
+        if os.path.exists(self.saved_packages_file_path) and self._previous_installed_packages is None:
+            intact = False
+            self.mark_package_output_invalid()
+        if self._reference_files_changed:
+            intact = False
         if not self.cache_exists:
             # No hash file? Lets remove to be safe
             intact = False
             self.logger.debug('Cache does not exist')
+            if saved_reference_hash is None and os.path.exists(self.saved_packages_file_path):
+                self._reference_files_changed = True
         else:
             if get_all_repo_hash() != self.get_mirror_cache():
                 self.logger.debug('Upstream repo changed! Removing squashfs cache to re-create.')
@@ -100,6 +112,9 @@ class CacheMixin:
                 self.logger.warning('Cannot validate cached chroot; rebuilding it: %s', exc)
             finally:
                 shutil.rmtree(self.chroot_basedir, ignore_errors=True)
+            if not self._reference_files_changed and saved_reference_hash is None:
+                # Migrate an intact legacy cache before removing its squashfs.
+                self.update_reference_files_hash()
 
         if self._reference_files_changed:
             # This must survive removal of the squashfs and a failed rebuild.

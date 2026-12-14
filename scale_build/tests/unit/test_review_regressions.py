@@ -4,15 +4,19 @@
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 
 import os
+import subprocess
 import tempfile
 import unittest
 
-from unittest.mock import patch
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import mock_open, patch
 
 from scale_build import extensions
 from scale_build.bootstrap import hash as hash_module
 from scale_build.exceptions import CallError
 from scale_build.image import update
+from scale_build.packages.git import GitPackageMixin
 from scale_build.utils.apt_keyring import keyring_filename
 
 
@@ -82,6 +86,15 @@ class TestAptKeyrings(unittest.TestCase):
 
 
 class TestExtensionCleanup(unittest.TestCase):
+    def test_same_filesystem_bind_mount_blocks_cleanup(self):
+        with patch('builtins.open', mock_open(read_data=(
+            '36 25 0:31 /package-cache /tmp/genasis-extension/packages rw - ext4 /dev/sda rw\n'
+        ))):
+            self.assertEqual(
+                extensions.mounted_paths_under('/tmp/genasis-extension'),
+                ['/tmp/genasis-extension/packages'],
+            )
+
     def test_sys_mount_failure_unmounts_proc(self):
         with tempfile.TemporaryDirectory() as root:
             chroot = os.path.join(root, 'chroot')
@@ -97,6 +110,42 @@ class TestExtensionCleanup(unittest.TestCase):
                 with self.assertRaisesRegex(CallError, 'sysfs mount failed'):
                     extension.build('test', os.path.join(root, 'test.raw'))
             self.assertIn(['umount', os.path.join(chroot, 'proc')], calls)
+
+
+class TestExactSourceRetry(unittest.TestCase):
+    def test_incomplete_submodule_update_retries_without_overwriting_edits(self):
+        def git(*args):
+            return subprocess.check_output(['git', *args], text=True).strip()
+
+        with tempfile.TemporaryDirectory() as root:
+            child = Path(root, 'child')
+            parent = Path(root, 'parent')
+            git('init', '-q', str(child))
+            git('-C', str(child), 'config', 'user.email', 'test@example.invalid')
+            git('-C', str(child), 'config', 'user.name', 'Test')
+            (child / 'content').write_text('first')
+            git('-C', str(child), 'add', 'content')
+            git('-C', str(child), 'commit', '-qm', 'first')
+            first = git('-C', str(child), 'rev-parse', 'HEAD')
+            (child / 'content').write_text('second')
+            git('-C', str(child), 'commit', '-qam', 'second')
+            second = git('-C', str(child), 'rev-parse', 'HEAD')
+
+            git('init', '-q', str(parent))
+            git('-C', str(parent), 'config', 'user.email', 'test@example.invalid')
+            git('-C', str(parent), 'config', 'user.name', 'Test')
+            git('-C', str(parent), '-c', 'protocol.file.allow=always', 'submodule', 'add', '-q', str(child), 'dep')
+            git('-C', str(parent / 'dep'), 'checkout', '-q', first)
+            git('-C', str(parent), 'add', '.')
+            git('-C', str(parent), 'commit', '-qm', 'pin first')
+
+            package = SimpleNamespace(source_path=str(parent), name='test')
+            check = GitPackageMixin.check_existing_checkout_clean
+            git('-C', str(parent / 'dep'), 'checkout', '-q', second)
+            check(package)
+            (parent / 'dep' / 'content').write_text('user edit')
+            with self.assertRaisesRegex(CallError, 'submodule'):
+                check(package)
 
 
 if __name__ == '__main__':
