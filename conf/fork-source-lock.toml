@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "397fbaa7fa33fe1af77afb35dff7a4185039722e"
-commit = "397fbaa7fa33fe1af77afb35dff7a4185039722e"
+branch = "cb30d0ab2984ffa2d428314083a6031e60e8a582"
+commit = "cb30d0ab2984ffa2d428314083a6031e60e8a582"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -86,9 +86,11 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/account.py",
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
   "src/middlewared/middlewared/plugins/alert.py",
+  "src/middlewared/middlewared/plugins/apps/ix_apps/query.py",
   "src/middlewared/middlewared/plugins/apps/schema_normalization.py",
   "src/middlewared/middlewared/plugins/audit/backend.py",
   "src/middlewared/middlewared/plugins/catalog/update.py",
+  "src/middlewared/middlewared/plugins/catalog/utils.py",
   "src/middlewared/middlewared/plugins/datastore/connection.py",
   "src/middlewared/middlewared/plugins/datastore/read.py",
   "src/middlewared/middlewared/plugins/datastore/util.py",
