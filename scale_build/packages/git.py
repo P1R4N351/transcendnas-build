@@ -124,8 +124,9 @@ class GitPackageMixin:
         branch = branch_override or self.branch
         if self.checkout_archived_candidate(branch):
             return
-        if self.exists and self.origin == origin_url and re.fullmatch(r'[0-9a-f]{40}', branch):
+        if self.exists:
             self.check_existing_checkout_clean()
+        if self.exists and self.origin == origin_url and re.fullmatch(r'[0-9a-f]{40}', branch):
             if run(['git', '-C', self.source_path, 'cat-file', '-e',
                     f'{branch}^{{commit}}'], check=False, log=False).returncode:
                 run(self.git_args + ['-C', self.source_path, 'fetch', '--no-tags', 'origin', branch])
@@ -146,6 +147,11 @@ class GitPackageMixin:
                 ['clone', '--recurse', self.origin, self.source_path],
                 ['-C', self.source_path, 'checkout', branch],
             )
+            if self.exists and run(
+                ['git', '-C', self.source_path, 'ls-files', '--others', '--exclude-standard'],
+                log=False,
+            ).stdout.strip():
+                raise CallError(f'{self.name}: existing checkout has untracked files')
 
         # We're doing retries here because at the time of writing this the iX network
         # is having issues with an external hop through the routing of the interwebz

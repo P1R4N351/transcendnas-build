@@ -25,6 +25,23 @@ from truenas_install import __main__ as installer  # noqa: E402
 
 
 class TestGrubRollback(unittest.TestCase):
+    def test_install_root_is_retained_if_esp_remains_mounted(self):
+        retained = None
+        with patch.object(installer, 'mounted_paths_below', side_effect=lambda root: [root + '/boot/efi']):
+            with self.assertRaisesRegex(RuntimeError, 'Install root retained'):
+                with installer.temporary_install_root() as root:
+                    retained = Path(root)
+                    (retained / 'boot/efi').mkdir(parents=True)
+                    (retained / 'boot/efi/loader').write_text('existing loader')
+        self.assertEqual((retained / 'boot/efi/loader').read_text(), 'existing loader')
+        shutil.rmtree(retained)
+
+    def test_install_root_is_removed_when_unmounted(self):
+        with patch.object(installer, 'mounted_paths_below', return_value=[]):
+            with installer.temporary_install_root() as root:
+                removed = Path(root)
+        self.assertFalse(removed.exists())
+
     def test_failed_module_backup_leaves_original_untouched(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary, 'root')

@@ -182,6 +182,31 @@ def andjoin(array, singular, plural):
     return ", ".join(array[:-1]) + f" and {array[-1]} {plural}"
 
 
+def mounted_paths_below(root):
+    """Find mounts that would make recursive removal of the install root unsafe."""
+    root = os.path.realpath(root)
+    mounts = []
+    with open('/proc/self/mountinfo') as mountinfo:
+        for line in mountinfo:
+            mountpoint = line.split(' - ', 1)[0].split()[4]
+            mountpoint = re.sub(r'\\([0-7]{3})', lambda match: chr(int(match[1], 8)), mountpoint)
+            if mountpoint == root or mountpoint.startswith(root + os.sep):
+                mounts.append(mountpoint)
+    return mounts
+
+
+@contextlib.contextmanager
+def temporary_install_root():
+    root = tempfile.mkdtemp(prefix='truenas-install-')
+    try:
+        yield root
+    finally:
+        mounted = mounted_paths_below(root)
+        if mounted:
+            raise RuntimeError(f'Install root retained at {root}; mounts remain: {mounted}')
+        shutil.rmtree(root)
+
+
 def install_grub_on_boot_disks(root, disks, old_root):
     """Keep all EFI loaders and shared modules recoverable until every disk succeeds."""
     os.makedirs(f"{root}/boot/efi", exist_ok=True)
@@ -189,6 +214,7 @@ def install_grub_on_boot_disks(root, disks, old_root):
     modules_backup = None
     modules_backup_ready = False
     retain_backups = False
+    mounted_esp = None
     grub_modules = f"{root}/boot/grub/x86_64-efi"
     try:
         if old_root is not None:
@@ -224,6 +250,7 @@ def install_grub_on_boot_disks(root, disks, old_root):
                 run_command(["chroot", root, "mkdosfs", "-F", "32", "-s", "1", "-n", "EFI", partition])
 
             run_command(["chroot", root, "mount", "-t", "vfat", partition, "/boot/efi"])
+            mounted_esp = partition
             try:
                 if old_root is not None:
                     backup = tempfile.mkdtemp(prefix="truenas-esp-backup-")
@@ -251,12 +278,20 @@ def install_grub_on_boot_disks(root, disks, old_root):
                                  "-l", "/EFI/debian/grubx64.efi"])
             finally:
                 run_command(["chroot", root, "umount", "/boot/efi"])
+                mounted_esp = None
     except Exception as install_error:
         restoration_errors = []
+        if mounted_esp is not None:
+            try:
+                run_command(["chroot", root, "umount", "/boot/efi"])
+                mounted_esp = None
+            except Exception as error:
+                restoration_errors.append(f'{mounted_esp}: ESP remains mounted: {error}')
         if old_root is not None:
-            for partition, backup in reversed(esp_backups):
+            for partition, backup in (reversed(esp_backups) if mounted_esp is None else ()):
                 try:
                     run_command(["chroot", root, "mount", "-t", "vfat", partition, "/boot/efi"])
+                    mounted_esp = partition
                     try:
                         for entry in ("debian", "boot"):
                             destination = f"{root}/boot/efi/EFI/{entry}"
@@ -267,8 +302,11 @@ def install_grub_on_boot_disks(root, disks, old_root):
                                 shutil.copytree(source, destination)
                     finally:
                         run_command(["chroot", root, "umount", "/boot/efi"])
+                        mounted_esp = None
                 except Exception as error:
                     restoration_errors.append(f"{partition}: {error}")
+                    if mounted_esp is not None:
+                        break
             if modules_backup_ready:
                 try:
                     if os.path.isdir(grub_modules):
@@ -461,7 +499,7 @@ def main():
 
             run_command(["zfs", "create", "-u"] + options + [entry_dataset_name])
 
-        with tempfile.TemporaryDirectory() as root:
+        with temporary_install_root() as root:
             undo = []
             ds_info = []
             run_command(["mount", "-t", "zfs", dataset_name, root])
