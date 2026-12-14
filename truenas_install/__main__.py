@@ -215,14 +215,14 @@ def install_grub_on_boot_disks(root, disks, old_root):
     modules_backup_ready = False
     retain_backups = False
     mounted_esp = None
-    restored_esps = set()
+    restored_loaders = False
     grub_modules = f"{root}/boot/grub/x86_64-efi"
     try:
         if old_root is not None:
             modules_backup = tempfile.mkdtemp(prefix="truenas-grub-modules-")
             if os.path.isdir(grub_modules):
                 shutil.copytree(grub_modules, os.path.join(modules_backup, "x86_64-efi"))
-            modules_backup_ready = True
+                modules_backup_ready = True
 
         for i, disk in enumerate(disks):
             if old_root is None:
@@ -301,7 +301,9 @@ def install_grub_on_boot_disks(root, disks, old_root):
                             source = os.path.join(backup, entry)
                             if os.path.isdir(source):
                                 shutil.copytree(source, destination)
-                        restored_esps.add(partition)
+                                loader_name = "grubx64.efi" if entry == "debian" else "bootx64.efi"
+                                if os.path.isfile(os.path.join(destination, loader_name)):
+                                    restored_loaders = True
                     finally:
                         run_command(["chroot", root, "umount", "/boot/efi"])
                         mounted_esp = None
@@ -311,7 +313,7 @@ def install_grub_on_boot_disks(root, disks, old_root):
                         break
             # Keep the new modules if no old EFI loader could be restored.
             # Otherwise at least one restored loader needs the old modules.
-            if modules_backup_ready and (not esp_backups or restored_esps):
+            if modules_backup_ready and (not esp_backups or restored_loaders):
                 try:
                     if os.path.isdir(grub_modules):
                         shutil.rmtree(grub_modules)

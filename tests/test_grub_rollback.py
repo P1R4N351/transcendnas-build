@@ -147,6 +147,63 @@ class TestGrubRollback(unittest.TestCase):
                 self.assertEqual((partition / 'EFI/debian/grubx64.efi').read_text(), 'old-' + disk)
                 self.assertEqual((partition / 'EFI/boot/bootx64.efi').read_text(), 'old-' + disk)
 
+    def test_empty_esp_restore_does_not_restore_old_modules(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary, 'root')
+            modules = root / 'boot/grub/x86_64-efi/module'
+            modules.parent.mkdir(parents=True)
+            modules.write_text('old-modules')
+            partitions = {}
+            for disk in ('disk1', 'disk2'):
+                partition = Path(temporary, disk)
+                (partition / 'EFI/debian').mkdir(parents=True)
+                (partition / 'EFI/boot').mkdir()
+                partitions[disk] = partition
+            (partitions['disk1'] / 'EFI/debian/grubx64.efi').write_text('old-loader')
+
+            state = {'mounted': None, 'mounts': 0, 'installs': 0}
+
+            def command(args, **kwargs):
+                operation = args[2]
+                mounted_efi = root / 'boot/efi/EFI'
+                if operation == 'mount':
+                    disk = args[5]
+                    state['mounts'] += 1
+                    if disk == 'disk1' and state['mounts'] > 2:
+                        raise RuntimeError('disk1 restore mount failed')
+                    shutil.copytree(partitions[disk] / 'EFI', mounted_efi)
+                    state['mounted'] = disk
+                elif operation == 'umount':
+                    disk = state['mounted']
+                    shutil.rmtree(partitions[disk] / 'EFI')
+                    shutil.copytree(mounted_efi, partitions[disk] / 'EFI')
+                    shutil.rmtree(mounted_efi)
+                    state['mounted'] = None
+                elif operation == 'grub-install':
+                    state['installs'] += 1
+                    (mounted_efi / 'debian/grubx64.efi').write_text('new-loader')
+                    modules.write_text('new-modules')
+                    if state['installs'] == 2:
+                        raise RuntimeError('second disk failed')
+                elif operation == 'mkdir':
+                    (mounted_efi / 'boot').mkdir(exist_ok=True)
+                elif operation == 'cp':
+                    shutil.copyfile(mounted_efi / 'debian/grubx64.efi',
+                                    mounted_efi / 'boot/bootx64.efi')
+                else:
+                    self.fail(f'unexpected command: {args}')
+                return types.SimpleNamespace(returncode=0)
+
+            with (patch.object(installer, 'run_command', side_effect=command),
+                  patch.object(installer, 'get_partition_guid',
+                               return_value=installer.EFI_SYSTEM_PARTITION_GUID),
+                  patch.object(installer, 'get_partition', side_effect=lambda disk, number: disk)):
+                with self.assertRaisesRegex(RuntimeError, 'GRUB restoration failed'):
+                    installer.install_grub_on_boot_disks(str(root), ['disk1', 'disk2'], 'old-root')
+
+            self.assertEqual(modules.read_text(), 'new-modules')
+            self.assertEqual((partitions['disk1'] / 'EFI/debian/grubx64.efi').read_text(), 'new-loader')
+
 
 if __name__ == '__main__':
     unittest.main()
