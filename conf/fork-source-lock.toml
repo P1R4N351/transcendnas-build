@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "01aebcade4515560c5aacc89333748bbf2cdcbbb"
-commit = "01aebcade4515560c5aacc89333748bbf2cdcbbb"
+branch = "47f63a507f12a895cf31a1743ec715df64363a30"
+commit = "47f63a507f12a895cf31a1743ec715df64363a30"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -19,6 +19,7 @@ modified_paths = [
   "src/middlewared/middlewared/alembic.ini",
   "src/middlewared/middlewared/alembic/initial.sql",
   "src/middlewared/middlewared/alembic/versions/26.1/2026-12-13_08-00_docker_registry_mirrors.py",
+  "src/middlewared/middlewared/alert/source/auth.py",
   "src/middlewared/middlewared/alert/source/bond.py",
   "src/middlewared/middlewared/alert/source/enclosure_status.py",
   "src/middlewared/middlewared/alert/source/failover.py",
@@ -27,6 +28,7 @@ modified_paths = [
   "src/middlewared/middlewared/alert/source/failover_nics.py",
   "src/middlewared/middlewared/alert/source/failover_remote_inaccessible.py",
   "src/middlewared/middlewared/alert/source/failover_sync.py",
+  "src/middlewared/middlewared/alert/source/fips.py",
   "src/middlewared/middlewared/alert/source/ipmi_sensor_health.py",
   "src/middlewared/middlewared/alert/source/jbof.py",
   "src/middlewared/middlewared/alert/source/kmip.py",
