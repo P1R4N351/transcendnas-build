@@ -100,6 +100,25 @@ class TestCheckoutOrigin(unittest.TestCase):
             ['git', '-C', str(self.root), 'rev-parse', 'HEAD'], text=True).strip(), old_head)
         self.assertEqual(local.read_text(), 'unpublished')
 
+    def test_exact_revision_refuses_to_strand_detached_commit(self):
+        original = subprocess.check_output(
+            ['git', '-C', str(self.root), 'rev-parse', 'HEAD'], text=True).strip()
+        self.git('checkout', '--detach', '-q')
+        detached = self.root / 'detached.txt'
+        detached.write_text('unpublished')
+        self.git('add', 'detached.txt')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.com',
+                 'commit', '-qm', 'detached local commit')
+        current = subprocess.check_output(
+            ['git', '-C', str(self.root), 'rev-parse', 'HEAD'], text=True).strip()
+        self.source.origin = 'https://example.com/old.git'
+        self.source.branch = original
+        with self.assertRaisesRegex(CallError, 'detached HEAD is not retained'):
+            self.source.checkout()
+        self.assertEqual(subprocess.check_output(
+            ['git', '-C', str(self.root), 'rev-parse', 'HEAD'], text=True).strip(), current)
+        self.assertEqual(detached.read_text(), 'unpublished')
+
     def test_ignored_file_survives_origin_change(self):
         self.git('config', 'core.excludesfile', '/dev/null')
         (self.root / '.gitignore').write_text('build-output/\n')

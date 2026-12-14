@@ -30,6 +30,19 @@ logger = logging.getLogger(__name__)
 
 class GitPackageMixin:
 
+    def check_detached_head_retained(self, revision):
+        """Do not strand an unpublished detached commit when selecting a source."""
+        if run(['git', '-C', self.source_path, 'symbolic-ref', '-q', 'HEAD'],
+               check=False, log=False).returncode == 0:
+            return
+        if run(['git', '-C', self.source_path, 'merge-base', '--is-ancestor', 'HEAD', revision],
+               check=False, log=False).returncode == 0:
+            return
+        branches = run(['git', '-C', self.source_path, 'for-each-ref', '--contains', 'HEAD',
+                        '--format=%(refname)', 'refs/heads'], log=False).stdout.strip()
+        if not branches:
+            raise CallError(f'{self.name}: detached HEAD is not retained by a local branch or {revision}')
+
     def check_existing_checkout_clean(self):
         """Permit an incomplete submodule update, but never overwrite edits."""
         status = run(['git', '-C', self.source_path, 'status', '--porcelain',
@@ -84,6 +97,7 @@ class GitPackageMixin:
                        log=False).stdout.strip()
         if resolved != revision:
             raise CallError(f'{self.name}: local mirror did not supply the locked commit')
+        self.check_detached_head_retained(revision)
         run(['git', '-C', self.source_path, 'checkout', '--detach', revision])
         run(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
         self.update_git_manifest()
@@ -130,6 +144,7 @@ class GitPackageMixin:
             if run(['git', '-C', self.source_path, 'cat-file', '-e',
                     f'{branch}^{{commit}}'], check=False, log=False).returncode:
                 run(self.git_args + ['-C', self.source_path, 'fetch', '--no-tags', 'origin', branch])
+            self.check_detached_head_retained(branch)
             run(['git', '-C', self.source_path, 'checkout', '--detach', branch])
             run(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
             self.update_git_manifest()
