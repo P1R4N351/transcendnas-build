@@ -63,6 +63,18 @@ def check_index_digest(release, index, component):
         raise ValueError(f'Signed index digest mismatch: {index}')
 
 
+def release_payload(inrelease):
+    """Return the unescaped signed metadata for cache hashing's Release URL."""
+    text = inrelease.read_text()
+    marker = '-----BEGIN PGP SIGNED MESSAGE-----\n'
+    signature = '\n-----BEGIN PGP SIGNATURE-----'
+    if not text.startswith(marker) or signature not in text:
+        raise ValueError(f'Invalid signed Release metadata: {inrelease}')
+    _, signed = text.split('\n\n', 1)
+    body, _ = signed.split(signature, 1)
+    return '\n'.join(line[2:] if line.startswith('- ') else line for line in body.split('\n')) + '\n'
+
+
 def prepare(source, target):
     source = Path(source).resolve(strict=True)
     target = Path(target).resolve()
@@ -81,6 +93,9 @@ def prepare(source, target):
         index_dir = repo_dir / 'dists' / suite / component / 'binary-amd64'
         index_dir.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / f'{repo}-InRelease', repo_dir / 'dists' / suite / 'InRelease')
+        (repo_dir / 'dists' / suite / 'Release').write_text(
+            release_payload(source / f'{repo}-InRelease')
+        )
         shutil.copyfile(index, index_dir / 'Packages.gz')
 
     for item in selected:
