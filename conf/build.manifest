@@ -663,7 +663,6 @@ sources:
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
   branch: 95e6113846a85176bc7f35b75aec84e80e0ee912
-  secret_env: ["SENTRY_AUTH_TOKEN"]
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil

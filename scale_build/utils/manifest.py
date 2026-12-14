@@ -165,7 +165,6 @@ MANIFEST_SCHEMA = {
                     **INDIVIDUAL_REPO_SCHEMA['properties'],
                     'branch': {'type': 'string'},
                     'repo': {'type': 'string'},
-                    'secret_env': {'type': 'array', 'items': {'type': 'string'}},
                     'subpackages': {
                         'type': 'array',
                         'items': {
