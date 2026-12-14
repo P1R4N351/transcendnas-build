@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "e0356f7dafed85a7751ff81c0d3556ba7205a76b"
-commit = "e0356f7dafed85a7751ff81c0d3556ba7205a76b"
+branch = "fa6ab119a3b222e87f28956b2243103ac80963a6"
+commit = "fa6ab119a3b222e87f28956b2243103ac80963a6"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -69,12 +69,13 @@ modified_paths = [
   "src/middlewared/middlewared/api/v25_04_2/nvmet_port.py",
   "src/middlewared/middlewared/api/v25_04_2/nvmet_port_subsys.py",
   "src/middlewared/middlewared/api/v25_04_2/nvmet_subsys.py",
+  "src/middlewared/middlewared/api/v25_04_2/rdma.py",
   "src/middlewared/middlewared/api/v25_04_2/vm.py",
   "src/middlewared/middlewared/apps/websocket_app.py",
   "src/middlewared/middlewared/etc_files/docker/daemon.json.py",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
-  "src/middlewared/middlewared/etc_files/nfs.conf.mako",
   "src/middlewared/middlewared/etc_files/netdata/netdata.conf.mako",
+  "src/middlewared/middlewared/etc_files/nfs.conf.mako",
   "src/middlewared/middlewared/etc_files/nvmet_kernel.py",
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
   "src/middlewared/middlewared/plugins/alert.py",
@@ -157,12 +158,15 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/nvmet/port_subsys.py",
   "src/middlewared/middlewared/plugins/nvmet/subsys.py",
   "src/middlewared/middlewared/plugins/nvmet/utils.py",
+  "src/middlewared/middlewared/plugins/pool_/dataset.py",
   "src/middlewared/middlewared/plugins/rdma/constants.py",
   "src/middlewared/middlewared/plugins/rdma/rdma.py",
   "src/middlewared/middlewared/plugins/security/info.py",
   "src/middlewared/middlewared/plugins/security/update.py",
+  "src/middlewared/middlewared/plugins/service.py",
   "src/middlewared/middlewared/plugins/service_/services/all.py",
   "src/middlewared/middlewared/plugins/service_/services/pseudo/misc.py",
+  "src/middlewared/middlewared/plugins/service_/utils.py",
   "src/middlewared/middlewared/plugins/smb.py",
   "src/middlewared/middlewared/plugins/smb_/util_passdb.py",
   "src/middlewared/middlewared/plugins/smb_/util_smbconf.py",
