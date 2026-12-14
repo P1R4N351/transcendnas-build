@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "d2a154f8492a6aa284ae3fcfaf72ec03aea0d46e"
-commit = "d2a154f8492a6aa284ae3fcfaf72ec03aea0d46e"
+branch = "6ce8035f597409d00e71e87cb833d86b2492db28"
+commit = "6ce8035f597409d00e71e87cb833d86b2492db28"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -182,6 +182,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/pool_/dataset.py",
   "src/middlewared/middlewared/plugins/pool_/dataset_encryption_info.py",
   "src/middlewared/middlewared/plugins/pool_/dataset_encryption_operations.py",
+  "src/middlewared/middlewared/plugins/pool_/pool.py",
   "src/middlewared/middlewared/plugins/rdma/constants.py",
   "src/middlewared/middlewared/plugins/rdma/rdma.py",
   "src/middlewared/middlewared/plugins/replication.py",
