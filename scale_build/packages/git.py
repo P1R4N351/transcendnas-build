@@ -9,7 +9,6 @@ import re
 import shutil
 import contextlib
 import tomllib
-import uuid
 from pathlib import Path
 
 from scale_build.config import (
@@ -156,7 +155,12 @@ class GitPackageMixin:
         if not update and self.exists:
             # A clean worktree can still contain unpushed refs, ignored files, or
             # submodule data. Rename it atomically before cloning another source.
-            preserved_checkout = f'{self.source_path}.preserved-{uuid.uuid4().hex}'
+            preserved_checkout = f'{self.source_path}.preserved'
+            if os.path.lexists(preserved_checkout):
+                raise CallError(
+                    f'{self.name}: previous checkout already retained at {preserved_checkout}; '
+                    'inspect it before replacing this source again'
+                )
             os.rename(self.source_path, preserved_checkout)
             logger.warning('%s: previous checkout retained at %s', self.name, preserved_checkout)
 

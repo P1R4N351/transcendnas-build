@@ -62,9 +62,18 @@ class TestCheckoutOrigin(unittest.TestCase):
         self.assertEqual((self.root / 'new.txt').read_text(), 'new source')
 
     def preserved(self):
-        matches = list(Path(self.temporary.name).glob('source.preserved-*'))
-        self.assertEqual(len(matches), 1)
-        return matches[0]
+        retained = Path(self.temporary.name, 'source.preserved')
+        self.assertTrue(retained.exists())
+        return retained
+
+    def test_second_origin_change_preserves_both_checkouts(self):
+        self.source.checkout()
+        old = self.preserved()
+        self.source.origin = 'https://example.com/third.git'
+        with self.assertRaisesRegex(CallError, 'already retained'):
+            self.source.checkout()
+        self.assertEqual((old / 'file.txt').read_text(), 'original')
+        self.assertEqual((self.root / 'new.txt').read_text(), 'new source')
 
     def test_unpushed_branch_survives_origin_change(self):
         self.git('branch', 'unpublished')
