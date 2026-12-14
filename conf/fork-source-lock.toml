@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "54b0a6ada7789a1511e6b513ef051831c7313bea"
-commit = "54b0a6ada7789a1511e6b513ef051831c7313bea"
+branch = "f72c13d9ff9480ed3972a8e02fae6d677831f7d9"
+commit = "f72c13d9ff9480ed3972a8e02fae6d677831f7d9"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -25,6 +25,7 @@ modified_paths = [
   "src/middlewared/middlewared/alert/source/failover_remote_inaccessible.py",
   "src/middlewared/middlewared/alert/source/failover_sync.py",
   "src/middlewared/middlewared/alert/source/ipmi_sensor_health.py",
+  "src/middlewared/middlewared/alert/source/jbof.py",
   "src/middlewared/middlewared/alert/source/kmip.py",
   "src/middlewared/middlewared/alert/source/license_status.py",
   "src/middlewared/middlewared/alert/source/memory_ecc_health.py",
