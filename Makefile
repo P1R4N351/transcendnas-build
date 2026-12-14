@@ -35,18 +35,21 @@ verify_source_revisions:
 	@${PYTHON} scripts/check-source-revisions.py
 check_upstream_package_updates: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build check_upstream_package_updates
-iso: check verify_source_revisions
+check_middleware_notice_boundary:
+	@${PYTHON} scripts/check-middleware-notice-boundary.py
+
+iso: check_middleware_notice_boundary check verify_source_revisions
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build iso
 verify_fork_payload:
 	@${PYTHON} scripts/verify-fork-payload.py
 
-packages: check verify_fork_payload verify_source_revisions
+packages: check_middleware_notice_boundary check verify_fork_payload verify_source_revisions
 ifeq ($(PACKAGES),"")
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build packages
 else
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build packages --packages ${PACKAGES}
 endif
-update: check verify_source_revisions
+update: check_middleware_notice_boundary check verify_source_revisions
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build update
 validate_manifest: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build validate --no-validate-system_state
