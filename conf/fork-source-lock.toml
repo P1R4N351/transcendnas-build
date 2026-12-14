@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "ac62fb660c369b13c9a7ededc243047f692c9ec0"
-commit = "ac62fb660c369b13c9a7ededc243047f692c9ec0"
+branch = "7fb3697881b1b8936ef928ad34cffd0077c58072"
+commit = "7fb3697881b1b8936ef928ad34cffd0077c58072"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -17,11 +17,13 @@ modified_paths = [
   "src/middlewared/middlewared/alembic/initial.sql",
   "src/middlewared/middlewared/alembic/versions/26.1/2026-12-13_08-00_docker_registry_mirrors.py",
   "src/middlewared/middlewared/alert/source/bond.py",
+  "src/middlewared/middlewared/alert/source/ipmi_sensor_health.py",
   "src/middlewared/middlewared/alert/source/license_status.py",
   "src/middlewared/middlewared/alert/source/memory_ecc_health.py",
   "src/middlewared/middlewared/alert/source/memory_errors.py",
   "src/middlewared/middlewared/alert/source/network_bond_health.py",
   "src/middlewared/middlewared/alert/source/proactive_support.py",
+  "src/middlewared/middlewared/alert/source/sensors.py",
   "src/middlewared/middlewared/alert/source/usb_block_health.py",
   "src/middlewared/middlewared/alert/source/usb_storage.py",
   "src/middlewared/middlewared/api/base/server/ws_handler/rpc.py",
@@ -50,6 +52,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/fc/fc.py",
   "src/middlewared/middlewared/plugins/fc/fc_host.py",
   "src/middlewared/middlewared/plugins/fcport.py",
+  "src/middlewared/middlewared/plugins/ipmi_/sensors.py",
   "src/middlewared/middlewared/plugins/iscsi_/iscsi_global.py",
   "src/middlewared/middlewared/plugins/iscsi_/targets.py",
   "src/middlewared/middlewared/plugins/kubernetes_to_docker/list_k8s_backups.py",
