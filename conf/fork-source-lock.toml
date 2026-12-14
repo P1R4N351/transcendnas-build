@@ -5,12 +5,13 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "202367645ca6d036c538f26e8c6f2b83483bfd1d"
-commit = "202367645ca6d036c538f26e8c6f2b83483bfd1d"
+branch = "05a4e0ec45669b0f11f8927192a9d418270d283d"
+commit = "05a4e0ec45669b0f11f8927192a9d418270d283d"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
   "debian/debian/preinst",
+  "src/freenas/etc/tmpfiles.d/login-accounting.conf",
   "src/freenas/etc/tmpfiles.d/rpc-pipefs.conf",
   "src/middlewared/debian/control",
   "src/middlewared/middlewared/alembic.ini",
