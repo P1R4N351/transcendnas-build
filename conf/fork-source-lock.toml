@@ -210,8 +210,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "acb8246a5660e0f821b53f75d0093870c073192b"
-commit = "acb8246a5660e0f821b53f75d0093870c073192b"
+branch = "789c84d44ba2d81a6cc290724e60b5518937353a"
+commit = "789c84d44ba2d81a6cc290724e60b5518937353a"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
@@ -294,7 +294,7 @@ modified_paths = [
   "src/app/services/sentry.service.ts",
   "src/app/store/eula/eula.effects.ts",
   "src/assets/images/genasis-planet-genesis.png",
-  "src/assets/images/supporter-badge-genesis-selected.png",
+  "src/assets/images/supporter-badge-genesis.svg",
   "src/environments/environment.interface.ts",
   "src/environments/environment.prod.ts",
 ]
