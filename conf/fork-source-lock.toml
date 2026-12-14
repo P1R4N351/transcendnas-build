@@ -275,8 +275,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "e5617c6c6d28d4f8cf04b59bf0a5c8da79a8560a"
-commit = "e5617c6c6d28d4f8cf04b59bf0a5c8da79a8560a"
+branch = "822c5d4a98fdf9c2fcd5ce607952775cea82d0a8"
+commit = "822c5d4a98fdf9c2fcd5ce607952775cea82d0a8"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
@@ -560,7 +560,7 @@ modified_paths = [
   "src/assets/images/genasis-planet-genesis.png",
   "src/assets/images/light-logo-text.svg",
   "src/assets/images/light-logo.svg",
-  "src/assets/images/supporter-badge-genesis-selected.png",
+  "src/assets/images/supporter-badge-genesis.svg",
   "src/assets/images/truenas_favicon.png",
   "src/assets/images/truenas_ondark_favicon.png",
   "src/environments/environment.interface.ts",
