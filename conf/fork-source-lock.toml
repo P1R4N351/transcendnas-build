@@ -236,6 +236,13 @@ modified_paths = [
   "src/environments/environment.prod.ts",
 ]
 
+[truenas_spdk]
+repo = "https://github.com/truenas/truenas_spdk"
+branch = "cfe159e59c540701c66cb7040a399c7be6f98446"
+commit = "cfe159e59c540701c66cb7040a399c7be6f98446"
+baseline_commit = "32190d18842e7254af267f4b01beb80ba66a00e1"
+modified_paths = ["debian/not-installed"]
+
 [truenas_installer]
 repo = "https://github.com/pi0n00r/truenas-installer"
 branch = "502616cfe9273f0d7c0832c0992fb5a6895345c6"

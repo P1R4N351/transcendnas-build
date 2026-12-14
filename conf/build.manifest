@@ -519,7 +519,7 @@ sources:
     - "dpkg-buildpackage -us -uc -b"
 - name: truenas_spdk
   repo: https://github.com/truenas/truenas_spdk
-  branch: 32190d18842e7254af267f4b01beb80ba66a00e1
+  branch: cfe159e59c540701c66cb7040a399c7be6f98446
   generate_version: false
   env:
     PIP_BREAK_SYSTEM_PACKAGES: "1"

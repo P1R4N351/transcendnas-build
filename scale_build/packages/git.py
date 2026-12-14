@@ -33,7 +33,11 @@ class GitPackageMixin:
     def checkout_archived_candidate(self, branch):
         """Use an explicitly supplied local mirror for unpublished fork commits."""
         archive = os.environ.get('GENASIS_PRIVATE_SOURCE_ARCHIVE')
-        mirrors = {'truenas': 'middleware.git', 'truenas_webui': 'webui.git'}
+        mirrors = {
+            'truenas': 'middleware.git',
+            'truenas_webui': 'webui.git',
+            'truenas_spdk': 'spdk.git',
+        }
         if not archive or self.name not in mirrors:
             return False
 

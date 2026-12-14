@@ -80,6 +80,12 @@ middleware = check_commit('truenas')
 webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
 check_commit('nfs4xdr_acl_tools')
+spdk = check_commit('truenas_spdk')
+spdk_exclusions = (spdk / 'debian/not-installed').read_text()
+if 'usr/local/lib/python3.11/dist-packages/spdk' in spdk_exclusions:
+    raise SystemExit('SPDK exclusions still hard-code Debian 12 Python')
+if 'usr/local/lib/python*/dist-packages/spdk/sma' not in spdk_exclusions:
+    raise SystemExit('SPDK source omits version-independent Python exclusions')
 for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'truenas_binaries', 'grub2', 'truenas_ipaclient'):
     check_commit(package)
 check_commit('python_truenas_requirements')
