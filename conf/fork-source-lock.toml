@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "368f1aeea860ee1a0872d3407857d353a9ad522e"
-commit = "368f1aeea860ee1a0872d3407857d353a9ad522e"
+branch = "e22219e16c2c191073b09686500d8119f39dc17d"
+commit = "e22219e16c2c191073b09686500d8119f39dc17d"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -63,10 +63,12 @@ modified_paths = [
   "src/middlewared/middlewared/api/v25_04_0/failover_reboot.py",
   "src/middlewared/middlewared/api/v25_04_0/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_0/pool_snapshottask.py",
+  "src/middlewared/middlewared/api/v25_04_0/reporting.py",
   "src/middlewared/middlewared/api/v25_04_1/__init__.py",
   "src/middlewared/middlewared/api/v25_04_1/failover_reboot.py",
   "src/middlewared/middlewared/api/v25_04_1/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_1/pool_snapshottask.py",
+  "src/middlewared/middlewared/api/v25_04_1/reporting.py",
   "src/middlewared/middlewared/api/v25_04_2/__init__.py",
   "src/middlewared/middlewared/api/v25_04_2/docker.py",
   "src/middlewared/middlewared/api/v25_04_2/failover_reboot.py",
@@ -79,6 +81,7 @@ modified_paths = [
   "src/middlewared/middlewared/api/v25_04_2/nvmet_port_subsys.py",
   "src/middlewared/middlewared/api/v25_04_2/nvmet_subsys.py",
   "src/middlewared/middlewared/api/v25_04_2/pool_snapshottask.py",
+  "src/middlewared/middlewared/api/v25_04_2/reporting.py",
   "src/middlewared/middlewared/api/v25_04_2/rdma.py",
   "src/middlewared/middlewared/api/v25_04_2/vm.py",
   "src/middlewared/middlewared/apps/websocket_app.py",
@@ -192,6 +195,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/rdma/constants.py",
   "src/middlewared/middlewared/plugins/rdma/rdma.py",
   "src/middlewared/middlewared/plugins/replication.py",
+  "src/middlewared/middlewared/plugins/reporting/netdata/graph_base.py",
   "src/middlewared/middlewared/plugins/rsync.py",
   "src/middlewared/middlewared/plugins/rsync_/utils.py",
   "src/middlewared/middlewared/plugins/security/info.py",
