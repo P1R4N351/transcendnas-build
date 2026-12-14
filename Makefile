@@ -38,13 +38,15 @@ check_upstream_package_updates: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build check_upstream_package_updates
 check_middleware_notice_boundary:
 	@${PYTHON} scripts/check-middleware-notice-boundary.py
+check_25_04_surface_parity:
+	@${PYTHON} scripts/check-25-04-surface-parity.py
 
-iso: check_middleware_notice_boundary check verify_source_revisions
+iso: check_middleware_notice_boundary check_25_04_surface_parity check verify_source_revisions
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build iso
 verify_fork_payload:
 	@${PYTHON} scripts/verify-fork-payload.py
 
-packages: check_middleware_notice_boundary check verify_fork_payload verify_source_revisions
+packages: check_middleware_notice_boundary check_25_04_surface_parity check verify_fork_payload verify_source_revisions
 ifeq ($(PACKAGES),"")
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build packages
 else
