@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "0929cb7dfc77755f2c2ac72b7b66cf758f4ebdf9"
-commit = "0929cb7dfc77755f2c2ac72b7b66cf758f4ebdf9"
+branch = "2bc9b60fe36185b41487e6dda329af5c10f6bc99"
+commit = "2bc9b60fe36185b41487e6dda329af5c10f6bc99"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -157,6 +157,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/system_general/update.py",
   "src/middlewared/middlewared/plugins/truenas.py",
   "src/middlewared/middlewared/plugins/update.py",
+  "src/middlewared/middlewared/plugins/update_/pending_linux.py",
   "src/middlewared/middlewared/plugins/update_/trains.py",
   "src/middlewared/middlewared/plugins/update_/utils.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
