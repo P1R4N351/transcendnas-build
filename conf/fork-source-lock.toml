@@ -256,8 +256,8 @@ modified_paths = ["debian/control", "debian/not-installed", "debian/rules"]
 
 [truenas_installer]
 repo = "https://github.com/pi0n00r/truenas-installer"
-branch = "502616cfe9273f0d7c0832c0992fb5a6895345c6"
-commit = "502616cfe9273f0d7c0832c0992fb5a6895345c6"
+branch = "9f9bbb71583386f1e5c9f8872c6436ad7bc196ff"
+commit = "9f9bbb71583386f1e5c9f8872c6436ad7bc196ff"
 baseline_commit = "390ee5aa69096cd35cbb11420dbc7b448595ca03"
 modified_paths = [
   "LICENSES/AGPL-3.0.txt",
