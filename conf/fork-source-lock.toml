@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "e3b4ef4695d63d7321242864195778761b36572e"
-commit = "e3b4ef4695d63d7321242864195778761b36572e"
+branch = "163f8aab99ab9cb40b00983fa845d349d71a55cc"
+commit = "163f8aab99ab9cb40b00983fa845d349d71a55cc"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -209,6 +209,8 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/update_/profiles.py",
   "src/middlewared/middlewared/plugins/update_/trains.py",
   "src/middlewared/middlewared/plugins/update_/utils.py",
+  "src/middlewared/middlewared/plugins/usage.py",
+  "src/middlewared/middlewared/plugins/usage_/firstboot.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
   "src/middlewared/middlewared/plugins/vm/info.py",
   "src/middlewared/middlewared/plugins/vm/supervisor/domain_xml.py",
@@ -255,8 +257,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "ad5be728b656d4f457c44d07efa3b9fc0f0a9243"
-commit = "ad5be728b656d4f457c44d07efa3b9fc0f0a9243"
+branch = "1e5996aa2133220b195e28eeed5c78c281171385"
+commit = "1e5996aa2133220b195e28eeed5c78c281171385"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
@@ -274,6 +276,7 @@ modified_paths = [
   "src/app/helptext/about.ts",
   "src/app/helptext/sharing/nvme-of/nvme-of.ts",
   "src/app/helptext/storage/volumes/volume-list.ts",
+  "src/app/helptext/system/general.ts",
   "src/app/interfaces/api/api-call-directory.interface.ts",
   "src/app/interfaces/nvme-of.interface.ts",
   "src/app/interfaces/system-update.interface.ts",
@@ -502,6 +505,12 @@ modified_paths = [
   "src/app/pages/system/enclosure/components/jbof-list/jbof-list.component.ts",
   "src/app/pages/system/enclosure/enclosure-dashboard.component.html",
   "src/app/pages/system/enclosure/enclosure-dashboard.component.ts",
+  "src/app/pages/system/general-settings/gui/gui-card/gui-card.component.html",
+  "src/app/pages/system/general-settings/gui/gui-card/gui-card.component.spec.ts",
+  "src/app/pages/system/general-settings/gui/gui-card/gui-card.elements.ts",
+  "src/app/pages/system/general-settings/gui/gui-form/gui-form.component.html",
+  "src/app/pages/system/general-settings/gui/gui-form/gui-form.component.spec.ts",
+  "src/app/pages/system/general-settings/gui/gui-form/gui-form.component.ts",
   "src/app/pages/system/general-settings/localization/localization-form/localization-form.component.html",
   "src/app/pages/system/general-settings/localization/localization-form/localization-form.component.ts",
   "src/app/pages/system/general-settings/support/eula/eula.component.html",
