@@ -30,6 +30,15 @@ logger = logging.getLogger(__name__)
 
 class GitPackageMixin:
 
+    def check_existing_checkout_removable(self):
+        """Do not replace a source directory containing any local content."""
+        status = run([
+            'git', '-C', self.source_path, 'status', '--porcelain',
+            '--untracked-files=all', '--ignored', '--ignore-submodules=none',
+        ], log=False).stdout
+        if status.strip():
+            raise CallError(f'{self.name}: existing checkout contains local or ignored files')
+
     def check_existing_checkout_clean(self):
         """Permit an incomplete submodule update, but never overwrite edits."""
         status = run(['git', '-C', self.source_path, 'status', '--porcelain',
@@ -147,11 +156,8 @@ class GitPackageMixin:
                 ['clone', '--recurse', self.origin, self.source_path],
                 ['-C', self.source_path, 'checkout', branch],
             )
-            if self.exists and run(
-                ['git', '-C', self.source_path, 'ls-files', '--others', '--exclude-standard'],
-                log=False,
-            ).stdout.strip():
-                raise CallError(f'{self.name}: existing checkout has untracked files')
+            if self.exists:
+                self.check_existing_checkout_removable()
 
         # We're doing retries here because at the time of writing this the iX network
         # is having issues with an external hop through the routing of the interwebz

@@ -52,6 +52,19 @@ class TestCheckoutOrigin(unittest.TestCase):
             self.source.checkout()
         self.assertEqual(extra.read_text(), 'keep me')
 
+    def test_ignored_file_survives_origin_change(self):
+        self.git('config', 'core.excludesfile', '/dev/null')
+        (self.root / '.gitignore').write_text('build-output/\n')
+        self.git('add', '.gitignore')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.com',
+                 'commit', '-qm', 'ignore build output')
+        output = self.root / 'build-output' / 'artifact.deb'
+        output.parent.mkdir()
+        output.write_text('keep me')
+        with self.assertRaises(CallError):
+            self.source.checkout()
+        self.assertEqual(output.read_text(), 'keep me')
+
 
 if __name__ == '__main__':
     unittest.main()
