@@ -5,6 +5,7 @@
 
 import logging
 import os
+import re
 import shutil
 import contextlib
 import tomllib
@@ -101,6 +102,18 @@ class GitPackageMixin:
         origin_url = self.retrieve_current_remote_origin_and_sha()['url']
         branch = branch_override or self.branch
         if self.checkout_archived_candidate(branch):
+            return
+        if self.exists and self.origin == origin_url and re.fullmatch(r'[0-9a-f]{40}', branch):
+            if run(['git', '-C', self.source_path, 'status', '--porcelain',
+                    '--untracked-files=no'], log=False).stdout.strip():
+                raise CallError(f'{self.name}: existing checkout has local changes')
+            if run(['git', '-C', self.source_path, 'cat-file', '-e',
+                    f'{branch}^{{commit}}'], check=False, log=False).returncode:
+                run(['git', '-C', self.source_path, 'fetch', '--no-tags', 'origin', branch])
+            run(['git', '-C', self.source_path, 'checkout', '--detach', branch])
+            run(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
+            self.update_git_manifest()
+            logger.info('Checkout of existing exact source %r at %s complete', self.name, branch)
             return
         update = (branch == self.existing_branch) and self.origin == origin_url
         if update:
