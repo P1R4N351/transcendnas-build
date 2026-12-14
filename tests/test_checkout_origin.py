@@ -74,6 +74,23 @@ class TestCheckoutOrigin(unittest.TestCase):
         self.assertEqual(subprocess.check_output(
             ['git', '-C', str(retained), 'rev-parse', 'unpublished'], text=True).strip(), old_head)
 
+    def test_unpushed_commit_survives_same_origin_update(self):
+        upstream = Path(self.temporary.name, 'upstream.git')
+        subprocess.run(['git', 'clone', '--bare', '-q', str(self.root), str(upstream)], check=True)
+        self.git('remote', 'set-url', 'origin', str(upstream))
+        self.source.origin = str(upstream)
+        local = self.root / 'local-change.txt'
+        local.write_text('unpublished')
+        self.git('add', 'local-change.txt')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.com',
+                 'commit', '-qm', 'unpublished local commit')
+        old_head = subprocess.check_output(['git', '-C', str(self.root), 'rev-parse', 'HEAD'], text=True).strip()
+        with self.assertRaises(CallError):
+            self.source.checkout()
+        self.assertEqual(subprocess.check_output(
+            ['git', '-C', str(self.root), 'rev-parse', 'HEAD'], text=True).strip(), old_head)
+        self.assertEqual(local.read_text(), 'unpublished')
+
     def test_ignored_file_survives_origin_change(self):
         self.git('config', 'core.excludesfile', '/dev/null')
         (self.root / '.gitignore').write_text('build-output/\n')

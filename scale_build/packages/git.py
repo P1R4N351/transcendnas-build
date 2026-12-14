@@ -141,6 +141,9 @@ class GitPackageMixin:
             cmds = (
                 ['-C', self.source_path, 'fetch', 'origin'],
                 ['-C', self.source_path, 'checkout', branch],
+                # A clean worktree can still have unpublished commits. Reset
+                # only when the current commit is in the fetched branch history.
+                ['-C', self.source_path, 'merge-base', '--is-ancestor', 'HEAD', f'origin/{branch}'],
                 ['-C', self.source_path, 'reset', '--hard', f'origin/{branch}'],
             )
         else:
@@ -195,6 +198,11 @@ class GitPackageMixin:
                 for cmd in map(lambda c: self.git_args + c, cmds):
                     cp = run(cmd, check=False)
                     if cp.returncode:
+                        if 'merge-base' in cmd:
+                            raise CallError(
+                                f'{self.name}: local commit is not in origin/{branch}; '
+                                'existing checkout retained'
+                            )
                         failed = (f'{" ".join(cmd)}', f'{cp.stdout}', f'{cp.returncode}')
                         break
 
