@@ -140,7 +140,7 @@ for anchor, dependency, recipe in (
         raise SystemExit(f'Trixie preflight: Samba {dependency} build dependency recipe has drifted')
 if '               libzfs6,\n' not in samba_control or '               libzfs6-devel,\n' not in samba_control:
     raise SystemExit('Selected Samba source does not target the OpenZFS 2.3.9 libzfs6 ABI')
-check_manifest('kernel')
+check_commit('kernel')
 check_manifest('openzfs')
 openzfs_control = (ROOT / 'sources/openzfs/contrib/debian/control').read_text()
 if 'Provides: libzfs6\n' not in openzfs_control or 'libzfs6-devel\n' not in openzfs_control:

@@ -664,9 +664,11 @@ baseline_commit = "b28b1f1a5d53c9a18e41fca5b7fd4969a8b23326"
 modified_paths = []
 
 [kernel]
-repo = "https://github.com/truenas/linux"
-branch = "d586e6d98d58c9f27f01b1cdf73c3bdb1d2c2e25"
-commit = "d586e6d98d58c9f27f01b1cdf73c3bdb1d2c2e25"
+repo = "https://github.com/pi0n00r/genasis-linux"
+branch = "d7c9f848fee522a01584b11d22849d0c4b5f1a50"
+commit = "d7c9f848fee522a01584b11d22849d0c4b5f1a50"
+baseline_commit = "d586e6d98d58c9f27f01b1cdf73c3bdb1d2c2e25"
+modified_paths = ["drivers/nvme/target/tcp.c"]
 version = "6.12.113"
 
 [ipmctl]
