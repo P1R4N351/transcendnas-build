@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "c6bcd025cb0d925ab6f332b08e1129e395809842"
-commit = "c6bcd025cb0d925ab6f332b08e1129e395809842"
+branch = "3e089f8cf3a91e43458a60b388c52b631291e957"
+commit = "3e089f8cf3a91e43458a60b388c52b631291e957"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -227,6 +227,7 @@ modified_paths = [
   "tests/api2/test_smb_veeam_repo.py",
   "tests/unit/test_memory_ecc_health.py",
   "tests/unit/test_nvmet_ha_transition.py",
+  "tests/unit/test_nvmet_single_controller.py",
   "tests/unit/test_passdb.py",
   "tests/unit/test_smb_service.py",
   "tests/unit/test_utmp.py",
