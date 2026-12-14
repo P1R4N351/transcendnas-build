@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "f72c13d9ff9480ed3972a8e02fae6d677831f7d9"
-commit = "f72c13d9ff9480ed3972a8e02fae6d677831f7d9"
+branch = "43444c3713a9a8f8b8a17619fc419b4e88ba8158"
+commit = "43444c3713a9a8f8b8a17619fc419b4e88ba8158"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -19,6 +19,7 @@ modified_paths = [
   "src/middlewared/middlewared/alembic/versions/26.1/2026-12-13_08-00_docker_registry_mirrors.py",
   "src/middlewared/middlewared/alert/source/bond.py",
   "src/middlewared/middlewared/alert/source/enclosure_status.py",
+  "src/middlewared/middlewared/alert/source/failover.py",
   "src/middlewared/middlewared/alert/source/failover_disks.py",
   "src/middlewared/middlewared/alert/source/failover_interfaces.py",
   "src/middlewared/middlewared/alert/source/failover_nics.py",
