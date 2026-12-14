@@ -59,6 +59,19 @@ def git(source: Path, *args: str) -> str:
     return subprocess.check_output(['git', '-C', str(source), *args], text=True).strip()
 
 
+def require_retained_detached_head(source: Path, revision: str) -> None:
+    """Avoid leaving an unpublished detached commit reachable only by reflog."""
+    prefix = ['git', '-C', str(source)]
+    if subprocess.run(prefix + ['symbolic-ref', '-q', 'HEAD'], capture_output=True).returncode == 0:
+        return
+    if subprocess.run(prefix + ['merge-base', '--is-ancestor', 'HEAD', revision],
+                      capture_output=True).returncode == 0:
+        return
+    if git(source, 'for-each-ref', '--contains', 'HEAD', '--format=%(refname)', 'refs/heads'):
+        return
+    raise SystemExit(f'{source}: detached HEAD is not retained by a local branch or {revision}')
+
+
 def url(value: str) -> str:
     return value.removesuffix('.git')
 
@@ -146,6 +159,7 @@ def main() -> None:
     if args.apply:
         for name, source, _, resolved in revisions:
             if git(source, 'rev-parse', 'HEAD') != resolved:
+                require_retained_detached_head(source, resolved)
                 git(source, 'checkout', '--detach', resolved)
         logs = ROOT / 'logs'
         logs.mkdir(exist_ok=True)
