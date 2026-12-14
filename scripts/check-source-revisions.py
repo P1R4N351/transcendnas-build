@@ -27,7 +27,7 @@ FORK_UPSTREAM = {
     'grub2': 'https://github.com/truenas/grub2',
     'truenas_spdk': 'https://github.com/truenas/truenas_spdk',
     'truenas_pyos': 'https://github.com/truenas/truenas_pyos',
-    'openzfs': 'https://github.com/truenas/zfs',
+    'truenas_binaries': 'https://github.com/truenas/binaries',
 }
 # Debian 13 supplies these components. Building the 25.04 Debian 12 forks
 # would replace Trixie's Python, OpenSSL, and util-linux with older binaries.
@@ -57,6 +57,19 @@ ADDED_FOR_TRIXIE = {
 
 def git(source: Path, *args: str) -> str:
     return subprocess.check_output(['git', '-C', str(source), *args], text=True).strip()
+
+
+def require_retained_detached_head(source: Path, revision: str) -> None:
+    """Avoid leaving an unpublished detached commit reachable only by reflog."""
+    prefix = ['git', '-C', str(source)]
+    if subprocess.run(prefix + ['symbolic-ref', '-q', 'HEAD'], capture_output=True).returncode == 0:
+        return
+    if subprocess.run(prefix + ['merge-base', '--is-ancestor', 'HEAD', revision],
+                      capture_output=True).returncode == 0:
+        return
+    if git(source, 'for-each-ref', '--contains', 'HEAD', '--format=%(refname)', 'refs/heads'):
+        return
+    raise SystemExit(f'{source}: detached HEAD is not retained by a local branch or {revision}')
 
 
 def url(value: str) -> str:
@@ -116,6 +129,8 @@ def source_revisions() -> list[tuple[str, Path, str, str]]:
         elif prefix is not None:
             if url(repo) != url(upstream):
                 raise SystemExit(f'{name}: source URL differs from shipped release')
+            # The shipped manifest establishes source lineage, while this
+            # build manifest selects the exact revision to compile.
             revision = branch
         source = ROOT / 'sources' / name
         if not source.is_dir():
@@ -144,6 +159,7 @@ def main() -> None:
     if args.apply:
         for name, source, _, resolved in revisions:
             if git(source, 'rev-parse', 'HEAD') != resolved:
+                require_retained_detached_head(source, resolved)
                 git(source, 'checkout', '--detach', resolved)
         logs = ROOT / 'logs'
         logs.mkdir(exist_ok=True)

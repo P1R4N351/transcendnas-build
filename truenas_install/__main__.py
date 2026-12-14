@@ -6,7 +6,6 @@
 import json
 import platform
 import sys
-from pathlib import Path
 
 
 LEGACY_TRUENAS_VERSION_ERR_MSG = (
@@ -136,36 +135,6 @@ def database_path(root):
     return os.path.join(root, "data/freenas-v1.db")
 
 
-def legacy_ovmf_vms(root):
-    """Return UEFI VMs that require a deliberate 2 MB to 4 MB NVRAM conversion."""
-    path = Path(database_path(root))
-    if not path.is_file():
-        return []
-
-    with sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True) as conn:
-        columns = {row[1] for row in conn.execute('PRAGMA table_info("vm_vm")')}
-        if not columns:
-            return []
-        if not {'name', 'bootloader'} <= columns:
-            raise ValueError('VM configuration schema cannot be checked before upgrade')
-        if 'bootloader_ovmf' not in columns:
-            # Older schemas used the 2 MB image implicitly.
-            return [row[0] for row in conn.execute(
-                'SELECT name FROM vm_vm WHERE bootloader = ? ORDER BY name', ('UEFI',)
-            )]
-        current_code = (
-            'OVMF_CODE_4M.fd',
-            'OVMF_CODE_4M.ms.fd',
-            'OVMF_CODE_4M.secboot.fd',
-            'OVMF_CODE_4M.secboot.strictnx.fd',
-        )
-        return [row[0] for row in conn.execute(
-            'SELECT name FROM vm_vm WHERE bootloader = ? AND '
-            '(bootloader_ovmf IS NULL OR bootloader_ovmf NOT IN (?, ?, ?, ?)) ORDER BY name',
-            ('UEFI', *current_code),
-        )]
-
-
 def enable_system_user_services(root, old_root):
     configure_serial_port(root, database_path(old_root))
     enable_user_services(root, old_root)
@@ -213,6 +182,31 @@ def andjoin(array, singular, plural):
     return ", ".join(array[:-1]) + f" and {array[-1]} {plural}"
 
 
+def mounted_paths_below(root):
+    """Find mounts that would make recursive removal of the install root unsafe."""
+    root = os.path.realpath(root)
+    mounts = []
+    with open('/proc/self/mountinfo') as mountinfo:
+        for line in mountinfo:
+            mountpoint = line.split(' - ', 1)[0].split()[4]
+            mountpoint = re.sub(r'\\([0-7]{3})', lambda match: chr(int(match[1], 8)), mountpoint)
+            if mountpoint == root or mountpoint.startswith(root + os.sep):
+                mounts.append(mountpoint)
+    return mounts
+
+
+@contextlib.contextmanager
+def temporary_install_root():
+    root = tempfile.mkdtemp(prefix='truenas-install-')
+    try:
+        yield root
+    finally:
+        mounted = mounted_paths_below(root)
+        if mounted:
+            raise RuntimeError(f'Install root retained at {root}; mounts remain: {mounted}')
+        shutil.rmtree(root)
+
+
 def install_grub_on_boot_disks(root, disks, old_root):
     """Keep all EFI loaders and shared modules recoverable until every disk succeeds."""
     os.makedirs(f"{root}/boot/efi", exist_ok=True)
@@ -220,13 +214,15 @@ def install_grub_on_boot_disks(root, disks, old_root):
     modules_backup = None
     modules_backup_ready = False
     retain_backups = False
+    mounted_esp = None
+    restored_loaders = False
     grub_modules = f"{root}/boot/grub/x86_64-efi"
     try:
         if old_root is not None:
             modules_backup = tempfile.mkdtemp(prefix="truenas-grub-modules-")
             if os.path.isdir(grub_modules):
                 shutil.copytree(grub_modules, os.path.join(modules_backup, "x86_64-efi"))
-            modules_backup_ready = True
+                modules_backup_ready = True
 
         for i, disk in enumerate(disks):
             if old_root is None:
@@ -255,6 +251,7 @@ def install_grub_on_boot_disks(root, disks, old_root):
                 run_command(["chroot", root, "mkdosfs", "-F", "32", "-s", "1", "-n", "EFI", partition])
 
             run_command(["chroot", root, "mount", "-t", "vfat", partition, "/boot/efi"])
+            mounted_esp = partition
             try:
                 if old_root is not None:
                     backup = tempfile.mkdtemp(prefix="truenas-esp-backup-")
@@ -282,12 +279,20 @@ def install_grub_on_boot_disks(root, disks, old_root):
                                  "-l", "/EFI/debian/grubx64.efi"])
             finally:
                 run_command(["chroot", root, "umount", "/boot/efi"])
+                mounted_esp = None
     except Exception as install_error:
         restoration_errors = []
+        if mounted_esp is not None:
+            try:
+                run_command(["chroot", root, "umount", "/boot/efi"])
+                mounted_esp = None
+            except Exception as error:
+                restoration_errors.append(f'{mounted_esp}: ESP remains mounted: {error}')
         if old_root is not None:
-            for partition, backup in reversed(esp_backups):
+            for partition, backup in (reversed(esp_backups) if mounted_esp is None else ()):
                 try:
                     run_command(["chroot", root, "mount", "-t", "vfat", partition, "/boot/efi"])
+                    mounted_esp = partition
                     try:
                         for entry in ("debian", "boot"):
                             destination = f"{root}/boot/efi/EFI/{entry}"
@@ -296,11 +301,19 @@ def install_grub_on_boot_disks(root, disks, old_root):
                             source = os.path.join(backup, entry)
                             if os.path.isdir(source):
                                 shutil.copytree(source, destination)
+                                loader_name = "grubx64.efi" if entry == "debian" else "bootx64.efi"
+                                if os.path.isfile(os.path.join(destination, loader_name)):
+                                    restored_loaders = True
                     finally:
                         run_command(["chroot", root, "umount", "/boot/efi"])
+                        mounted_esp = None
                 except Exception as error:
                     restoration_errors.append(f"{partition}: {error}")
-            if modules_backup_ready:
+                    if mounted_esp is not None:
+                        break
+            # Keep the new modules if no old EFI loader could be restored.
+            # Otherwise at least one restored loader needs the old modules.
+            if modules_backup_ready and (not esp_backups or restored_loaders):
                 try:
                     if os.path.isdir(grub_modules):
                         shutil.rmtree(grub_modules)
@@ -325,13 +338,6 @@ def install_grub_on_boot_disks(root, disks, old_root):
 
 
 def precheck(old_root):
-    if old_root is not None and (legacy_vms := legacy_ovmf_vms(old_root)):
-        return True, (
-            "UEFI VMs still use 2 MB OVMF firmware: " + ", ".join(legacy_vms) + ". "
-            "Shut them down and convert each VM's CODE selection and saved VARS store to Debian's "
-            "4 MB OVMF format before this upgrade. Keep a restorable copy of each VARS store."
-        )
-
     services = [
         ("dynamicdns", "Dynamic DNS", "inadyn", None),
         ("openvpn_client", "OpenVPN Client", "openvpn", "client.conf"),
@@ -410,13 +416,6 @@ def main():
     input = json.loads(sys.stdin.read())
 
     old_root = input.get("old_root", None)
-
-    if old_root is not None and (legacy_vms := legacy_ovmf_vms(old_root)) and not input.get("precheck"):
-        write_error(
-            "UEFI VMs still use 2 MB OVMF firmware: " + ", ".join(legacy_vms) + ". "
-            "Convert each VM's firmware and saved variables to 4 MB before upgrading.",
-            raise_=True,
-        )
 
     if input.get("precheck"):
         if precheck_result := precheck(old_root):
@@ -506,7 +505,7 @@ def main():
 
             run_command(["zfs", "create", "-u"] + options + [entry_dataset_name])
 
-        with tempfile.TemporaryDirectory() as root:
+        with temporary_install_root() as root:
             undo = []
             ds_info = []
             run_command(["mount", "-t", "zfs", dataset_name, root])

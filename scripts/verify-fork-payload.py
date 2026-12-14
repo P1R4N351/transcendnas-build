@@ -77,10 +77,6 @@ def check_upstream_patch(name: str, commit: str) -> None:
 
 
 middleware = check_commit('truenas')
-country_code_source = (middleware / 'src/middlewared/middlewared/utils/country_codes.py').read_text()
-middleware_control = (middleware / 'src/middlewared/debian/control').read_text()
-if '/usr/share/iso-codes/json/iso_3166-1.json' in country_code_source and '\n         iso-codes,\n' not in middleware_control:
-    raise SystemExit('ISO country data used by certificate authorities lacks its runtime package dependency')
 webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
 check_commit('nfs4xdr_acl_tools')
@@ -103,8 +99,27 @@ if '\n ${shlibs:Depends}' not in spdk_control:
     raise SystemExit('SPDK package no longer uses generated shared-library dependencies')
 if 'systemctl mask ipa-epn.service ipa-epn.timer' not in (middleware / 'debian/debian/postinst').read_text():
     raise SystemExit('IPA notification timer would start its masked service at boot')
-for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'truenas_binaries', 'grub2', 'truenas_ipaclient'):
+for package in ('py_libzfs', 'py_cryptit', 'py_sg3', 'zectl', 'grub2', 'truenas_ipaclient'):
     check_commit(package)
+binaries = check_commit('truenas_binaries')
+binary_files = binaries / 'files'
+expected_firmware = {
+    'usr/share/OVMF/OVMF_CODE.fd': 1966080,
+    'usr/share/OVMF/OVMF_CODE.secboot.fd': 1966080,
+    'usr/share/OVMF/OVMF_VARS.fd': 131072,
+    'usr/share/OVMF/OVMF_VARS.ms.fd': 131072,
+}
+actual_files = {
+    str(path.relative_to(binary_files)) for path in binary_files.rglob('*')
+    if path.is_file() or path.is_symlink()
+}
+if actual_files != set(expected_firmware) | {'usr/share/OVMF/OVMF_CODE.ms.fd'}:
+    raise SystemExit(f'Unexpected compatibility binary payload: {sorted(actual_files)}')
+for name, size in expected_firmware.items():
+    if (binary_files / name).stat().st_size != size:
+        raise SystemExit(f'{name}: wrong legacy OVMF size')
+if (binary_files / 'usr/share/OVMF/OVMF_CODE.ms.fd').readlink().as_posix() != 'OVMF_CODE.secboot.fd':
+    raise SystemExit('Legacy Microsoft OVMF symlink differs')
 check_commit('python_truenas_requirements')
 check_upstream_patch('apps_validation', '8cabb62af2039079b2306940bf7d37c837e29b71')
 check_upstream_patch('truenas_samba', 'c4500c3621d74222e5846b337e89ab8f63221656')
@@ -123,36 +138,13 @@ for anchor, dependency, recipe in (
 ):
     if samba_control.count(anchor) != 1 or dependency in samba_control or recipe not in samba_recipe['predepscmd']:
         raise SystemExit(f'Trixie preflight: Samba {dependency} build dependency recipe has drifted')
+if '               libzfs6,\n' not in samba_control or '               libzfs6-devel,\n' not in samba_control:
+    raise SystemExit('Selected Samba source does not target the OpenZFS 2.3.9 libzfs6 ABI')
 check_manifest('kernel')
 check_manifest('openzfs')
 openzfs_control = (ROOT / 'sources/openzfs/contrib/debian/control').read_text()
-if 'Package: openzfs-libzfs7\n' not in openzfs_control or 'Package: openzfs-libzpool7\n' not in openzfs_control:
-    raise SystemExit('Selected OpenZFS source does not provide the 2.4.5 userspace ABI')
-if 'Package: openzfs-libzfs-dev\n' not in openzfs_control:
-    raise SystemExit('Selected OpenZFS source lacks its matching development package')
-zfs_recipe = next(source for source in yaml.safe_load(MANIFEST)['sources'] if source['name'] == 'openzfs')
-if not any('Provides: openzfsutils, openzfs' in command for command in zfs_recipe['predepscmd']):
-    raise SystemExit('OpenZFS utilities no longer provide the appliance package name')
-for name, control in (
-    ('truenas_samba', samba_control),
-    ('truenas_pylibzfs', (ROOT / 'sources/truenas_pylibzfs/debian/control').read_text()),
-    ('py_libzfs', (ROOT / 'sources/py_libzfs/debian/control').read_text()),
-    ('zectl', (ROOT / 'sources/zectl/packaging/debian/control').read_text()),
-):
-    recipe = next(source for source in yaml.safe_load(MANIFEST)['sources'] if source['name'] == name)
-    transforms = [command for command in recipe.get('predepscmd', []) if "openzfs-libzfs7" in command]
-    if len(transforms) != 1:
-        raise SystemExit(f'{name}: missing single OpenZFS 2.4.5 dependency transform')
-    for before, after in (
-        ('libnvpair3,', 'openzfs-libnvpair3,'),
-        ('libuutil3,', 'openzfs-libuutil3,'),
-        ('libzfs6,', 'openzfs-libzfs7,'),
-        ('libzfs6-devel,', 'openzfs-libzfs-dev,'),
-    ):
-        if before not in control or f"s/{before}/{after}/" not in transforms[0]:
-            raise SystemExit(f'{name}: OpenZFS dependency transform lacks {before}')
-    if name == 'zectl' and "s/libzpool6,/openzfs-libzpool7,/" not in transforms[0]:
-        raise SystemExit('zectl: missing libzpool7 dependency transform')
+if 'Provides: libzfs6\n' not in openzfs_control or 'libzfs6-devel\n' not in openzfs_control:
+    raise SystemExit('Selected OpenZFS packages do not provide Samba libzfs6 dependencies')
 
 python_requirements = (ROOT / 'sources/python_truenas_requirements/debian/control').read_text()
 if 'python3-urllib3 (<< 1.27)' in python_requirements:

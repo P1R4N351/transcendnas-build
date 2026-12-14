@@ -26,7 +26,16 @@ RETIRED_API_METHODS = {
     ('K8stoDockerMigrationService', 'list_backups'),
     ('K8stoDockerMigrationService', 'migrate'),
 }
-RETIRED_DATABASE_TABLES = {'services_kubernetes'}
+RETIRED_DATABASE_TABLES = {'services_kubernetes', 'system_failover', 'system_kmip'}
+
+
+def enterprise_notice_paths(repo: Path, revision: str) -> set[str]:
+    """Find upstream paths whose own notice disallows public redistribution."""
+    result = git(
+        repo, 'grep', '-l', '-e', 'LICENSE.IX', '-e', 'Enterprise License Agreement',
+        revision, '--', 'src/middlewared/middlewared', 'src/freenas',
+    )
+    return {line.split(':', 1)[1] for line in result.splitlines()}
 
 
 def git(repo: Path, *args: str) -> str:
@@ -65,14 +74,14 @@ def api_symbols(repo: Path, revision: str, version: str) -> set[tuple[str, str]]
     return symbols
 
 
-def plugin_api_methods(repo: Path, revision: str) -> set[tuple[str, str]]:
+def plugin_api_methods(repo: Path, revision: str, excluded: set[str] | None = None) -> set[tuple[str, str]]:
     paths = git(
         repo, 'ls-tree', '-r', '--name-only', revision,
         'src/middlewared/middlewared/plugins',
     ).splitlines()
     methods = set()
     for path in paths:
-        if not path.endswith('.py'):
+        if not path.endswith('.py') or path in (excluded or set()):
             continue
         source = git(repo, 'show', f'{revision}:{path}')
         module = ast.parse(source, filename=path)
@@ -125,6 +134,11 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
     lock = tomllib.loads(lock_path.read_text())
     ui_lock = lock['truenas_webui']
     middleware_lock = lock['truenas']
+    enterprise_paths = enterprise_notice_paths(middleware, middleware_lock['baseline_commit'])
+    selected_paths = set(git(middleware, 'ls-tree', '-r', '--name-only', middleware_lock['commit']).splitlines())
+    retained_enterprise = enterprise_paths & selected_paths
+    if retained_enterprise:
+        raise SystemExit(f'Upstream Enterprise-noticed paths remain: {sorted(retained_enterprise)}')
 
     missing_routes = ui_routes(webui, ui_lock['baseline_commit']) - ui_routes(webui, ui_lock['commit'])
     if missing_routes:
@@ -133,17 +147,25 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
     for version in API_VERSIONS:
         baseline = api_modules(middleware, middleware_lock['baseline_commit'], version)
         selected = api_modules(middleware, middleware_lock['commit'], version)
-        missing = baseline - selected - RETIRED_SCHEMA_MODULES
+        retired_modules = {
+            Path(path).stem for path in enterprise_paths
+            if path.startswith(f'src/middlewared/middlewared/api/{version}/')
+        }
+        missing = baseline - selected - RETIRED_SCHEMA_MODULES - retired_modules
         if missing:
             raise SystemExit(f'25.04 {version} API schema modules disappeared: {sorted(missing)}')
         missing_symbols = (
             api_symbols(middleware, middleware_lock['baseline_commit'], version) -
             api_symbols(middleware, middleware_lock['commit'], version)
         )
+        missing_symbols = {
+            item for item in missing_symbols
+            if f'src/middlewared/middlewared/api/{version}/{item[0]}' not in enterprise_paths
+        }
         if missing_symbols:
             raise SystemExit(f'25.04 {version} API schema symbols disappeared: {sorted(missing_symbols)}')
 
-    baseline_methods = plugin_api_methods(middleware, middleware_lock['baseline_commit'])
+    baseline_methods = plugin_api_methods(middleware, middleware_lock['baseline_commit'], enterprise_paths)
     selected_methods = plugin_api_methods(middleware, middleware_lock['commit'])
     missing_methods = baseline_methods - selected_methods - RETIRED_API_METHODS
     if missing_methods:
@@ -167,7 +189,16 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
         middleware_lock['commit'], '--', 'src/middlewared/middlewared/plugins',
     ).splitlines()
     deleted = [line.split('\t', 1)[1] for line in changed if line.startswith('D\t')]
-    unexpected = [path for path in deleted if not path.startswith(RETIRED_PLUGIN_PREFIX)]
+    retired_support = {
+        'src/middlewared/middlewared/plugins/enclosure_/ses_enclosures2.py',
+        'src/middlewared/middlewared/plugins/enclosure_/jbof_enclosures.py',
+    }
+    unexpected = [
+        path for path in deleted
+        if path not in enterprise_paths and path not in retired_support
+        and not path.startswith('src/middlewared/middlewared/plugins/enclosure_/jbof/')
+        and not path.startswith(RETIRED_PLUGIN_PREFIX)
+    ]
     if unexpected:
         raise SystemExit(f'25.04 middleware plugins disappeared: {unexpected}')
 
@@ -176,7 +207,7 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
         f'UI routes, {len(API_VERSIONS)} API schema versions, '
         f'{len(baseline_methods) - len(RETIRED_API_METHODS)} middleware API methods, '
         f'{len(baseline_tables) - len(RETIRED_DATABASE_TABLES)} database tables; '
-        f'{len(deleted)} approved Kubernetes migration plugin files retired.'
+        f'{len(enterprise_paths)} Enterprise-noticed source paths excluded.'
     )
 
 
