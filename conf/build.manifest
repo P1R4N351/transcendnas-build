@@ -659,7 +659,7 @@ sources:
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil
-  branch: 22ecc4f56e84239f780856b56185267e4b225d43
+  branch: 43951ce6d052af753a8cd5baa2c323acd20b584f
 - name: python_netsnmpagent
   repo: https://github.com/truenas/python-netsnmpagent
   branch: 9fd574ad600fbbf1702c70e85a4f5c50ba2e8d53
