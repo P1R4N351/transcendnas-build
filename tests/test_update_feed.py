@@ -65,6 +65,39 @@ class UpdateFeedTest(unittest.TestCase):
             self.generate()
         self.assertEqual((feed / 'operator.txt').read_text(), 'keep')
 
+    def test_new_train_preserves_prior_generated_train_without_copying_image(self):
+        self.generate()
+        first = self.release / 'feed/genasis-26.2-STABLE'
+        first_manifest = (first / 'manifest.json').read_bytes()
+        first_inode = os.stat(first / self.image.name).st_ino
+        second_image = self.release / 'genasis-26.3.0.update'
+        second_image.write_bytes(b'next-update-image')
+        (self.update / 'manifest.json').write_text(json.dumps({
+            'version': '26.3.0', 'date': '2026-12-15T00:00:00Z',
+        }))
+        with patch.object(manifest, 'get_truenas_train', return_value='genasis-26.3-STABLE'):
+            manifest.build_release_manifest(str(second_image), 'b' * 64)
+
+        feed = self.release / 'feed'
+        index = json.loads((feed / 'trains.json').read_text())
+        self.assertEqual(set(index['trains']), {'genasis-26.2-STABLE', 'genasis-26.3-STABLE'})
+        self.assertEqual((feed / 'genasis-26.2-STABLE/manifest.json').read_bytes(), first_manifest)
+        self.assertEqual(os.stat(feed / 'genasis-26.2-STABLE' / self.image.name).st_ino, first_inode)
+        self.assertEqual(os.stat(feed / 'genasis-26.3-STABLE' / second_image.name).st_ino,
+                         os.stat(second_image).st_ino)
+
+    def test_symlink_inside_old_generated_feed_is_rejected_without_replacement(self):
+        self.generate()
+        feed = self.release / 'feed'
+        image = feed / 'genasis-26.2-STABLE' / self.image.name
+        image.unlink()
+        image.symlink_to(self.image)
+        original_index = (feed / 'trains.json').read_bytes()
+        with self.assertRaisesRegex(CallError, 'unsafe generated update file'):
+            self.generate()
+        self.assertEqual((feed / 'trains.json').read_bytes(), original_index)
+        self.assertTrue(image.is_symlink())
+
     def test_existing_feed_is_restored_if_install_fails(self):
         self.generate()
         original = (self.release / 'feed/trains.json').read_bytes()
