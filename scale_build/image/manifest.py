@@ -66,6 +66,8 @@ def build_release_manifest(update_file, update_file_checksum):
     train = get_truenas_train()
     if not re.fullmatch(r'genasis-[0-9]+\.[0-9]+-[A-Za-z0-9_-]+', train):
         raise CallError(f'Invalid geNASis update train: {train!r}')
+    channel = train.rsplit('-', 1)[-1].upper()
+    channel_label = 'release' if channel == 'STABLE' else 'nightly' if channel == 'NIGHTLIES' else 'prerelease'
     with open(os.path.join(UPDATE_DIR, 'manifest.json')) as f:
         manifest = json.load(f)
 
@@ -92,7 +94,7 @@ def build_release_manifest(update_file, update_file_checksum):
             json.dump({
                 'trains': {
                     train: {
-                        'description': f'geNASis [{GENASIS_UPDATE_PROFILE.lower().replace("_", " ")}]',
+                        'description': f'geNASis [{channel_label}] [{GENASIS_UPDATE_PROFILE.lower().replace("_", " ")}]',
                         'profile': GENASIS_UPDATE_PROFILE,
                     },
                 },

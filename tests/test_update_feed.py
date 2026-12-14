@@ -49,6 +49,7 @@ class UpdateFeedTest(unittest.TestCase):
         trains = json.loads((feed / 'trains.json').read_text())
         release = json.loads((train / 'manifest.json').read_text())
         self.assertEqual(trains['trains']['genasis-26.2-STABLE']['profile'], 'GENERAL')
+        self.assertEqual(trains['trains']['genasis-26.2-STABLE']['description'], 'geNASis [release] [general]')
         self.assertEqual(release['profile'], 'GENERAL')
         self.assertEqual(release['filename'], self.image.name)
         self.assertEqual((train / self.image.name).read_bytes(), b'update-image')
