@@ -152,8 +152,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "bf65fb0364260e75b9f9b994b56954f5dc9cd7bb"
-commit = "bf65fb0364260e75b9f9b994b56954f5dc9cd7bb"
+branch = "c1da7ee12ce51565748e3e0f2ece28dd36ddde49"
+commit = "c1da7ee12ce51565748e3e0f2ece28dd36ddde49"
 baseline_commit = "e85f786463fd2220c138bc6313eed02d53f97616"
 modified_paths = [
   "src/app/helptext/services/components/service-nfs.ts",
