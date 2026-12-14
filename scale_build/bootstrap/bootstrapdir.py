@@ -9,8 +9,10 @@ import shutil
 import tempfile
 
 from scale_build.clean import clean_packages
+from scale_build.exceptions import CallError
+from scale_build.utils.apt_keyring import keyring_filename
 from scale_build.utils.manifest import get_manifest, get_apt_repos
-from scale_build.utils.paths import BUILDER_DIR, CHROOT_BASEDIR, REFERENCE_FILES, REFERENCE_FILES_DIR
+from scale_build.utils.paths import BUILDER_DIR, CHROOT_BASEDIR, PKG_DIR, REFERENCE_FILES, REFERENCE_FILES_DIR
 from scale_build.utils.run import run
 
 from .cache import CacheMixin
@@ -81,7 +83,7 @@ class BootstrapDir(CacheMixin, HashMixin):
 
         # Keep each repository bound to the key declared in the manifest.
         archive_key = apt_repos['key']
-        archive_key_name = os.path.basename(archive_key)
+        archive_key_name = keyring_filename(archive_key, apt_repos)
         materialize_keyring(archive_key, os.path.join(keyring_dir, archive_key_name))
 
         # Build sources.list with signed-by directives
@@ -94,8 +96,8 @@ class BootstrapDir(CacheMixin, HashMixin):
         # Add additional repos
         for repo in apt_repos['additional']:
             self.logger.debug('Adding additional repo: %r', repo['url'])
-            key = repo.get('key', archive_key)
-            key_name = os.path.basename(key)
+            key = repo.get('key') or archive_key
+            key_name = keyring_filename(key, apt_repos)
             key_path = os.path.join(keyring_dir, key_name)
             if not os.path.exists(key_path):
                 materialize_keyring(key, key_path)
@@ -145,9 +147,13 @@ class BootstrapDir(CacheMixin, HashMixin):
     def clean_mounts(self):
         for command in (
             ['umount', '-f', os.path.join(self.chroot_basedir, 'proc')],
+            ['umount', '-f', os.path.join(self.chroot_basedir, 'sys/firmware/efi/efivars')],
             ['umount', '-f', os.path.join(self.chroot_basedir, 'sys')],
         ):
             run(command, check=False, log=False)
+        for path in ('proc', 'sys/firmware/efi/efivars', 'sys'):
+            if os.path.ismount(os.path.join(self.chroot_basedir, path)):
+                raise RuntimeError(f'Cannot remove mounted bootstrap directory: {path}')
 
     def clean_setup(self):
         self.clean_mounts()
@@ -196,6 +202,15 @@ class PackageBootstrapDir(RootfsBootstrapDir):
 
     def after_extra_packages_installation_steps(self):
         if self.installed_packages_in_cache_changed:
+            self.mark_package_output_invalid()
+            existing = os.path.isdir(PKG_DIR) and any(
+                name.endswith(('.deb', '.udeb')) for name in os.listdir(PKG_DIR)
+            )
+            if existing and os.environ.get('GENASIS_ALLOW_PACKAGE_CACHE_RESET') != '1':
+                raise CallError(
+                    'Base package inventory changed; preserve a verified VM snapshot before setting '
+                    'GENASIS_ALLOW_PACKAGE_CACHE_RESET=1 to discard existing package output'
+                )
             clean_packages()
 
 

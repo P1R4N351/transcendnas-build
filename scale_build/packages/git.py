@@ -1,7 +1,15 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-scale-build
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
+
 import logging
 import os
+import re
 import shutil
 import contextlib
+import tomllib
+from pathlib import Path
 
 from scale_build.config import (
     BRANCH_OVERRIDES, IDENTITY_FILE_PATH_OVERRIDE_SUFFIX, PACKAGE_IDENTITY_FILE_PATH_OVERRIDES,
@@ -21,6 +29,66 @@ logger = logging.getLogger(__name__)
 
 
 class GitPackageMixin:
+
+    def check_existing_checkout_clean(self):
+        """Permit an incomplete submodule update, but never overwrite edits."""
+        status = run(['git', '-C', self.source_path, 'status', '--porcelain',
+                      '--untracked-files=no', '--ignore-submodules=dirty'], log=False).stdout.splitlines()
+        gitlinks = {
+            line.split('\t', 1)[1]
+            for line in run(['git', '-C', self.source_path, 'ls-files', '--stage'], log=False).stdout.splitlines()
+            if line.startswith('160000 ') and '\t' in line
+        }
+        if any(line[3:] not in gitlinks for line in status):
+            raise CallError(f'{self.name}: existing checkout has local changes')
+        for path in gitlinks:
+            checkout = os.path.join(self.source_path, path)
+            if os.path.isdir(checkout) and run(
+                ['git', '-C', checkout, 'status', '--porcelain', '--untracked-files=no'], log=False
+            ).stdout.strip():
+                raise CallError(f'{self.name}: submodule {path} has local changes')
+
+    def checkout_archived_candidate(self, branch):
+        """Use an explicitly supplied local mirror for unpublished fork commits."""
+        archive = os.environ.get('GENASIS_PRIVATE_SOURCE_ARCHIVE')
+        mirrors = {
+            'truenas': 'middleware.git',
+            'truenas_webui': 'webui.git',
+            'truenas_spdk': 'spdk.git',
+            'truenas_pyos': 'pyos.git',
+        }
+        if not archive or self.name not in mirrors:
+            return False
+
+        root = Path(self.source_path).resolve().parents[1]
+        lock = tomllib.loads((root / 'conf/fork-source-lock.toml').read_text())[self.name]
+        revision = lock['commit']
+        if branch != revision or self.origin.rstrip('/').removesuffix('.git') != lock['repo']:
+            raise CallError(f'{self.name}: archived source differs from the source lock')
+
+        mirror = Path(archive).resolve() / 'repos' / mirrors[self.name]
+        if not mirror.is_dir():
+            raise CallError(f'{self.name}: missing local source mirror {mirror}')
+        run(['git', '--git-dir', str(mirror), 'cat-file', '-e', f'{revision}^{{commit}}'])
+
+        if self.exists:
+            origin = self.retrieve_current_remote_origin_and_sha()['url']
+            if origin.rstrip('/').removesuffix('.git') != self.origin.rstrip('/').removesuffix('.git'):
+                raise CallError(f'{self.name}: existing checkout has a different origin')
+            self.check_existing_checkout_clean()
+        else:
+            run(self.git_args + ['clone', '--recurse', self.origin, self.source_path])
+
+        run(['git', '-C', self.source_path, 'fetch', '--no-tags', str(mirror), revision])
+        resolved = run(['git', '-C', self.source_path, 'rev-parse', 'FETCH_HEAD'],
+                       log=False).stdout.strip()
+        if resolved != revision:
+            raise CallError(f'{self.name}: local mirror did not supply the locked commit')
+        run(['git', '-C', self.source_path, 'checkout', '--detach', revision])
+        run(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
+        self.update_git_manifest()
+        logger.info('Checkout of archived source %r at %s complete', self.name, revision)
+        return True
 
     def branch_out(self, new_branch_name, base_branch_override=None):
         create_branch(self.source_path, base_branch_override or self.branch, new_branch_name)
@@ -54,6 +122,18 @@ class GitPackageMixin:
 
         origin_url = self.retrieve_current_remote_origin_and_sha()['url']
         branch = branch_override or self.branch
+        if self.checkout_archived_candidate(branch):
+            return
+        if self.exists and self.origin == origin_url and re.fullmatch(r'[0-9a-f]{40}', branch):
+            self.check_existing_checkout_clean()
+            if run(['git', '-C', self.source_path, 'cat-file', '-e',
+                    f'{branch}^{{commit}}'], check=False, log=False).returncode:
+                run(self.git_args + ['-C', self.source_path, 'fetch', '--no-tags', 'origin', branch])
+            run(['git', '-C', self.source_path, 'checkout', '--detach', branch])
+            run(['git', '-C', self.source_path, 'submodule', 'update', '--init', '--recursive'])
+            self.update_git_manifest()
+            logger.info('Checkout of existing exact source %r at %s complete', self.name, branch)
+            return
         update = (branch == self.existing_branch) and self.origin == origin_url
         if update:
             cmds = (

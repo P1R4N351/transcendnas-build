@@ -3,32 +3,57 @@
 # AI-NOTICE:Project=truenas-scale-build
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 import errno
+import hashlib
 import logging
 import os
+import re
 import shutil
+import tempfile
+from pathlib import Path
 
-import requests
-
+from .exceptions import CallError
 from .image.utils import run_in_chroot
 from .utils.kernel import get_kernel_version
 from .utils.manifest import get_manifest
-from .utils.paths import TMPFS, PKG_DIR
+from .utils.paths import TMP_DIR, PKG_DIR
 from .utils.run import run
 
 logger = logging.getLogger(__name__)
 
 
+def mounted_paths_under(directory):
+    """Find mounts in a tree, including bind mounts on the same filesystem."""
+    root = os.path.realpath(directory)
+    with open('/proc/self/mountinfo') as stream:
+        mounts = []
+        for line in stream:
+            fields = line.split()
+            if len(fields) < 5:
+                raise RuntimeError('Invalid mountinfo entry during extension cleanup')
+            mount = re.sub(r'\\([0-7]{3})', lambda match: chr(int(match.group(1), 8)), fields[4])
+            if os.path.commonpath((root, os.path.realpath(mount))) == root:
+                mounts.append(mount)
+    return mounts
+
+
 def build_extensions(rootfs_image, dst_dir):
-    chroot = os.path.join(TMPFS, "extensions_chroot")
-    chroot_base = os.path.join(TMPFS, "extensions_chroot_base")
+    # The rootfs already occupies tmpfs. Two more unpacked copies there can
+    # exhaust a 20 GiB builder while the NVIDIA installer extracts its payload.
+    extension_root = tempfile.mkdtemp(prefix="extensions-", dir=TMP_DIR)
+    chroot = os.path.join(extension_root, "chroot")
+    chroot_base = os.path.join(extension_root, "base")
 
-    if os.path.exists(chroot_base):
-        shutil.rmtree(chroot_base)
-    os.makedirs(chroot_base)
-    run(["unsquashfs", "-dest", chroot_base, rootfs_image])
+    try:
+        os.makedirs(chroot_base)
+        run(["unsquashfs", "-dest", chroot_base, rootfs_image])
 
-    for klass, name in [(DevToolsExtension, "dev-tools"), (NvidiaExtension, "nvidia")]:
-        klass(rootfs_image, chroot_base, chroot).build(name, f"{dst_dir}/{name}.raw")
+        for klass, name in [(DevToolsExtension, "dev-tools"), (NvidiaExtension, "nvidia")]:
+            klass(rootfs_image, chroot_base, chroot).build(name, f"{dst_dir}/{name}.raw")
+    finally:
+        mounted = mounted_paths_under(extension_root)
+        if mounted:
+            raise RuntimeError(f"Cannot remove mounted extension directory: {mounted}")
+        shutil.rmtree(extension_root)
 
 
 class Extension:
@@ -50,20 +75,34 @@ class Extension:
 
         run(["unsquashfs", "-dest", self.chroot, self.base_image])
 
-        os.makedirs(os.path.join(self.chroot, "proc"), exist_ok=True)
-        run(["mount", "proc", os.path.join(self.chroot, "proc"), "-t", "proc"])
-        os.makedirs(os.path.join(self.chroot, "sys"), exist_ok=True)
-        run(["mount", "sysfs", os.path.join(self.chroot, "sys"), "-t", "sysfs"])
-        os.makedirs(os.path.join(self.chroot, "packages"), exist_ok=True)
-        run(["mount", "--bind", PKG_DIR, os.path.join(self.chroot, "packages")])
+        mounts = []
         try:
-            shutil.copyfile("/etc/resolv.conf", f"{self.chroot}/etc/resolv.conf")
+            for target, command in (
+                (os.path.join(self.chroot, "proc"), ["mount", "proc", os.path.join(self.chroot, "proc"), "-t", "proc"]),
+                (os.path.join(self.chroot, "sys"), ["mount", "sysfs", os.path.join(self.chroot, "sys"), "-t", "sysfs"]),
+                (os.path.join(self.chroot, "packages"), ["mount", "--bind", PKG_DIR, os.path.join(self.chroot, "packages")]),
+            ):
+                os.makedirs(target, exist_ok=True)
+                try:
+                    run(command)
+                except (CallError, OSError):
+                    if os.path.ismount(target):
+                        mounts.append(target)
+                    raise
+                mounts.append(target)
 
+            shutil.copyfile("/etc/resolv.conf", f"{self.chroot}/etc/resolv.conf")
             self.build_impl()
         finally:
-            run(["umount", os.path.join(self.chroot, "packages")])
-            run(["umount", os.path.join(self.chroot, "sys")])
-            run(["umount", os.path.join(self.chroot, "proc")])
+            failed = []
+            for target in reversed(mounts):
+                try:
+                    run(["umount", target])
+                except (CallError, OSError) as exc:
+                    logger.error('Cannot unmount extension path %s: %s', target, exc)
+                    failed.append(target)
+            if failed:
+                raise RuntimeError(f"Cannot unmount extension paths: {failed}")
 
         self.build_extension(name, dst_path)
 
@@ -71,19 +110,24 @@ class Extension:
         raise NotImplementedError
 
     def build_extension(self, name, dst_path):
-        changed_files = [
-            os.path.relpath(filename, self.chroot)
-            for filename in map(
-                lambda filename: os.path.join(os.getcwd(), filename),
-                run(
-                    ["rsync", "-avn", "--out-format=%f", f"{self.chroot}/", f"{self.chroot_base}/"],
-                    log=False,
-                ).stdout.split("\n")
-            )
-            if os.path.abspath(filename).startswith(os.path.abspath(self.chroot))
-        ]
+        changed_files = set()
+        changes = run(
+            ["rsync", "-aicn", "--out-format=%n", f"{self.chroot}/", f"{self.chroot_base}/"],
+            log=False,
+        ).stdout.splitlines()
+        for name_in_root in changes:
+            relative = Path(name_in_root)
+            if relative.is_absolute() or ".." in relative.parts:
+                raise RuntimeError(f"Unsafe extension path from rsync: {name_in_root!r}")
+            source = Path(self.chroot) / relative
+            if source.is_file() or source.is_symlink():
+                changed_files.add(relative.as_posix())
 
-        sysext_files = [f for f in changed_files if f.startswith("usr/") and not (f.startswith("usr/src/"))]
+        sysext_files = {
+            path for path in changed_files if path.startswith("usr/") and not path.startswith("usr/src/")
+        }
+        if not sysext_files:
+            raise RuntimeError(f"{name} extension has no changed /usr files")
 
         for root, dirs, files in os.walk(self.chroot, topdown=False):
             for f in files:
@@ -121,9 +165,23 @@ class DevToolsExtension(Extension):
 
 
 class NvidiaExtension(Extension):
-    binaries = ("apt", "apt-config", "apt-key", "dpkg")
+    binaries = ("apt", "apt-config", "dpkg")
     temporary_packages = ["gcc", "make", "pkg-config"]
-    permanent_packages = ["libvulkan1", "nvidia-container-toolkit", "vulkan-validationlayers"]
+    permanent_packages = ["libvulkan1", "vulkan-validationlayers"]
+    toolkit_version = "1.20.2-1"
+    toolkit_packages = (
+        "libnvidia-container1",
+        "libnvidia-container-tools",
+        "nvidia-container-toolkit-base",
+        "nvidia-container-toolkit",
+    )
+    expected_sha256 = {
+        "NVIDIA-Linux-x86_64-580.173.02-no-compat32.run": "e90b79270cfc12fc9374721df4831c6cf0ec332f8ce993c40bb018b0e28bf238",
+        "libnvidia-container-tools_1.20.2-1_amd64.deb": "a0ded4571083019155661eb53b5fd967d9b83bf7c68516d7e6f489c80caf6946",
+        "libnvidia-container1_1.20.2-1_amd64.deb": "466e48e38325bd72ebda9d91653c36f44e71ef9bc261f949689132c892835a4b",
+        "nvidia-container-toolkit-base_1.20.2-1_amd64.deb": "a6bd7f3a94b0b53b9748872709e70e810473081de0e836a59405073012c49368",
+        "nvidia-container-toolkit_1.20.2-1_amd64.deb": "3ea74794dc7fd88526da6fece9fb142e976efac232892fa4c870a96a9708316b",
+    }
 
     def build_impl(self):
         kernel_version = get_kernel_version(self.chroot)
@@ -132,46 +190,54 @@ class NvidiaExtension(Extension):
             os.unlink(os.path.join(self.chroot, f"usr/local/bin/{binary}"))
             os.chmod(os.path.join(self.chroot, f"usr/bin/{binary}"), 0o755)
 
-        self.add_nvidia_repository()
-        self.run(["apt", "update"])
-        self.run(["apt", "-y", "install"] + self.temporary_packages + self.permanent_packages)
+        local_dir, filenames = self.prepare_nvidia_inputs()
+        try:
+            self.run(["apt", "update"])
+            self.run(["apt", "-y", "install"] + self.temporary_packages + self.permanent_packages + [
+                f"/tmp/genasis-nvidia-input/{name}" for name in filenames[1:]
+            ])
+            self.install_nvidia_driver(kernel_version, local_dir / filenames[0])
+            self.run(["apt", "-y", "remove"] + self.temporary_packages)
+            self.run(["apt", "-y", "autoremove"])
+        finally:
+            shutil.rmtree(local_dir)
 
-        self.install_nvidia_driver(kernel_version)
-
-        self.run(["apt", "-y", "remove"] + self.temporary_packages)
-        self.run(["apt", "-y", "autoremove"])
-
-    def add_nvidia_repository(self):
-        r = requests.get("https://nvidia.github.io/libnvidia-container/gpgkey")
-        r.raise_for_status()
-
-        with open(f"{self.chroot}/key.gpg", "w") as f:
-            f.write(r.text)
-
-        self.run(["gpg", "-o", "/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg", "--dearmor", "/key.gpg"])
-
-        with open(f"{self.chroot}/etc/apt/sources.list.d/nvidia-container-toolkit.list", "w") as f:
-            f.write("deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] "
-                    "https://nvidia.github.io/libnvidia-container/stable/deb/$(ARCH) /")
-
-    def download_nvidia_driver(self):
-        prefix = "https://us.download.nvidia.com/XFree86/Linux-x86_64"
-
+    def prepare_nvidia_inputs(self):
+        input_path = os.environ.get("GENASIS_NVIDIA_INPUT_DIR")
+        if not input_path:
+            raise RuntimeError("Set GENASIS_NVIDIA_INPUT_DIR to the archived NVIDIA input directory")
+        source_dir = Path(input_path)
         version = get_manifest()["extensions"]["nvidia"]["current"]
-        filename = f"NVIDIA-Linux-x86_64-{version}-no-compat32.run"
-        result = f"{self.chroot}/{filename}"
+        filenames = (f"NVIDIA-Linux-x86_64-{version}-no-compat32.run",) + tuple(
+            f"{package}_{self.toolkit_version}_amd64.deb" for package in self.toolkit_packages
+        )
+        checksum_file = source_dir / "SHA256SUMS"
+        checksums = {}
+        for line in checksum_file.read_text().splitlines():
+            digest, filename = line.split(None, 1)
+            checksums[filename.lstrip("* ")] = digest
+        for filename in filenames:
+            path = source_dir / filename
+            with path.open("rb") as stream:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            if digest != checksums.get(filename) or digest != self.expected_sha256.get(filename):
+                raise RuntimeError(f"NVIDIA input checksum mismatch: {filename}")
+        destination = Path(self.chroot) / "tmp/genasis-nvidia-input"
+        destination.mkdir(parents=True, exist_ok=False)
+        for filename in filenames:
+            shutil.copy2(source_dir / filename, destination / filename)
+            with (destination / filename).open('rb') as stream:
+                copied_digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if copied_digest != checksums[filename] or copied_digest != self.expected_sha256[filename]:
+                raise RuntimeError(f"Copied NVIDIA input checksum mismatch: {filename}")
+        os.chmod(destination / filenames[0], 0o755)
+        return destination, filenames
 
-        self.run(["wget", "-c", "-O", f"/{filename}", f"{prefix}/{version}/{filename}"])
-
-        os.chmod(result, 0o755)
-        return result
-
-    def install_nvidia_driver(self, kernel_version):
-        driver = self.download_nvidia_driver()
+    def install_nvidia_driver(self, kernel_version, driver):
 
         self.run(
             [
-                f"/{os.path.basename(driver)}",
+                f"/tmp/genasis-nvidia-input/{driver.name}",
                 "--skip-module-load",
                 "--silent",
                 f"--kernel-name={kernel_version}",
@@ -180,5 +246,3 @@ class NvidiaExtension(Extension):
                 "--kernel-module-type=open"
             ]
         )
-
-        os.unlink(driver)

@@ -7,13 +7,13 @@ import glob
 import itertools
 import logging
 import os
-import textwrap
 import shutil
 import stat
 import tempfile
 
 from scale_build.config import SIGNING_KEY, SIGNING_PASSWORD
 from scale_build.extensions import build_extensions as do_build_extensions
+from scale_build.utils.apt_keyring import keyring_filename
 from scale_build.utils.manifest import get_manifest, get_apt_repos
 from scale_build.utils.run import run
 from scale_build.utils.paths import CHROOT_BASEDIR, RELEASE_DIR, UPDATE_DIR
@@ -136,17 +136,21 @@ def install_rootfs_packages_impl():
 
     post_rootfs_setup()
 
+    # The group file comes from a fixed appliance reference. Debian package
+    # scripts may leave gshadow out of sync with it; align both before sealing.
+    run_in_chroot(['grpconv'])
+
 
 def get_apt_sources():
     # We want the final sources.list to be in the rootfs image
     apt_repos = get_apt_repos(check_custom=False)
-    archive_key = os.path.basename(apt_repos['key'])
+    archive_key = keyring_filename(apt_repos['key'], apt_repos)
     apt_sources = [
         f'deb [signed-by=/etc/apt/keyrings/{archive_key}] '
         f'{apt_repos["url"]} {apt_repos["distribution"]} {apt_repos["components"]}'
     ]
     for repo in apt_repos['additional']:
-        key = os.path.basename(repo.get('key') or apt_repos['key'])
+        key = keyring_filename(repo.get('key') or apt_repos['key'], apt_repos)
         apt_sources.append(
             f'deb [signed-by=/etc/apt/keyrings/{key}] '
             f'{repo["url"]} {repo["distribution"]} {repo["component"]}'
@@ -190,26 +194,6 @@ def custom_rootfs_setup():
 
     run_in_chroot(['update-initramfs', '-k', 'all', '-u'])
 
-    # Generate native systemd unit files for SysV services that lack ones to prevent systemd-sysv-generator warnings
-    tmp_systemd = os.path.join(CHROOT_BASEDIR, 'tmp/systemd')
-    os.makedirs(tmp_systemd)
-    run_in_chroot([
-        '/usr/lib/systemd/system-generators/systemd-sysv-generator', '/tmp/systemd', '/tmp/systemd', '/tmp/systemd'
-    ])
-    for unit_file in filter(lambda f: f.endswith('.service'), os.listdir(tmp_systemd)):
-        with open(os.path.join(tmp_systemd, unit_file), 'a') as f:
-            f.write(textwrap.dedent('''\
-                [Install]
-                WantedBy=multi-user.target
-            '''))
-
-    for f in os.listdir(os.path.join(tmp_systemd, 'multi-user.target.wants')):
-        file_path = os.path.join(tmp_systemd, f)
-        if os.path.isfile(file_path) and not os.path.islink(file_path):
-            os.unlink(file_path)
-
-    run_in_chroot(['rsync', '-av', '/tmp/systemd/', '/usr/lib/systemd/system/'])
-    shutil.rmtree(tmp_systemd)
     run_in_chroot(['depmod'], check=False)
 
     # /usr will be readonly, and so we want the ca-certificates directory to
