@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "8302a5429984197c87a979b41beebf2ad1cc18f7"
-commit = "8302a5429984197c87a979b41beebf2ad1cc18f7"
+branch = "edeb29dca25d6eafd17d491befbfd99844a47653"
+commit = "edeb29dca25d6eafd17d491befbfd99844a47653"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -138,6 +138,7 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_license.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_element_types.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_enclosure2_query.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/test_ipmi_sensors_model.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
   "src/middlewared/middlewared/utils/account/utmp.py",
