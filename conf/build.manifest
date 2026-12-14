@@ -547,10 +547,15 @@ sources:
   branch: de65762f08d7007da612ddcfb5aad6ecdb180111
 - name: truenas_samba
   repo: https://github.com/truenas/samba
-  # Debian 13 recipe from upstream master; exact SCALE-v4-23-stable source revision.
-  branch: bd4a2f50794cf76644f504becd395408cd86a156
+  # The 25.10.8 source expects libzfs6 from the selected OpenZFS 2.3.9 build.
+  branch: b28b1f1a5d53c9a18e41fca5b7fd4969a8b23326
   generate_version: false
   batch_priority: 0
+  predepscmd:
+    - "git show --format= c4500c3621d74222e5846b337e89ab8f63221656 | git apply"
+    - "git show --format= 5f36b9b3c0ac253f790cc8ee20aa867c102c55d5 | git apply"
+    - 'sed -i ''/^               libtasn1-bin,$/a\               libtirpc-dev,'' debian/control'
+    - 'sed -i ''/^               python3,$/a\               rpcsvc-proto,'' debian/control'
   explicit_deps:
     - openzfs
 

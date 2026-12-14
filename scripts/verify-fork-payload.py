@@ -11,6 +11,7 @@ import subprocess
 import tomllib
 import runpy
 from pathlib import Path
+import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,17 +88,25 @@ check_upstream_patch('truenas_samba', 'c4500c3621d74222e5846b337e89ab8f63221656'
 check_upstream_patch('truenas_samba', '5f36b9b3c0ac253f790cc8ee20aa867c102c55d5')
 samba = check_commit('truenas_samba')
 samba_control = (samba / 'debian/control').read_text()
-samba_entry = SOURCES.split('- name: truenas_samba\n', 1)[1].split('\n- name:', 1)[0]
+samba_recipe = next(
+    source for source in yaml.safe_load(MANIFEST)['sources']
+    if source['name'] == 'truenas_samba'
+)
 for anchor, dependency, recipe in (
     ('               libtasn1-bin,\n', 'libtirpc-dev',
-     r"sed -i '/^               libtasn1-bin,$/a\\               libtirpc-dev,' debian/control"),
+     "sed -i '/^               libtasn1-bin,$/a\\               libtirpc-dev,' debian/control"),
     ('               python3,\n', 'rpcsvc-proto',
-     r"sed -i '/^               python3,$/a\\               rpcsvc-proto,' debian/control"),
+     "sed -i '/^               python3,$/a\\               rpcsvc-proto,' debian/control"),
 ):
-    if samba_control.count(anchor) != 1 or dependency in samba_control or recipe not in samba_entry:
+    if samba_control.count(anchor) != 1 or dependency in samba_control or recipe not in samba_recipe['predepscmd']:
         raise SystemExit(f'Trixie preflight: Samba {dependency} build dependency recipe has drifted')
+if '               libzfs6,\n' not in samba_control or '               libzfs6-devel,\n' not in samba_control:
+    raise SystemExit('Selected Samba source does not target the OpenZFS 2.3.9 libzfs6 ABI')
 check_manifest('kernel')
 check_manifest('openzfs')
+openzfs_control = (ROOT / 'sources/openzfs/contrib/debian/control').read_text()
+if 'Provides: libzfs6\n' not in openzfs_control or 'libzfs6-devel\n' not in openzfs_control:
+    raise SystemExit('Selected OpenZFS packages do not provide Samba libzfs6 dependencies')
 
 python_requirements = (ROOT / 'sources/python_truenas_requirements/debian/control').read_text()
 if 'python3-urllib3 (<< 1.27)' in python_requirements:

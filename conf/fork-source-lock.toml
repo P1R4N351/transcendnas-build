@@ -295,11 +295,11 @@ baseline_commit = "33371eb2d982baa12723d50c57a04cedc3268de0"
 modified_paths = ["debian/control", "debian/truenas-ipaclient.install", "fetch.sh"]
 
 [truenas_samba]
-# Upstream Debian 13 recipe at the exact manifest source revision.
+# Upstream 25.10.8 source matches the selected OpenZFS 2.3.9 libzfs6 ABI.
 repo = "https://github.com/truenas/samba"
-branch = "bd4a2f50794cf76644f504becd395408cd86a156"
-commit = "bd4a2f50794cf76644f504becd395408cd86a156"
-baseline_commit = "bd4a2f50794cf76644f504becd395408cd86a156"
+branch = "b28b1f1a5d53c9a18e41fca5b7fd4969a8b23326"
+commit = "b28b1f1a5d53c9a18e41fca5b7fd4969a8b23326"
+baseline_commit = "b28b1f1a5d53c9a18e41fca5b7fd4969a8b23326"
 modified_paths = []
 
 [kernel]
