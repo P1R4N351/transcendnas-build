@@ -27,10 +27,35 @@ RETIRED_API_METHODS = {
     ('K8stoDockerMigrationService', 'migrate'),
 }
 RETIRED_DATABASE_TABLES = {'services_kubernetes'}
+# These open wrapper files cannot run without the separately licensed enclosure
+# mapper, slot mapping, and enclosure class. Preserve generic SES/JBOF API
+# separately; do not restore wrappers with broken proprietary imports.
+LICENSED_DEPENDENT_PLUGIN_PATHS = {
+    'src/middlewared/middlewared/plugins/enclosure_/jbof/__init__.py',
+    'src/middlewared/middlewared/plugins/enclosure_/jbof/es24n.py',
+    'src/middlewared/middlewared/plugins/enclosure_/jbof/utils.py',
+    'src/middlewared/middlewared/plugins/enclosure_/jbof_enclosures.py',
+    'src/middlewared/middlewared/plugins/enclosure_/ses_enclosures2.py',
+}
 
 
 def git(repo: Path, *args: str) -> str:
     return subprocess.check_output(['git', '-C', str(repo), *args], text=True)
+
+
+def enterprise_marked_paths(repo: Path, revision: str) -> set[str]:
+    # The baseline contains separately licensed source. Preserve the open
+    # 25.04 contract without requiring those files in a redistributable build.
+    result = git(
+        repo, 'grep', '-Il', '-e', 'LICENSE.IX', '-e', 'Enterprise License Agreement',
+        revision, '--', 'src/middlewared/middlewared',
+    )
+    return {line.split(':', 1)[1] for line in result.splitlines()}
+
+
+def allowed_baseline_modules(modules: set[str], version: str, excluded: set[str]) -> set[str]:
+    prefix = f'src/middlewared/middlewared/api/{version}/'
+    return {name for name in modules if f'{prefix}{name}.py' not in excluded}
 
 
 def ui_routes(repo: Path, revision: str) -> set[tuple[str, str]]:
@@ -51,12 +76,12 @@ def api_modules(repo: Path, revision: str, version: str) -> set[str]:
     return set(re.findall(r'^from \.([A-Za-z0-9_]+) import \*', source, re.MULTILINE))
 
 
-def api_symbols(repo: Path, revision: str, version: str) -> set[tuple[str, str]]:
+def api_symbols(repo: Path, revision: str, version: str, excluded: set[str] = frozenset()) -> set[tuple[str, str]]:
     prefix = f'src/middlewared/middlewared/api/{version}/'
     paths = git(repo, 'ls-tree', '-r', '--name-only', revision, prefix).splitlines()
     symbols = set()
     for path in paths:
-        if not path.endswith('.py') or Path(path).stem in RETIRED_SCHEMA_MODULES:
+        if not path.endswith('.py') or path in excluded or Path(path).stem in RETIRED_SCHEMA_MODULES:
             continue
         module = ast.parse(git(repo, 'show', f'{revision}:{path}'), filename=path)
         for entry in module.body:
@@ -65,14 +90,14 @@ def api_symbols(repo: Path, revision: str, version: str) -> set[tuple[str, str]]
     return symbols
 
 
-def plugin_api_methods(repo: Path, revision: str) -> set[tuple[str, str]]:
+def plugin_api_methods(repo: Path, revision: str, excluded: set[str] = frozenset()) -> set[tuple[str, str]]:
     paths = git(
         repo, 'ls-tree', '-r', '--name-only', revision,
         'src/middlewared/middlewared/plugins',
     ).splitlines()
     methods = set()
     for path in paths:
-        if not path.endswith('.py'):
+        if not path.endswith('.py') or path in excluded:
             continue
         source = git(repo, 'show', f'{revision}:{path}')
         module = ast.parse(source, filename=path)
@@ -92,14 +117,14 @@ def plugin_api_methods(repo: Path, revision: str) -> set[tuple[str, str]]:
     return methods
 
 
-def plugin_database_models(repo: Path, revision: str) -> dict[str, set[str]]:
+def plugin_database_models(repo: Path, revision: str, excluded: set[str] = frozenset()) -> dict[str, set[str]]:
     paths = git(
         repo, 'ls-tree', '-r', '--name-only', revision,
         'src/middlewared/middlewared/plugins',
     ).splitlines()
     tables = {}
     for path in paths:
-        if not path.endswith('.py'):
+        if not path.endswith('.py') or path in excluded:
             continue
         module = ast.parse(git(repo, 'show', f'{revision}:{path}'), filename=path)
         for cls in module.body:
@@ -125,31 +150,34 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
     lock = tomllib.loads(lock_path.read_text())
     ui_lock = lock['truenas_webui']
     middleware_lock = lock['truenas']
+    excluded = enterprise_marked_paths(middleware, middleware_lock['baseline_commit'])
 
     missing_routes = ui_routes(webui, ui_lock['baseline_commit']) - ui_routes(webui, ui_lock['commit'])
     if missing_routes:
         raise SystemExit(f'25.04 UI route entries disappeared: {sorted(missing_routes)}')
 
     for version in API_VERSIONS:
-        baseline = api_modules(middleware, middleware_lock['baseline_commit'], version)
+        baseline = allowed_baseline_modules(
+            api_modules(middleware, middleware_lock['baseline_commit'], version), version, excluded,
+        )
         selected = api_modules(middleware, middleware_lock['commit'], version)
         missing = baseline - selected - RETIRED_SCHEMA_MODULES
         if missing:
             raise SystemExit(f'25.04 {version} API schema modules disappeared: {sorted(missing)}')
         missing_symbols = (
-            api_symbols(middleware, middleware_lock['baseline_commit'], version) -
+            api_symbols(middleware, middleware_lock['baseline_commit'], version, excluded) -
             api_symbols(middleware, middleware_lock['commit'], version)
         )
         if missing_symbols:
             raise SystemExit(f'25.04 {version} API schema symbols disappeared: {sorted(missing_symbols)}')
 
-    baseline_methods = plugin_api_methods(middleware, middleware_lock['baseline_commit'])
+    baseline_methods = plugin_api_methods(middleware, middleware_lock['baseline_commit'], excluded)
     selected_methods = plugin_api_methods(middleware, middleware_lock['commit'])
     missing_methods = baseline_methods - selected_methods - RETIRED_API_METHODS
     if missing_methods:
         raise SystemExit(f'25.04 middleware API methods disappeared: {sorted(missing_methods)}')
 
-    baseline_tables = plugin_database_models(middleware, middleware_lock['baseline_commit'])
+    baseline_tables = plugin_database_models(middleware, middleware_lock['baseline_commit'], excluded)
     selected_tables = plugin_database_models(middleware, middleware_lock['commit'])
     missing_tables = baseline_tables.keys() - selected_tables.keys() - RETIRED_DATABASE_TABLES
     if missing_tables:
@@ -167,7 +195,9 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
         middleware_lock['commit'], '--', 'src/middlewared/middlewared/plugins',
     ).splitlines()
     deleted = [line.split('\t', 1)[1] for line in changed if line.startswith('D\t')]
-    unexpected = [path for path in deleted if not path.startswith(RETIRED_PLUGIN_PREFIX)]
+    unexpected = [
+        path for path in deleted if path not in excluded and path not in LICENSED_DEPENDENT_PLUGIN_PATHS and not path.startswith(RETIRED_PLUGIN_PREFIX)
+    ]
     if unexpected:
         raise SystemExit(f'25.04 middleware plugins disappeared: {unexpected}')
 
@@ -176,7 +206,9 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
         f'UI routes, {len(API_VERSIONS)} API schema versions, '
         f'{len(baseline_methods) - len(RETIRED_API_METHODS)} middleware API methods, '
         f'{len(baseline_tables) - len(RETIRED_DATABASE_TABLES)} database tables; '
-        f'{len(deleted)} approved Kubernetes migration plugin files retired.'
+        f'{len(deleted)} deleted plugin files; {len(excluded)} separately licensed baseline paths and '
+        f'{len(LICENSED_DEPENDENT_PLUGIN_PATHS)} dependent enclosure wrappers excluded from '
+        'open-source parity (checked separately for rights and runtime safety).'
     )
 
 
