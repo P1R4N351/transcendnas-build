@@ -722,7 +722,7 @@ sources:
   branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: 1e02495e4b5308a34def97dc62dbcd2d81c51dab
+  branch: dd71db7e7ac805c6706f9d452ede09af893e7631
   subdir: debian
   subpackages:
     - name: middlewared
