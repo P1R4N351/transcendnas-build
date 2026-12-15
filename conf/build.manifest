@@ -558,8 +558,8 @@ sources:
   predepscmd:
     - "git show --format= c4500c3621d74222e5846b337e89ab8f63221656 | git apply"
     - "git show --format= 5f36b9b3c0ac253f790cc8ee20aa867c102c55d5 | git apply"
-    - 'sed -i ''/^               libtasn1-bin,$/a\               libtirpc-dev,'' debian/control'
-    - 'sed -i ''/^               python3,$/a\               rpcsvc-proto,'' debian/control'
+    - "grep -Eq '^[[:space:]]*libtasn1-bin,$' debian/control && sed -i '/^[[:space:]]*libtasn1-bin,$/a\\               libtirpc-dev,' debian/control"
+    - "grep -Eq '^[[:space:]]*python3,$' debian/control && sed -i '/^[[:space:]]*python3,$/a\\               rpcsvc-proto,' debian/control"
     - "sed -i -e 's/libnvpair3,/openzfs-libnvpair3,/' -e 's/libuutil3,/openzfs-libuutil3,/' -e 's/libzfs6,/openzfs-libzfs7,/' -e 's/libzfs6-devel,/openzfs-libzfs-dev,/' debian/control"
   explicit_deps:
     - openzfs
@@ -672,7 +672,7 @@ sources:
     - "yarn install --frozen-lockfile --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: 9f16ee95bd4d2373c1bcd868a2614f52ec32495a
+  branch: d6b12485376d80ada2cbe88a2eaf3874af11a2ec
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil

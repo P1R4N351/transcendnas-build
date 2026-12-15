@@ -77,7 +77,8 @@ class GitPackageMixin:
                 raise CallError(f'{self.name}: existing checkout has a different origin')
             self.check_existing_checkout_clean()
         else:
-            run(self.git_args + ['clone', '--recurse', self.origin, self.source_path])
+            run(['git', 'clone', str(mirror), self.source_path])
+            run(['git', '-C', self.source_path, 'remote', 'set-url', 'origin', self.origin])
 
         run(['git', '-C', self.source_path, 'fetch', '--no-tags', str(mirror), revision])
         resolved = run(['git', '-C', self.source_path, 'rev-parse', 'FETCH_HEAD'],

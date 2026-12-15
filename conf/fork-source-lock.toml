@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "46d43c72b9ad836f15dd7939ccf16b2cb405034f"
-commit = "46d43c72b9ad836f15dd7939ccf16b2cb405034f"
+branch = "a98e5f609734e3b0780f635f2321e22f8407a4c4"
+commit = "a98e5f609734e3b0780f635f2321e22f8407a4c4"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -67,6 +67,7 @@ modified_paths = [
   "src/middlewared/middlewared/api/v25_04_1/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_2/__init__.py",
   "src/middlewared/middlewared/api/v25_04_2/docker.py",
+  "src/middlewared/middlewared/api/v25_04_2/enclosure_set_slot_status.py",
   "src/middlewared/middlewared/api/v25_04_2/failover_reboot.py",
   "src/middlewared/middlewared/api/v25_04_2/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_2/nvmet_global.py",
@@ -89,8 +90,8 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
   "src/middlewared/middlewared/plugins/alert.py",
   "src/middlewared/middlewared/plugins/apps/ix_apps/query.py",
-  "src/middlewared/middlewared/plugins/apps/upgrade.py",
   "src/middlewared/middlewared/plugins/apps/schema_normalization.py",
+  "src/middlewared/middlewared/plugins/apps/upgrade.py",
   "src/middlewared/middlewared/plugins/audit/backend.py",
   "src/middlewared/middlewared/plugins/catalog/update.py",
   "src/middlewared/middlewared/plugins/catalog/utils.py",
@@ -105,8 +106,6 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/docker/migrate.py",
   "src/middlewared/middlewared/plugins/docker/state_utils.py",
   "src/middlewared/middlewared/plugins/docker/update.py",
-  "src/middlewared/middlewared/pytest/unit/plugins/config/test_external_kmip.py",
-  "src/middlewared/middlewared/pytest/unit/plugins/docker/test_migration.py",
   "src/middlewared/middlewared/plugins/enclosure2.py",
   "src/middlewared/middlewared/plugins/enclosure_/enclosure2.py",
   "src/middlewared/middlewared/plugins/enclosure_/enclosure_class.py",
@@ -216,6 +215,8 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/update_/profiles.py",
   "src/middlewared/middlewared/plugins/update_/trains.py",
   "src/middlewared/middlewared/plugins/update_/utils.py",
+  "src/middlewared/middlewared/plugins/usage.py",
+  "src/middlewared/middlewared/plugins/usage_/firstboot.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
   "src/middlewared/middlewared/plugins/vm/info.py",
   "src/middlewared/middlewared/plugins/vm/supervisor/domain_xml.py",
@@ -229,14 +230,17 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/apps/test_normalize_gpu_options.py",
   "src/middlewared/middlewared/pytest/unit/plugins/audit/test_backend.py",
   "src/middlewared/middlewared/pytest/unit/plugins/catalog/test_preferred_trains.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/config/test_external_kmip.py",
   "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_license.py",
   "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_workload_policy.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/docker/test_migration.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_element_types.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_enclosure2_query.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_generic_enclosure.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_genasis_supporter_status.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_ipmi_sensors_model.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_mail_envelope.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/test_vendor_usage_disabled.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
   "src/middlewared/middlewared/pytest/unit/plugins/update/test_download_integrity.py",
   "src/middlewared/middlewared/pytest/unit/plugins/update/test_train_names.py",
@@ -258,7 +262,6 @@ modified_paths = [
   "tests/api2/test_nvmet_tcp.py",
   "tests/api2/test_smb_veeam_repo.py",
   "tests/unit/test_docker_backup_to_pool.py",
-  "tests/unit/test_docker_migration.py",
   "tests/unit/test_memory_ecc_health.py",
   "tests/unit/test_nvmet_single_controller.py",
   "tests/unit/test_passdb.py",
@@ -270,8 +273,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "9f16ee95bd4d2373c1bcd868a2614f52ec32495a"
-commit = "9f16ee95bd4d2373c1bcd868a2614f52ec32495a"
+branch = "d6b12485376d80ada2cbe88a2eaf3874af11a2ec"
+commit = "d6b12485376d80ada2cbe88a2eaf3874af11a2ec"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
@@ -282,6 +285,7 @@ modified_paths = [
   "src/app/enums/docker-config.interface.ts",
   "src/app/enums/docker-status.enum.ts",
   "src/app/enums/empty-type.enum.ts",
+  "src/app/enums/enclosure-model.enum.ts",
   "src/app/enums/nvme-of.enum.ts",
   "src/app/enums/role.enum.ts",
   "src/app/enums/service-name.enum.ts",
@@ -516,6 +520,7 @@ modified_paths = [
   "src/app/pages/system/advanced/advanced-settings.component.spec.ts",
   "src/app/pages/system/advanced/advanced-settings.component.ts",
   "src/app/pages/system/advanced/system-security/system-security-form/system-security-form.component.html",
+  "src/app/pages/system/enclosure/components/enclosure-side/not-supported-model/not-supported-model.component.ts",
   "src/app/pages/system/enclosure/components/jbof-list/jbof-list.component.html",
   "src/app/pages/system/enclosure/components/jbof-list/jbof-list.component.spec.ts",
   "src/app/pages/system/enclosure/components/jbof-list/jbof-list.component.ts",
@@ -538,6 +543,7 @@ modified_paths = [
   "src/app/pages/system/update/components/train-card/train-card.component.html",
   "src/app/pages/system/update/components/train-card/train-card.component.spec.ts",
   "src/app/pages/system/update/components/train-card/train-card.component.ts",
+  "src/app/pages/system/update/services/train.service.ts",
   "src/app/services/error-handler.service.ts",
   "src/app/services/iscsi.service.ts",
   "src/app/services/navigation/navigation.service.spec.ts",
