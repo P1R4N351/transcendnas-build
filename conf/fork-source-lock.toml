@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "88f589efd7b887f5d8d5af98674ed2abcd1ab894"
-commit = "88f589efd7b887f5d8d5af98674ed2abcd1ab894"
+branch = "c7317075614c13170c189eeeab9f48e4a841a7d4"
+commit = "c7317075614c13170c189eeeab9f48e4a841a7d4"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -229,6 +229,7 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/docker/test_docker_workload_policy.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_element_types.py",
   "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_enclosure2_query.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/enclosure/test_generic_enclosure.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_genasis_supporter_status.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_ipmi_sensors_model.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_mail_envelope.py",
@@ -240,6 +241,7 @@ modified_paths = [
   "src/middlewared/middlewared/test/integration/assets/nvmet.py",
   "src/middlewared/middlewared/utils/account/utmp.py",
   "src/middlewared/middlewared/utils/account/wtmpdb.py",
+  "src/middlewared/middlewared/utils/enclosure_sysfs.py",
   "src/middlewared/middlewared/utils/genasis_supporter.py",
   "src/middlewared/middlewared/utils/network.py",
   "src/middlewared/middlewared/utils/secrets.py",
