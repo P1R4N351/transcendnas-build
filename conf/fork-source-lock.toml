@@ -215,12 +215,13 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "e6d5952e96919474720727981ed41494775f42ad"
-commit = "e6d5952e96919474720727981ed41494775f42ad"
+branch = "0d622ae0dd63eeec0130f6cccc0ccb9744586667"
+commit = "0d622ae0dd63eeec0130f6cccc0ccb9744586667"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
   "scripts/ui/environment.ts.template",
+  "src/app/app.component.ts",
   "src/app/helpers/copyright-text.helper.spec.ts",
   "src/app/helpers/copyright-text.helper.ts",
   "src/app/helptext/about.ts",
@@ -303,6 +304,17 @@ modified_paths = [
   "src/app/services/navigation/navigation.service.ts",
   "src/app/services/sentry.service.ts",
   "src/app/store/eula/eula.effects.ts",
+  "src/assets/icons/custom/truenas-logo-ce-color.svg",
+  "src/assets/icons/custom/truenas-logo-ce.svg",
+  "src/assets/icons/custom/truenas-logo-color.svg",
+  "src/assets/icons/custom/truenas-logo-enterprise-color.svg",
+  "src/assets/icons/custom/truenas-logo-enterprise.svg",
+  "src/assets/icons/custom/truenas-logo-mark-color.svg",
+  "src/assets/icons/custom/truenas-logo-mark.svg",
+  "src/assets/icons/custom/truenas-logo-type-color.svg",
+  "src/assets/icons/custom/truenas-logo-type.svg",
+  "src/assets/icons/custom/truenas-logo.svg",
+  "src/assets/styles/mixins/loader.scss",
   "src/assets/images/genasis-planet-genesis.png",
   "src/assets/images/supporter-badge-genesis.svg",
   "src/environments/environment.interface.ts",
