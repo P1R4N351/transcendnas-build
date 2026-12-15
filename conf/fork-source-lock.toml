@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "877cf0369563f6e22d7c97cc3ba3af9e925756a4"
-commit = "877cf0369563f6e22d7c97cc3ba3af9e925756a4"
+branch = "2dc16953f963ec88df4c3043d963dc949be07962"
+commit = "2dc16953f963ec88df4c3043d963dc949be07962"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -69,6 +69,7 @@ modified_paths = [
   "src/middlewared/middlewared/api/v25_04_2/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_2/pool_snapshottask.py",
   "src/middlewared/middlewared/api/v25_04_2/reporting.py",
+  "src/middlewared/middlewared/api/v25_04_2/webui_main_dashboard.py",
   "src/middlewared/middlewared/apps/websocket_app.py",
   "src/middlewared/middlewared/etc_files/docker/daemon.json.py",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
@@ -182,6 +183,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/usage_/firstboot.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
   "src/middlewared/middlewared/plugins/vm/info.py",
+  "src/middlewared/middlewared/plugins/webui/main_dashboard.py",
   "src/middlewared/middlewared/plugins/zfs_/pool.py",
   "src/middlewared/middlewared/pytest/unit/alert/source/test_jbof.py",
   "src/middlewared/middlewared/pytest/unit/api/base/server/test_error_traceback_redaction.py",
@@ -210,6 +212,7 @@ modified_paths = [
   "tests/unit/test_memory_ecc_health.py",
   "tests/unit/test_passdb.py",
   "tests/unit/test_utmp.py",
+  "tests/unit/test_webui_dashboard_supporter.py",
   "tests/unit/test_wtmpdb_y2038.py",
 ]
 
