@@ -213,7 +213,41 @@ def andjoin(array, singular, plural):
     return ", ".join(array[:-1]) + f" and {array[-1]} {plural}"
 
 
+def external_kmip_keys(root):
+    """Find secrets whose only recorded copy lives in unsupported external KMIP."""
+    path = Path(database_path(root))
+    if not path.is_file():
+        return []
+
+    checks = (
+        ("storage_encrypteddataset", "kmip_uid", "encryption_key", "encrypted datasets"),
+        ("storage_disk", "disk_kmip_uid", "disk_passwd", "self-encrypting disks"),
+        ("system_advanced", "adv_kmip_uid", "adv_sed_passwd", "global SED password"),
+    )
+    found = []
+    with contextlib.closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)) as conn:
+        for table, uid, secret, label in checks:
+            columns = {row[1] for row in conn.execute(f'PRAGMA table_info("{table}")')}
+            if not columns:
+                continue
+            if not {uid, secret} <= columns:
+                raise ValueError(f"Cannot check external KMIP state in {table}")
+            if conn.execute(
+                f'SELECT 1 FROM "{table}" WHERE "{uid}" IS NOT NULL AND "{uid}" != ? '
+                f'AND ("{secret}" IS NULL OR "{secret}" = ?) LIMIT 1', ("", ""),
+            ).fetchone():
+                found.append(label)
+    return found
+
+
 def precheck(old_root):
+    if old_root is not None and (external_keys := external_kmip_keys(old_root)):
+        return True, (
+            "This installation has keys stored only in an external KMIP service for "
+            + ", ".join(external_keys)
+            + ". Export or migrate those keys before upgrading; this image cannot retrieve them."
+        )
+
     if old_root is not None and (legacy_vms := legacy_ovmf_vms(old_root)):
         return True, (
             "UEFI VMs still use 2 MB OVMF firmware: " + ", ".join(legacy_vms) + ". "
@@ -360,6 +394,13 @@ def main():
         write_error(
             "UEFI VMs still use 2 MB OVMF firmware: " + ", ".join(legacy_vms) + ". "
             "Convert each VM's firmware and saved variables to 4 MB before upgrading.",
+            raise_=True,
+        )
+
+    if old_root is not None and not input.get("precheck") and (external_keys := external_kmip_keys(old_root)):
+        write_error(
+            "Cannot upgrade while keys are stored only in external KMIP for "
+            + ", ".join(external_keys) + ". Export or migrate them first.",
             raise_=True,
         )
 
