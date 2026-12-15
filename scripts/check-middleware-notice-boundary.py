@@ -37,7 +37,7 @@ def main():
     if not (middleware_root / '__init__.py').is_file() or not files_root.is_dir():
         parser.error(f'middleware package or installed files are missing: {args.source}')
 
-    marked = sorted(
+    marked = sorted({
         path.relative_to(args.source).as_posix()
         for path in chain(
             packaged_python(middleware_root),
@@ -48,7 +48,7 @@ def main():
             (package_root / 'setup.py', middleware_root / 'alembic.ini'),
         )
         if path.is_file() and any(marker in path.read_text(errors='replace') for marker in MARKERS)
-    )
+    })
     if marked:
         print(f'{len(marked)} installed source files retain separate Enterprise notices:')
         for path in marked:
