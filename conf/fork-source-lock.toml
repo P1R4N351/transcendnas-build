@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "a98e5f609734e3b0780f635f2321e22f8407a4c4"
-commit = "a98e5f609734e3b0780f635f2321e22f8407a4c4"
+branch = "2e8ac3d00b02c5fb8426655a31c8fe1354ac6d98"
+commit = "2e8ac3d00b02c5fb8426655a31c8fe1354ac6d98"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -20,6 +20,7 @@ modified_paths = [
   "src/freenas/usr/lib/netdata/python.d/cputemp.chart.py",
   "src/freenas/usr/lib/netdata/python.d/smart_log.chart.py",
   "src/freenas/usr/lib/netdata/python.d/third_party/lm_sensors.py",
+  "src/freenas/usr/local/bin/truenas-grub.py",
   "src/freenas/usr/local/sbin/firmware_update.py",
   "src/freenas/usr/local/share/truenas/eula.html",
   "src/middlewared/debian/control",
@@ -598,8 +599,8 @@ modified_paths = ["debian/control", "debian/not-installed", "debian/rules"]
 
 [truenas_installer]
 repo = "https://github.com/pi0n00r/truenas-installer"
-branch = "502616cfe9273f0d7c0832c0992fb5a6895345c6"
-commit = "502616cfe9273f0d7c0832c0992fb5a6895345c6"
+branch = "11813b733c64b2c371801a7a84e2d56f02ccab56"
+commit = "11813b733c64b2c371801a7a84e2d56f02ccab56"
 baseline_commit = "390ee5aa69096cd35cbb11420dbc7b448595ca03"
 modified_paths = [
   "LICENSES/AGPL-3.0.txt",
