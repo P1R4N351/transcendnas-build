@@ -608,7 +608,7 @@ sources:
   branch: bbf25266bf6ab5009b072444ebd18effeb49151a
 - name: truenas_installer
   repo: https://github.com/pi0n00r/truenas-installer
-  branch: 11813b733c64b2c371801a7a84e2d56f02ccab56
+  branch: 3cd601fb3d77d51e80f4dc8f7ca3e07d2b393a1b
 - name: ipmctl
   repo: https://github.com/kilobyte/ipmctl
   branch: 7f59ecdc77d358c675b01b832fed46870359e123
@@ -724,7 +724,7 @@ sources:
   branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: e4e5d5496bdfb3a48fd4ed46781e75e67a7c1de9
+  branch: 0a4df5b2920b3bdf0da83fd9dbb0e6dc97bc67c4
   subdir: debian
   subpackages:
     - name: middlewared

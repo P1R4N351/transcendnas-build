@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "e4e5d5496bdfb3a48fd4ed46781e75e67a7c1de9"
-commit = "e4e5d5496bdfb3a48fd4ed46781e75e67a7c1de9"
+branch = "0a4df5b2920b3bdf0da83fd9dbb0e6dc97bc67c4"
+commit = "0a4df5b2920b3bdf0da83fd9dbb0e6dc97bc67c4"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -193,6 +193,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/rdma/rdma.py",
   "src/middlewared/middlewared/plugins/replication.py",
   "src/middlewared/middlewared/plugins/rsync.py",
+  "src/middlewared/middlewared/plugins/rsync_/nextcloud_acl.py",
   "src/middlewared/middlewared/plugins/rsync_/utils.py",
   "src/middlewared/middlewared/plugins/security/info.py",
   "src/middlewared/middlewared/plugins/security/update.py",
@@ -262,6 +263,7 @@ modified_paths = [
   "tests/api2/test_fibre_channel.py",
   "tests/api2/test_nvmet_tcp.py",
   "tests/api2/test_smb_veeam_repo.py",
+  "tests/unit/plugins/test_rsync_nextcloud_acl.py",
   "tests/unit/test_docker_backup_to_pool.py",
   "tests/unit/test_memory_ecc_health.py",
   "tests/unit/test_nvmet_single_controller.py",
@@ -599,8 +601,8 @@ modified_paths = ["debian/control", "debian/not-installed", "debian/rules"]
 
 [truenas_installer]
 repo = "https://github.com/pi0n00r/truenas-installer"
-branch = "11813b733c64b2c371801a7a84e2d56f02ccab56"
-commit = "11813b733c64b2c371801a7a84e2d56f02ccab56"
+branch = "3cd601fb3d77d51e80f4dc8f7ca3e07d2b393a1b"
+commit = "3cd601fb3d77d51e80f4dc8f7ca3e07d2b393a1b"
 baseline_commit = "390ee5aa69096cd35cbb11420dbc7b448595ca03"
 modified_paths = [
   "LICENSES/AGPL-3.0.txt",
