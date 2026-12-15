@@ -1,4 +1,5 @@
 # AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 # AI-NOTICE:License=GPL-3.0-only
 # AI-NOTICE:Project=truenas-scale-build
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
@@ -608,7 +609,7 @@ sources:
   branch: bbf25266bf6ab5009b072444ebd18effeb49151a
 - name: truenas_installer
   repo: https://github.com/pi0n00r/truenas-installer
-  branch: 3cd601fb3d77d51e80f4dc8f7ca3e07d2b393a1b
+  branch: dc9844034cc2b0335e1adb6e2571becb78b16b28
 - name: ipmctl
   repo: https://github.com/kilobyte/ipmctl
   branch: 7f59ecdc77d358c675b01b832fed46870359e123
@@ -672,7 +673,7 @@ sources:
     - "yarn install --frozen-lockfile --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: d42af75563227d7242f88f7849e7e7f75ccfbde7
+  branch: 9ff92ed50123473fbba6b748f3224cfd0d9df7dc
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil
@@ -724,7 +725,7 @@ sources:
   branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: 0a4df5b2920b3bdf0da83fd9dbb0e6dc97bc67c4
+  branch: 25a2f2c9bfeb4f4a1e09f780dfc89076c57ffb7d
   subdir: debian
   subpackages:
     - name: middlewared
