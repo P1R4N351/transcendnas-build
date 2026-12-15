@@ -6,8 +6,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "25a2f2c9bfeb4f4a1e09f780dfc89076c57ffb7d"
-commit = "25a2f2c9bfeb4f4a1e09f780dfc89076c57ffb7d"
+branch = "900da28fcfcc0503f5f005b084e938c6cf156513"
+commit = "900da28fcfcc0503f5f005b084e938c6cf156513"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -272,7 +272,7 @@ modified_paths = [
   "tests/unit/test_smb_service.py",
   "tests/unit/test_utmp.py",
   "tests/unit/test_webui_dashboard_supporter.py",
-  "tests/unit/test_wtmpdb_y2038.py",
+  "tests/unit/test_wtmpdb_y2038.py"
 ]
 
 [truenas_webui]
