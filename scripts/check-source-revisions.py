@@ -36,6 +36,25 @@ RETIRED_FOR_TRIXIE = {
     'https://github.com/truenas/python',
     'https://github.com/truenas/util-linux',
 }
+APPROVED_UPSTREAM_OVERRIDES = {
+    'zettarepl': 'bbf25266bf6ab5009b072444ebd18effeb49151a',
+    'scst': 'e1c9bf8ed812b5b660ca1e59d842562e65553eac',
+    'sedutil': '43951ce6d052af753a8cd5baa2c323acd20b584f',
+    'ixdiagnose': 'e6b3b356d037eace6295147caa449a4557e16265',
+    'ixhardware': '11ff3d8772615e02549fe32d5f375b02960a38d0',
+    'py_fenced': 'e3aa3743c40e345598459f5b0dd3c854214cc4e0',
+    'py_nvme': '7cbf629fd078a930633176d408de36e4dd8afc59',
+    'truenas_api_client': '53663ff1f1076a6789e1e2e7c48f2a5212d88d6c',
+    'truenas_verify': '14f4a451a9c96a1e4fc50036c61ee221530df97b',
+    'midcli': '94cb9fe342fc4ef0af03e15c4e9438ad18fb673a',
+    'rclone': '944689e94ed6fd701dd3a7d003b5aae7853169fa',
+    'restic': 'bf7f84a520fbe6b7474b3e4d42d3d79490409fb8',
+    'smartmontools': 'f884dc995f00b95b7b5813ce767c60712df45438',
+    'truenas_audit_rules': '6953e8ac7b65bd6e6ba76909b6c2bce9be7670ee',
+    'nfs_utils': '93db8176e5c9ec6f4e5f39f1c2d45447e4a16321',
+}
+
+
 ADDED_FOR_TRIXIE = {
     'truenas-openssl-provider-fips': 'https://github.com/truenas/openssl-fips',
     'truenas_pylibvirt': 'https://github.com/truenas/truenas_pylibvirt',
@@ -114,7 +133,12 @@ def source_revisions() -> list[tuple[str, Path, str, str]]:
         elif prefix is not None:
             if url(repo) != url(upstream):
                 raise SystemExit(f'{name}: source URL differs from shipped release')
-            revision = prefix
+            revision = APPROVED_UPSTREAM_OVERRIDES.get(name, prefix)
+            if name in APPROVED_UPSTREAM_OVERRIDES:
+                if branch != revision:
+                    raise SystemExit(f'{name}: manifest differs from approved 26.2 source revision')
+            elif not branch.startswith(prefix):
+                raise SystemExit(f'{name}: unapproved source revision beyond shipped release')
         source = ROOT / 'sources' / name
         if not source.is_dir():
             raise SystemExit(f'{name}: missing source checkout; run make checkout')

@@ -598,6 +598,7 @@ sources:
   repo: https://github.com/truenas/py-libzfs
   # Retain the 25.10.8 source while building against the OpenZFS 2.4.5 ABI.
   branch: 9882ea5d43407b3be71621a2988e7cdaaf87aa09
+  deps_path: debian
   predepscmd:
     - "sed -i -e 's/libnvpair3,/openzfs-libnvpair3,/' -e 's/libuutil3,/openzfs-libuutil3,/' -e 's/libzfs6,/openzfs-libzfs7,/' -e 's/libzfs6-devel,/openzfs-libzfs-dev,/' debian/control"
   explicit_deps:
@@ -667,7 +668,8 @@ sources:
   prebuildcmd:
     - "sh -ex debian/fetch_node.sh"
     - "corepack enable"
-    - "yarn install --immutable --network-timeout 100000"
+    - "corepack prepare yarn@1.22.22 --activate"
+    - "yarn install --frozen-lockfile --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
   branch: 47f6418c282ec30c1f68f1973c730061990e4aac

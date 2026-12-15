@@ -15,7 +15,9 @@ class TestVendorAptOverride(unittest.TestCase):
         manifest_module.get_apt_repos.cache_clear()
 
     def test_disposable_build_uses_mirror_but_installed_sources_do_not(self):
-        with patch.object(manifest_module, 'GENASIS_VENDOR_APT_BASE', 'http://127.0.0.1:8765/'):
+        with patch.object(manifest_module, 'APT_BASE_CUSTOM', None), patch.object(
+            manifest_module, 'GENASIS_VENDOR_APT_BASE', 'http://127.0.0.1:8765/'
+        ):
             build = manifest_module.get_apt_repos(check_custom=True)
             installed = manifest_module.get_apt_repos(check_custom=False)
         self.assertEqual(build['url'], installed['url'])

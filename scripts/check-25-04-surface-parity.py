@@ -46,11 +46,14 @@ def git(repo: Path, *args: str) -> str:
 def enterprise_marked_paths(repo: Path, revision: str) -> set[str]:
     # The baseline contains separately licensed source. Preserve the open
     # 25.04 contract without requiring those files in a redistributable build.
-    result = git(
-        repo, 'grep', '-Il', '-e', 'LICENSE.IX', '-e', 'Enterprise License Agreement',
-        revision, '--', 'src/middlewared/middlewared',
+    result = subprocess.run(
+        ['git', '-C', str(repo), 'grep', '-Il', '-e', 'LICENSE.IX', '-e',
+         'Enterprise License Agreement', revision, '--', 'src/middlewared/middlewared'],
+        capture_output=True, text=True,
     )
-    return {line.split(':', 1)[1] for line in result.splitlines()}
+    if result.returncode not in (0, 1):
+        raise subprocess.CalledProcessError(result.returncode, result.args, result.stdout, result.stderr)
+    return {line.split(':', 1)[1] for line in result.stdout.splitlines()}
 
 
 def allowed_baseline_modules(modules: set[str], version: str, excluded: set[str]) -> set[str]:

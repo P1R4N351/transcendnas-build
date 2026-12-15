@@ -6,6 +6,7 @@
 import argparse
 import coloredlogs
 import logging
+import os
 import sys
 
 from .branch_out import branch_out_repos, validate_branch_out_config
@@ -13,7 +14,7 @@ from .checkout import checkout_sources
 from .clean import complete_cleanup
 from .config import BRANCH_OVERRIDES
 from .upstream_package_updates import check_upstream_package_updates
-from .epoch import check_epoch
+from .epoch import check_epoch, CLEANUP_REQUIRED_PATH
 from .exceptions import CallError
 from .iso import build_iso
 from .package import build_packages
@@ -21,6 +22,7 @@ from .preflight import preflight_check
 from .update_image import build_update_image
 from .utils.cpu_profile import require_compatible_build_cpu
 from .utils.logger import ConsoleFilter, LogHandler
+from .utils.paths import LOG_DIR, SOURCES_DIR, TMP_DIR
 from .utils.manifest import get_manifest
 from .validate import validate
 
@@ -103,6 +105,10 @@ def main():
         build_iso()
     elif args.action == 'clean':
         complete_cleanup()
+        if any(os.path.lexists(path) for path in (LOG_DIR, SOURCES_DIR, TMP_DIR)):
+            raise CallError('Build cleanup incomplete; retained safety marker')
+        if os.path.exists(CLEANUP_REQUIRED_PATH):
+            os.unlink(CLEANUP_REQUIRED_PATH)
     elif args.action == 'validate':
         validate(args.system_state, args.manifest, args.datasets)
     elif args.action == 'branchout':

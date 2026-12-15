@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "c7317075614c13170c189eeeab9f48e4a841a7d4"
-commit = "c7317075614c13170c189eeeab9f48e4a841a7d4"
+branch = "9fad3a0601a518064e49e2b36000e88fabbf4b97"
+commit = "9fad3a0601a518064e49e2b36000e88fabbf4b97"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -89,6 +89,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
   "src/middlewared/middlewared/plugins/alert.py",
   "src/middlewared/middlewared/plugins/apps/ix_apps/query.py",
+  "src/middlewared/middlewared/plugins/apps/upgrade.py",
   "src/middlewared/middlewared/plugins/apps/schema_normalization.py",
   "src/middlewared/middlewared/plugins/audit/backend.py",
   "src/middlewared/middlewared/plugins/catalog/update.py",
@@ -103,6 +104,7 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/docker/migrate.py",
   "src/middlewared/middlewared/plugins/docker/state_utils.py",
   "src/middlewared/middlewared/plugins/docker/update.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/docker/test_migration.py",
   "src/middlewared/middlewared/plugins/enclosure2.py",
   "src/middlewared/middlewared/plugins/enclosure_/enclosure2.py",
   "src/middlewared/middlewared/plugins/enclosure_/enclosure_class.py",

@@ -40,6 +40,7 @@ def main():
         path.relative_to(args.source).as_posix()
         for path in chain(
             packaged_python(middleware_root),
+            (entry for entry in (middleware_root / 'etc_files').rglob('*') if entry.is_file()),
             (entry for entry in files_root.rglob('*') if entry.is_file()),
         )
         if any(marker in path.read_text(errors='replace') for marker in MARKERS)
