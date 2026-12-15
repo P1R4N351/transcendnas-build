@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "7a57a805ae7fe62558ce32186d7dde2ee3e3e3f2"
-commit = "7a57a805ae7fe62558ce32186d7dde2ee3e3e3f2"
+branch = "5c708e9bb9e041d2127cb843b21f4c41cc0229f4"
+commit = "5c708e9bb9e041d2127cb843b21f4c41cc0229f4"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -239,6 +239,7 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/test_mail_envelope.py",
   "src/middlewared/middlewared/pytest/unit/plugins/test_vm.py",
   "src/middlewared/middlewared/pytest/unit/plugins/update/test_download_integrity.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/update/test_train_names.py",
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
   "src/middlewared/middlewared/pytest/unit/utils/test_genasis_supporter.py",
   "src/middlewared/middlewared/role.py",
