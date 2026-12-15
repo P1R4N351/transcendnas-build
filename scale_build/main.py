@@ -104,6 +104,9 @@ def main():
         check_epoch()
         build_iso()
     elif args.action == 'clean':
+        # Keep the marker if mount teardown or directory removal fails.
+        with open(CLEANUP_REQUIRED_PATH, 'w') as marker:
+            marker.write('explicit-clean')
         complete_cleanup()
         if any(os.path.lexists(path) for path in (LOG_DIR, SOURCES_DIR, TMP_DIR)):
             raise CallError('Build cleanup incomplete; retained safety marker')

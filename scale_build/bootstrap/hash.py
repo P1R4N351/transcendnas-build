@@ -47,7 +47,12 @@ def get_reference_files_hash():
 
 
 def get_repo_hash(repo_url: str, distribution: str) -> str:
-    resp = requests.get(urllib.parse.urljoin(repo_url, os.path.join('dists', distribution, 'Release')), timeout=60)
+    release_url = urllib.parse.urljoin(repo_url, os.path.join('dists', distribution, 'Release'))
+    resp = requests.get(release_url, timeout=60)
+    if resp.status_code == 404:
+        # Signed mirror archives may carry InRelease without a separate Release.
+        resp = requests.get(urllib.parse.urljoin(repo_url, os.path.join('dists', distribution, 'InRelease')),
+                            timeout=60)
     resp.raise_for_status()
     return hashlib.sha256(resp.content + repo_url.encode()).hexdigest()
 

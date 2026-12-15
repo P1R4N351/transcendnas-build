@@ -6,6 +6,8 @@
 import ast
 import contextlib
 import os
+import re
+from types import SimpleNamespace
 from pathlib import Path
 import shutil
 import tempfile
@@ -18,6 +20,28 @@ NODE = next(node for node in ast.parse(SOURCE.read_text()).body
 
 
 class EfiRestoreTests(unittest.TestCase):
+    def test_optional_partition_lookup_skips_only_absent_partition(self):
+        source = ast.parse(SOURCE.read_text())
+        node = next(item for item in source.body if isinstance(item, ast.FunctionDef)
+                    and item.name == 'get_optional_partition_guid')
+        table = 'Number  Start (sector)    End (sector)  Size       Code  Name\n'
+        calls = []
+        def run_command(command):
+            calls.append(command)
+            if command[1] == '-p':
+                return SimpleNamespace(stdout=table)
+            raise AssertionError('missing partition must not be queried')
+        namespace = dict(re=re, run_command=run_command, get_partition_guid=lambda *_: 'ESP')
+        exec(compile(ast.Module(body=[node], type_ignores=[]), str(SOURCE), 'exec'), namespace)
+        self.assertIsNone(namespace['get_optional_partition_guid']('sda', 2))
+        self.assertEqual(calls, [['sgdisk', '-p', '/dev/sda']])
+
+        def broken_command(_command):
+            raise RuntimeError('GPT read failed')
+        namespace['run_command'] = broken_command
+        with self.assertRaisesRegex(RuntimeError, 'GPT read failed'):
+            namespace['get_optional_partition_guid']('sda', 2)
+
     def test_second_disk_failure_restores_both_disks_and_shared_modules(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / 'root'

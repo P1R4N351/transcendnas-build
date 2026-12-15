@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "5c708e9bb9e041d2127cb843b21f4c41cc0229f4"
-commit = "5c708e9bb9e041d2127cb843b21f4c41cc0229f4"
+branch = "e8206772270b89cc2b8c317d2c658a205ea32668"
+commit = "e8206772270b89cc2b8c317d2c658a205ea32668"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
@@ -270,8 +270,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "47f6418c282ec30c1f68f1973c730061990e4aac"
-commit = "47f6418c282ec30c1f68f1973c730061990e4aac"
+branch = "11ec5c52718f5559efe96ffa7bd337664897e1de"
+commit = "11ec5c52718f5559efe96ffa7bd337664897e1de"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",

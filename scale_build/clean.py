@@ -8,6 +8,7 @@ import os
 import shutil
 
 from .utils.paths import HASH_DIR, LOG_DIR, PKG_DIR, SOURCES_DIR, TMP_DIR
+from .utils.run import run
 
 
 logger = logging.getLogger(__name__)
@@ -31,7 +32,16 @@ def clean_packages():
         os.makedirs(path, exist_ok=True)
 
 
+def unmount_build_mounts():
+    root = os.path.abspath(TMP_DIR)
+    output = run(['findmnt', '-rn', '-o', 'TARGET'], log=False).stdout
+    for target in sorted(set(output.splitlines()), key=len, reverse=True):
+        if target == root or target.startswith(root + os.sep):
+            run(['umount', '-f', target], log=False)
+
+
 def complete_cleanup():
+    unmount_build_mounts()
     for path in (LOG_DIR, SOURCES_DIR, TMP_DIR):
         try:
             shutil.rmtree(path)
@@ -40,18 +50,4 @@ def complete_cleanup():
             # ignored so a comment can be made and you are
             # able to gather context
             continue
-        except OSError:
-            # we use a bunch of overlayfs mounts (using tmpfs) for
-            # each package that we build. if the build is interrupted
-            # for whatever reason (someone kills job in jenkins) then
-            # OSError can be raised with errno 66 (directory not empty)
-            # for example because the `TMP_DIR` can have a sub-directory
-            # that points back to an overlayfs mountpoint that has not
-            # been umounted (because build process was interrupted)
-            # In this case, we can safely ignore the errors and move on
-            # because the next time our build process is kicked off, each
-            # package will call `delete_overlayfs()` which will clean this
-            # up for us
-            continue
-
     logger.debug('Removed %s, %s, and %s directories', LOG_DIR, SOURCES_DIR, TMP_DIR)

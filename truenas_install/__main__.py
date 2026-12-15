@@ -91,6 +91,17 @@ def get_partition_guid(disk, partition):
     ))["Partition GUID code"].split()[0]
 
 
+def get_optional_partition_guid(disk, partition):
+    # A missing partition is valid on older boot layouts. A failed GPT read is
+    # not: propagate that error so an earlier updated ESP can be restored.
+    output = run_command(['sgdisk', '-p', f'/dev/{disk}']).stdout
+    if not re.search(r'\bNumber\s+Start\s+\(sector\)', output):
+        raise ValueError(f'Could not read the partition table for {disk!r}')
+    if not any(re.match(rf'^\s*{partition}\s+\d+\s+\d+\s+', line) for line in output.splitlines()):
+        return None
+    return get_partition_guid(disk, partition)
+
+
 def dict_factory(cursor, row):
     d = {}
     for idx, col in enumerate(cursor.description):
@@ -766,9 +777,7 @@ def main():
                                 ])
                             else:
                                 # Upgrades may use either the SCALE or migrated CORE layout.
-                                partition_1_guid = None
-                                with contextlib.suppress(Exception):
-                                    partition_1_guid = get_partition_guid(disk, 1)
+                                partition_1_guid = get_optional_partition_guid(disk, 1)
                                 if partition_1_guid == BIOS_BOOT_PARTITION_GUID:
                                     run_command([
                                         "chroot", root, "grub-install", "--target=i386-pc", f"/dev/{disk}"
@@ -778,9 +787,8 @@ def main():
                                 if partition_1_guid == EFI_SYSTEM_PARTITION_GUID:
                                     efi_partition_number = 1
                                 else:
-                                    with contextlib.suppress(Exception):
-                                        if get_partition_guid(disk, 2) == EFI_SYSTEM_PARTITION_GUID:
-                                            efi_partition_number = 2
+                                    if get_optional_partition_guid(disk, 2) == EFI_SYSTEM_PARTITION_GUID:
+                                        efi_partition_number = 2
 
                             if efi_partition_number is None or get_partition_guid(disk, efi_partition_number) != EFI_SYSTEM_PARTITION_GUID:
                                 continue
