@@ -672,7 +672,7 @@ sources:
     - "yarn install --frozen-lockfile --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: 782f2c1ca7d78407c1d018cdf2e1ae91dc46cdee
+  branch: 8692b8efb3f08c436ffdf5195d8f098564726d2c
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil
@@ -724,7 +724,7 @@ sources:
   branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: e8206772270b89cc2b8c317d2c658a205ea32668
+  branch: 46d43c72b9ad836f15dd7939ccf16b2cb405034f
   subdir: debian
   subpackages:
     - name: middlewared
