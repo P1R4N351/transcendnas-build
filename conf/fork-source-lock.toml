@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "84098c09ab493e67ee128f269b51b028fb491962"
-commit = "84098c09ab493e67ee128f269b51b028fb491962"
+branch = "4b6c856e207674dcb8fa477c018f84a9ce087079"
+commit = "4b6c856e207674dcb8fa477c018f84a9ce087079"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/plugins/apps_images/images.py",
@@ -224,8 +224,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "6512ab07198181844579c49582afac5d0f5d54df"
-commit = "6512ab07198181844579c49582afac5d0f5d54df"
+branch = "769bed2bfefc53a901d454417ba76c33aff139f4"
+commit = "769bed2bfefc53a901d454417ba76c33aff139f4"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/pages/system/general-settings/email/email-form/email-form.component.ts",
@@ -335,6 +335,7 @@ modified_paths = [
   "src/assets/icons/custom/truenas-logo.svg",
   "src/assets/images/genasis-planet-genesis.png",
   "src/assets/images/supporter-badge-genesis.svg",
+  "src/assets/i18n/fr.json",
   "src/assets/styles/mixins/loader.scss",
   "src/environments/environment.interface.ts",
   "src/environments/environment.prod.ts"
