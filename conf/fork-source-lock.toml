@@ -6,10 +6,11 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "900da28fcfcc0503f5f005b084e938c6cf156513"
-commit = "900da28fcfcc0503f5f005b084e938c6cf156513"
+branch = "8185262147dd3fa7d3b847709fb244e05d4d1014"
+commit = "8185262147dd3fa7d3b847709fb244e05d4d1014"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
+  "src/middlewared/middlewared/plugins/apps_images/images.py",
   "debian/debian/control",
   "debian/debian/postinst",
   "debian/debian/preinst",
@@ -277,10 +278,13 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "9ff92ed50123473fbba6b748f3224cfd0d9df7dc"
-commit = "9ff92ed50123473fbba6b748f3224cfd0d9df7dc"
+branch = "15c0df40ab561c62f82011b3b85adbe5719b6bac"
+commit = "15c0df40ab561c62f82011b3b85adbe5719b6bac"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
+  "src/app/pages/system/general-settings/email/email-form/email-form.component.ts",
+  "src/app/pages/system/general-settings/email/email-form/email-form.component.spec.ts",
+  "src/app/constants/genasis-edition.ts",
   "debian/control",
   "scripts/ui/environment.ts.template",
   "src/app/app.component.ts",
