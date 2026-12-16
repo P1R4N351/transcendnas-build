@@ -6,8 +6,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "44886bd6167fe4aa65e5b9fed1250a62ca24b935"
-commit = "44886bd6167fe4aa65e5b9fed1250a62ca24b935"
+branch = "9a34dc6dc21472711729072e8888a79fb2258a93"
+commit = "9a34dc6dc21472711729072e8888a79fb2258a93"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/plugins/apps_images/images.py",
@@ -278,8 +278,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "05550c22801e4e589558bd0cdd300a4163a293d7"
-commit = "05550c22801e4e589558bd0cdd300a4163a293d7"
+branch = "bf5258d464c8d5ed34ff41911104098907e007c0"
+commit = "bf5258d464c8d5ed34ff41911104098907e007c0"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/pages/system/general-settings/email/email-form/email-form.component.ts",
