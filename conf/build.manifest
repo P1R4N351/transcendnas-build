@@ -673,7 +673,7 @@ sources:
     - "yarn install --frozen-lockfile --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: 8b475ba696c2488f3b45f93bc4f425e167205bfb
+  branch: 83d7c568384212971cf78cc04406796263d250dc
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil
