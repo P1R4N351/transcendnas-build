@@ -6,8 +6,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "9a34dc6dc21472711729072e8888a79fb2258a93"
-commit = "9a34dc6dc21472711729072e8888a79fb2258a93"
+branch = "b6278bb3f2da48c51bd6314393643fc42ace4ab1"
+commit = "b6278bb3f2da48c51bd6314393643fc42ace4ab1"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/plugins/apps_images/images.py",
