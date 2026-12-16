@@ -589,6 +589,9 @@ modified_paths = [
   "src/assets/styles/mixins/loader.scss",
   "src/environments/environment.interface.ts",
   "src/environments/environment.prod.ts",
+  "src/app/modules/forms/validation-error-communication.service.spec.ts",
+  "src/app/pages/sharing/components/shares-dashboard/service-extra-actions/service-extra-actions.component.html",
+  "src/app/pages/sharing/components/shares-dashboard/service-extra-actions/service-extra-actions.component.ts",
 ]
 
 [truenas_pyos]
