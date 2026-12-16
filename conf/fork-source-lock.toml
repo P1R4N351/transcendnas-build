@@ -6,8 +6,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "20c1c63b296fce721f0bb61f2720ad843b8a79d6"
-commit = "20c1c63b296fce721f0bb61f2720ad843b8a79d6"
+branch = "2453169336d93b807da2cd5caedd64b7ebc330e5"
+commit = "2453169336d93b807da2cd5caedd64b7ebc330e5"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/plugins/apps_images/images.py",
@@ -278,8 +278,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "deb1c1a8a8ab6bff171eb0470de91feb10a09bc1"
-commit = "deb1c1a8a8ab6bff171eb0470de91feb10a09bc1"
+branch = "8b475ba696c2488f3b45f93bc4f425e167205bfb"
+commit = "8b475ba696c2488f3b45f93bc4f425e167205bfb"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/pages/system/general-settings/email/email-form/email-form.component.ts",
@@ -550,7 +550,11 @@ modified_paths = [
   "src/app/pages/system/general-settings/localization/localization-form/localization-form.component.html",
   "src/app/pages/system/general-settings/localization/localization-form/localization-form.component.ts",
   "src/app/pages/system/general-settings/support/eula/eula.component.html",
+  "src/app/pages/system/general-settings/support/set-production-status-dialog/set-production-status-dialog.component.html",
+  "src/app/pages/system/general-settings/support/set-production-status-dialog/set-production-status-dialog.component.spec.ts",
+  "src/app/pages/system/general-settings/support/set-production-status-dialog/set-production-status-dialog.component.ts",
   "src/app/pages/system/general-settings/support/support-card/support-card.component.html",
+  "src/app/pages/system/general-settings/support/support-card/support-card.component.spec.ts",
   "src/app/pages/system/general-settings/support/support-card/support-card.component.ts",
   "src/app/pages/system/general-settings/support/supporter-receipt/supporter-receipt.component.html",
   "src/app/pages/system/general-settings/support/supporter-receipt/supporter-receipt.component.ts",
