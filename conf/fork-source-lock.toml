@@ -278,8 +278,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "24b7595c5e8baeb78167beb970aa9780d97913e3"
-commit = "24b7595c5e8baeb78167beb970aa9780d97913e3"
+branch = "deb1c1a8a8ab6bff171eb0470de91feb10a09bc1"
+commit = "deb1c1a8a8ab6bff171eb0470de91feb10a09bc1"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/pages/system/general-settings/email/email-form/email-form.component.ts",
