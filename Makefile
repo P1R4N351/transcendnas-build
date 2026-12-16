@@ -7,7 +7,7 @@
 # Makefile for building: TrueNAS SCALE
 #############################################################################
 PYTHON?=/usr/bin/python3
-export TRUENAS_VERSION ?= 26.2.0-GoldenGate.2
+export TRUENAS_VERSION ?= 26.2.0-GoldenGate
 export TRUENAS_VENDOR ?= geNASis
 COMMIT_HASH=$(shell git rev-parse --short HEAD)
 PACKAGES?=""
