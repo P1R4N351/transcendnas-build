@@ -660,7 +660,7 @@ sources:
     - "yarn install --immutable --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: 0ed49ac8bf9def4bf05d70e86bee6acb792bd610
+  branch: 6fd91fdf970ebe34df324856b66813a4a71f8584
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil
@@ -710,7 +710,7 @@ sources:
   branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: 4496a3c76a6a3092b2d2478097139ae1572dfd66
+  branch: 84098c09ab493e67ee128f269b51b028fb491962
   subdir: debian
   subpackages:
     - name: middlewared

@@ -5,10 +5,14 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "4496a3c76a6a3092b2d2478097139ae1572dfd66"
-commit = "4496a3c76a6a3092b2d2478097139ae1572dfd66"
+branch = "84098c09ab493e67ee128f269b51b028fb491962"
+commit = "84098c09ab493e67ee128f269b51b028fb491962"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
+  "src/middlewared/middlewared/plugins/apps_images/images.py",
+  "src/freenas/usr/lib/netdata/python.d/third_party/lm_sensors.py",
+  "src/freenas/usr/lib/netdata/python.d/cputemp.chart.py",
+  "src/freenas/debian/control",
   "debian/debian/control",
   "debian/debian/postinst",
   "debian/debian/preinst",
@@ -220,10 +224,13 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "0ed49ac8bf9def4bf05d70e86bee6acb792bd610"
-commit = "0ed49ac8bf9def4bf05d70e86bee6acb792bd610"
+branch = "6fd91fdf970ebe34df324856b66813a4a71f8584"
+commit = "6fd91fdf970ebe34df324856b66813a4a71f8584"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
+  "src/app/pages/system/general-settings/email/email-form/email-form.component.ts",
+  "src/app/pages/system/general-settings/email/email-form/email-form.component.spec.ts",
+  "src/app/constants/genasis-edition.ts",
   "debian/control",
   "scripts/ui/environment.ts.template",
   "src/app/app.component.ts",
