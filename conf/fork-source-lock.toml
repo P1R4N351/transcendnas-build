@@ -6,8 +6,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "8185262147dd3fa7d3b847709fb244e05d4d1014"
-commit = "8185262147dd3fa7d3b847709fb244e05d4d1014"
+branch = "65494cda2a143a9132de3aa71db32dc3ecfe7b5b"
+commit = "65494cda2a143a9132de3aa71db32dc3ecfe7b5b"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/plugins/apps_images/images.py",
@@ -278,8 +278,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "15c0df40ab561c62f82011b3b85adbe5719b6bac"
-commit = "15c0df40ab561c62f82011b3b85adbe5719b6bac"
+branch = "05550c22801e4e589558bd0cdd300a4163a293d7"
+commit = "05550c22801e4e589558bd0cdd300a4163a293d7"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/pages/system/general-settings/email/email-form/email-form.component.ts",
@@ -583,6 +583,7 @@ modified_paths = [
   "src/assets/images/light-logo-text.svg",
   "src/assets/images/light-logo.svg",
   "src/assets/images/supporter-badge-genesis.svg",
+  "src/assets/i18n/fr.json",
   "src/assets/images/truenas_favicon.png",
   "src/assets/images/truenas_ondark_favicon.png",
   "src/assets/styles/mixins/loader.scss",
