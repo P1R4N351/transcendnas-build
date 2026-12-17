@@ -18,6 +18,8 @@ Btrfs filesystem across them, managed by the middleware.
 | `btrfs-progs` and `transcend-raid` in the base system. `mdadm` was already a middleware dependency. | `conf/build.manifest`, `base-packages` |
 | `transcend_raid` source: the TranscendRAID engine as a Debian package. | `conf/build.manifest`, `sources`; `scripts/check-source-revisions.py`, `ADDED_FOR_TRANSCENDNAS` |
 | Middleware from the TranscendNAS fork, with its changed paths in the source lock. | `conf/build.manifest`, `conf/fork-source-lock.toml` |
+| Web UI from the TranscendNAS fork: Storage > TranscendRAID (pools, creation with a zone plan preview, disk and maintenance jobs, alerts; TranscendRAID members marked in the disk lists) and TranscendNAS as the product name, logos and favicons. | `conf/build.manifest`, `conf/fork-source-lock.toml` |
+| Installer from the TranscendNAS fork: its last hard-coded product strings (the boot pool warning and its title, the package description) name the build vendor. | `conf/build.manifest`, `conf/fork-source-lock.toml` |
 | Version `26.1.2-TranscendNAS`, vendor `TranscendNAS`, ISO named `TranscendNAS-<version>.iso`. | `Makefile`, `scale_build/image/iso.py` |
 
 TranscendRAID keeps pool state in `/data/subsystems/transcendraid`. The
@@ -40,6 +42,12 @@ upgrades without further changes to `truenas_install`.
   between the locked baseline and the TranscendNAS middleware commit.
 - `transcend-raid` builds with `dpkg-buildpackage -b` on Debian 13 and runs
   its test suite during the build.
+- The web UI and installer locks' `modified_paths` equal `git diff --name-only`
+  from their locked baselines (272 and 10 paths, no deletions, the same with
+  rename detection off); with one path dropped the check fails and names it.
+- Web UI fork: `yarn run build:prod:aot` passes; 870 tests in the 194 suites
+  around the changed files pass; a mutation check of the TranscendRAID tests
+  caught 7 of 7 arms.
 
 ## Appliance exercise
 
@@ -70,6 +78,26 @@ services. Drives the engine had replaced or removed kept their labelled
 partitions and stayed reserved; they are now released.
 
 66 plugin unit tests, including the API models, passed on the appliance.
+
+The web UI fork was exercised on a second throwaway VM: geNASis 26.1.2
+installed from its ISO (SHA-256 checked), then given `transcend-raid`
+0.1.1, the middleware files of the TranscendNAS commits, md modules built
+out of tree against the appliance's own kernel headers (vermagic
+`6.12.113-production+truenas`), and the web UI built from `3f49eccd`. In a
+browser, on disks of 512 MiB, 768 MiB, 768 MiB, 1 GiB and 1 GiB, Storage >
+TranscendRAID: the plan preview while picking disks (1.89 GiB protected,
+256 MiB unprotected for the first four), create, add a disk (2.85 GiB
+protected, none unprotected), SDR to DDR with its job dialog minimized
+part-way, scrub, health check, re-protect, removal of a drive after
+confirmation (shown as released), a replacement refused for a disk smaller
+than the drive with the engine's message, and, after a reboot that brought
+the pool back assembled and mounted, a replacement onto a sixth disk. The
+Disks list showed the members as `tank (TranscendRAID)`; the pool creation
+picker showed them marked and not selectable, and the add and replace
+pickers did not offer them. The sign-in page, dashboard, top bar and tab
+title named TranscendNAS. The run found four display defects, fixed in
+`3f49eccd`. Assemble, offered only for an unmounted pool, was not tried in
+the browser.
 
 Not exercised: a kernel built by this recipe, a full
 `make packages update iso`, and physical disks. The md modules matched the
