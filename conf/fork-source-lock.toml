@@ -501,3 +501,10 @@ repo = "https://github.com/truenas/zfs"
 branch = "592ca800dfcbd40b1f8e401fe1e76766110a4cb2"
 commit = "592ca800dfcbd40b1f8e401fe1e76766110a4cb2"
 version = "2.3.9"
+
+[transcend_raid]
+# TranscendRAID engine, packaged for the base system. A TranscendNAS source, not a fork.
+repo = "https://github.com/P1R4N351/transcend-raid"
+branch = "b6b799c1ab7e2fa5bdd3cb2ff3fd04e715e1a1f5"
+commit = "b6b799c1ab7e2fa5bdd3cb2ff3fd04e715e1a1f5"
+version = "0.1.1+230bc3c"
