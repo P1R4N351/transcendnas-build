@@ -4,12 +4,29 @@
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 
 [truenas]
-repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "e628f036fb205cea1b52ad4c04cd6d6d0b5e98d4"
-commit = "e628f036fb205cea1b52ad4c04cd6d6d0b5e98d4"
+repo = "https://github.com/P1R4N351/transcendnas-middleware"
+branch = "6a1ed6475097868fdeb228d54d8da6fa3de0a6ac"
+commit = "6a1ed6475097868fdeb228d54d8da6fa3de0a6ac"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/plugins/apps_images/images.py",
+  "LICENSE.IX",
+  "README.md",
+  "src/middlewared/middlewared/alert/source/transcendraid.py",
+  "src/middlewared/middlewared/api/v25_04_2/transcendraid.py",
+  "src/middlewared/middlewared/async_validators.py",
+  "src/middlewared/middlewared/plugins/disk_/availability.py",
+  "src/middlewared/middlewared/plugins/pool_/pool.py",
+  "src/middlewared/middlewared/plugins/transcendraid_/__init__.py",
+  "src/middlewared/middlewared/plugins/transcendraid_/cli.py",
+  "src/middlewared/middlewared/plugins/transcendraid_/membership.py",
+  "src/middlewared/middlewared/plugins/transcendraid_/pool.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/transcendraid/__init__.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/transcendraid/test_transcendraid_alerts.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/transcendraid/test_transcendraid_api.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/transcendraid/test_transcendraid_cli.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/transcendraid/test_transcendraid_membership.py",
+  "src/middlewared/middlewared/utils/__init__.py",
   "src/freenas/usr/lib/netdata/python.d/third_party/lm_sensors.py",
   "src/freenas/usr/lib/netdata/python.d/cputemp.chart.py",
   "src/freenas/debian/control",

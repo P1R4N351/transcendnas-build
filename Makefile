@@ -4,11 +4,11 @@
 # AI-NOTICE:Project=truenas-scale-build
 # AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-scale-build
 #############################################################################
-# Makefile for building: TrueNAS SCALE
+# Makefile for building: TranscendNAS
 #############################################################################
 PYTHON?=/usr/bin/python3
-export TRUENAS_VERSION ?= 26.1.2-GoldenGate
-export TRUENAS_VENDOR ?= geNASis
+export TRUENAS_VERSION ?= 26.1.2-TranscendNAS
+export TRUENAS_VENDOR ?= TranscendNAS
 COMMIT_HASH=$(shell git rev-parse --short HEAD)
 PACKAGES?=""
 REPO_CHANGED=$(shell if [ -f "./venv-$(COMMIT_HASH)/.ready" ]; then git status --porcelain | grep -c "scale_build/"; else echo "1"; fi)

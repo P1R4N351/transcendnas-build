@@ -53,6 +53,11 @@ ADDED_FOR_TRIXIE = {
     'truenas_connect_utils': 'https://github.com/truenas/truenas_connect_utils',
     'ipmctl': 'https://github.com/kilobyte/ipmctl',
 }
+# Sources TranscendNAS adds beyond the geNASis set.
+ADDED_FOR_TRANSCENDNAS = {
+    'transcend_raid': 'https://github.com/P1R4N351/transcend-raid',
+}
+ADDED_SOURCES = {**ADDED_FOR_TRIXIE, **ADDED_FOR_TRANSCENDNAS}
 
 
 def git(source: Path, *args: str) -> str:
@@ -113,7 +118,7 @@ def source_revisions() -> list[tuple[str, Path, str, str]]:
         upstream = FORK_UPSTREAM.get(name, repo)
         prefix = official.get(url(upstream))
         if prefix is None:
-            if url(ADDED_FOR_TRIXIE.get(name, '')) != url(upstream):
+            if url(ADDED_SOURCES.get(name, '')) != url(upstream):
                 raise SystemExit(f'{name}: unapproved source beyond shipped 25.04.2.6')
             if not re.fullmatch(r'[0-9a-f]{40}', branch):
                 raise SystemExit(f'{name}: added source must use an exact commit')
@@ -146,8 +151,8 @@ def source_revisions() -> list[tuple[str, Path, str, str]]:
     expected = set(official) - RETIRED_FOR_TRIXIE
     if used != expected:
         raise SystemExit(f'Trixie source set differs: {sorted(expected ^ used)}')
-    if added != ADDED_FOR_TRIXIE.keys():
-        raise SystemExit(f'Trixie additions differ: {sorted(added ^ ADDED_FOR_TRIXIE.keys())}')
+    if added != ADDED_SOURCES.keys():
+        raise SystemExit(f'Source additions differ: {sorted(added ^ ADDED_SOURCES.keys())}')
     return revisions
 
 
