@@ -23,7 +23,7 @@ from scale_build.config import TRUENAS_VENDOR
 from scale_build.config import PRESERVE_ISO
 
 from .bootstrap import umount_chroot_basedir
-from .manifest import get_image_version, update_file_path
+from .manifest import get_image_version, iso_file_path, update_file_path
 from .utils import run_in_chroot
 
 
@@ -145,7 +145,7 @@ def make_iso_file():
         shutil.copy(os.path.join(CHROOT_BASEDIR, 'usr/share/grub/unicode.pf2'),
                     os.path.join(CD_DIR, 'EFI/debian/fonts/unicode.pf2'))
 
-        iso = os.path.join(RELEASE_DIR, f'TranscendNAS-{get_image_version(vendor=TRUENAS_VENDOR)}.iso')
+        iso = iso_file_path()
 
         # Default grub EFI image does not support `search` command which we need to make TrueNAS ISO working in
         # Rufus "ISO Image mode".
@@ -218,9 +218,9 @@ def make_iso_file():
         run(['umount', '-f', os.path.join(CHROOT_BASEDIR, RELEASE_DIR)])
         run(['umount', '-f', os.path.join(CHROOT_BASEDIR, 'packages')])
 
-    image_version = get_image_version(vendor=TRUENAS_VENDOR)
-    with open(os.path.join(RELEASE_DIR, f'TranscendNAS-{image_version}.iso.sha256'), 'w') as f:
-        with open(os.path.join(RELEASE_DIR, f'TranscendNAS-{image_version}.iso'), 'rb') as sf:
+    iso = iso_file_path()
+    with open(f'{iso}.sha256', 'w') as f:
+        with open(iso, 'rb') as sf:
             f.write(hashlib.file_digest(sf, 'sha256').hexdigest())
 
 

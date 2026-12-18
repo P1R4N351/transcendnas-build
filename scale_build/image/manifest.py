@@ -79,5 +79,10 @@ def update_file_path(version=None):
     return os.path.join(RELEASE_DIR, f'TrueNAS-SCALE-{version or get_image_version()}.update')
 
 
+def iso_file_path(version=None):
+    # The version already ends in -TranscendNAS; adding the vendor again doubled it.
+    return os.path.join(RELEASE_DIR, f'TranscendNAS-{version or get_image_version()}.iso')
+
+
 def update_file_checksum_path(version=None):
     return f'{update_file_path(version)}.sha256'
