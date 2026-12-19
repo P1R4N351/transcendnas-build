@@ -95,7 +95,7 @@ class BuildPackageMixin:
         # Preserve the upstream commit suffix on transcend_raid instead of letting dch -b increment it.
         if self.name == 'transcend_raid' and not self.generate_version:
             dch_cmd = (
-                f'cd {self.package_source} && dch -l +transcendnas --force-distribution '
+                f'cd {self.package_source} && dch -M -l +transcendnas --force-distribution '
                 "--distribution bullseye-truenas-unstable 'TranscendNAS build'"
             )
         else:
