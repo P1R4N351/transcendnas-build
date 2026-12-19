@@ -106,30 +106,28 @@ holder links in sysfs. The run below uses this recipe's own kernel.
 
 ## Full image build
 
-Built on 2026-12-17 and 18 on a Debian 13.8 VM with 16 vCPUs and 16 GB of
-RAM. TranscendNAS `74da68f3` (this recipe at `ee8c1ce5`) passed
-`make checkout` and `make verify` (53 package source revisions verified,
-manifest validated). Then, in this directory: `sudo make packages`;
+Built on 2026-12-18 and 19 on a Debian 13.8 VM with 16 vCPUs and 16 GB of
+RAM. TranscendNAS `ed65d681` (this recipe at `9fbb91ed`, with TranscendRAID
+0.2.0 beta 1) passed `make checkout` and `make verify` (53 package source
+revisions verified, manifest validated). Then, in this directory:
+`sudo env PARALLEL_BUILDS=1 make packages PACKAGES="kernel kernel-dbg"`;
+`sudo env PARALLEL_BUILDS=4 make packages`;
 `sudo env GENASIS_NVIDIA_INPUT_DIR=<dir> make update`, with the five NVIDIA
 inputs pinned in `scale_build/extensions.py`, each checked against those
-SHA-256 pins; `sudo make iso`.
+SHA-256 pins; `sudo make iso`. The build took 11 h 21 min, 5 h 35 min of it
+for the two kernel flavours.
 
 | Output | Bytes | SHA-256 |
 | --- | --- | --- |
-| `TranscendNAS-26.1.2-TranscendNAS.iso` | 2,306,592,768 | `be1e4e738d4c0131b631a383e3ce6a80977839c33e55804c3d76f169609f7029` |
-| `TrueNAS-SCALE-26.1.2-TranscendNAS.update` | 1,965,547,520 | `e0c1dfe06b6c080b23efaf2210214cd47979068ff8d36fd01c711bf815104239` |
+| `TranscendNAS-26.1.2-TranscendNAS.iso` | 2,308,296,704 | `814f03d8f5c142703bbc0886d9d7445619faa05b6a1c595059b3058440ee7cf7` |
+| `TrueNAS-SCALE-26.1.2-TranscendNAS.update` | 1,967,251,456 | `7f61e81773895a2a9a39d49c90e8570f9d917f1f27a940d1eee8f787df11e7fc` |
 
-All 59 source packages built (224 binary packages), both kernel flavours
-included. The package stage ran in six passes, to change its parallelism,
-to take the re-pinned web UI and installer, and to build `truenas_sssd`
-alone. scale-build reuses a built package only while its source commit is
-unchanged, so packages built under this recipe's `257acbc6` and
-`229484b4` carried over. Between those commits only the web UI and
-installer sources changed, and both were rebuilt. The update image was
-built at `229484b4` and the ISO at `ee8c1ce5`, which changes only the
-ISO's file name.
+All 59 source packages built (224 binary packages). The two kernel
+flavours were built one at a time, as a memory precaution, before the
+rest with four workers.
 
-Found by the build:
+The first full build (2026-12-17 and 18, TranscendRAID 0.1.1, ISO
+`be1e4e73…`) found these:
 
 - `make packages` stopped in `validate_manifest` before building
   anything: "'transcend_raid' are using repos from unsupported git
@@ -145,25 +143,28 @@ Found by the build:
 - `truenas_sssd` (sssd 2.9.5) failed its own test suite once:
   `test_ipa_server_trust_init` allows one second for two trusts to be set
   up, which was not enough with four packages building at once and
-  `make -j16 check`. Built alone, it passed.
+  `make -j16 check`. Built alone, it passed; in the second build it passed
+  with four packages building.
 - scale-build runs `dch -b -M` on every package without
   `generate_version`, which increments the last character of the
-  version: `transcend-raid` `0.1.1+230bc3c` installs as `0.1.1+230bc3d`,
-  a suffix that no longer names the TranscendRAID commit `230bc3c9`.
+  version. `transcend-raid` `0.1.1+230bc3c` installed as `0.1.1+230bc3d`,
+  and `0.2.0~beta1+1be51a34` installs as `0.2.0~beta1+1be51a35`: suffixes
+  that no longer name the TranscendRAID commit.
 
 Most of the package stage went to two serial steps.
 `dpkg-scanpackages` rehashes every built package after each build: by the
-end 224 packages, 2,239,993,164 bytes, of which debug-symbol packages are
-1,866,462,964. Unpacking build dependencies is single-threaded per
-package; `PARALLEL_BUILDS=4` overlaps those unpacks across packages, not
-the rehash.
+end 224 packages, 2,239,993,164 bytes in the first build, of which
+debug-symbol packages are 1,866,462,964. Unpacking build dependencies is
+single-threaded per package; `PARALLEL_BUILDS=4` overlaps those unpacks
+across packages, not the rehash.
 
 ## Installed from the built ISO
 
 The ISO's kernel and initrd were booted directly with its serial entry's
-command line in a throwaway VM. The VM had a 16 GiB boot disk and four
-data disks of 2, 3, 3 and 4 GiB. The live system ran the recipe's kernel
-(`6.12.113-production+truenas`, compiled 2026-12-17 14:26 UTC) and was
+command line in a throwaway QEMU VM on user networking. The VM had a
+16 GiB boot disk, data disks of 2, 3, 3 and 4 GiB, and a fifth of 4 GiB
+added later. The live system ran the recipe's kernel
+(`6.12.113-production+truenas`, compiled 2026-12-18 23:06 UTC) and was
 installed with `truenas_installer.install.install()` (web UI
 authentication), keeping the serial console. On the installed system:
 
@@ -171,25 +172,46 @@ authentication), keeping the serial console. On the installed system:
   `CONFIG_BLK_DEV_MD=m`, `CONFIG_MD_RAID1=m`, `CONFIG_MD_RAID456=m`,
   `CONFIG_BLOCK_HOLDER_DEPRECATED=y`, `CONFIG_BTRFS_FS=m`;
   device-mapper, RAID0, RAID10, bcache and md-cluster unset.
-- `modprobe raid456` loads
-  `kernel/drivers/md/raid456.ko` from the image (vermagic
-  `6.12.113-production+truenas`).
-- Installed: `transcend-raid 0.1.1+230bc3d`, `btrfs-progs 6.14-1`,
+- `modprobe raid456` loads `kernel/drivers/md/raid456.ko` from the image
+  (vermagic `6.12.113-production+truenas`). md's `start_ro` is 1.
+- Installed: `transcend-raid 0.2.0~beta1+1be51a35`, `btrfs-progs 6.14-1`,
   `mdadm 4.4-11+deb13u1`.
-- `midclt call -j transcendraid.pool.create` with SDR over the four data
-  disks: `PROTECTED`, raw 12,884,901,888 bytes, 8,476,688,384 bytes
-  protected, 1,073,741,824 bytes unprotected (the 4 GiB drive's last GiB
-  has no partner). It made eight RAID5 zones under one Btrfs filesystem
-  mounted at `/mnt/tpool`.
-- md holder links: all 29 member partitions list their array under
+- Create: `midclt call -j transcendraid.pool.create` with SDR over the four
+  data disks gave `PROTECTED`, raw 12,884,901,888 bytes, 8,476,688,384
+  bytes protected, 1,073,741,824 bytes unprotected (the 4 GiB drive's last
+  GiB has no partner): eight RAID5 zones under one Btrfs filesystem at
+  `/mnt/tpool`. All 29 member partitions list their array under
   `holders/` in sysfs.
-- An NFS share on the pool was exported, and a 64 MiB file read back over
-  NFSv4.2 from another host with a matching SHA-256.
-- After `system.reboot`: `pool.import_on_boot` called `pool.post_import`,
-  and the TranscendRAID hook logged "TranscendRAID tpool: assembled and
-  mounted at /mnt/tpool" before the import finished. The package's
-  `transcendraid-assemble.service` then found the pool already mounted.
-  The holder links were back, the export was back, and the file's SHA-256
-  matched on the appliance and over NFSv4.2.
+- An NFS share on the pool was exported. A 64 MiB file read back over
+  NFSv4 from the VM's host with a matching SHA-256 after the create,
+  after the boot with a disk missing, and after the last reboot.
+- Grow: a 4 GiB disk was hot-added and given to
+  `transcendraid.pool.add_disk`. Protected capacity rose from
+  8,476,688,384 to 12,696,158,208 bytes (raw 17,179,869,184), the pool
+  stayed `PROTECTED`, and 53 of 53 member partitions carry holder links.
+- Boot with a disk missing: after a shutdown the VM booted without one of
+  the 3 GiB drives. `pool.post_import` began at 23:58:17, and the hook
+  logged "TranscendRAID tpool: assembled and mounted at /mnt/tpool" at
+  23:59:05, after TranscendRAID's wait for the missing drive.
+  `transcendraid status` reported `DEGRADED`, mounted, with that drive
+  `missing`. The file was intact.
+- Re-protect: `transcendraid.pool.reprotect` took the pool from `DEGRADED`
+  to `PROTECTED` on the four remaining drives: 9,516,875,776 bytes
+  protected of 13,958,643,712 raw, 16 zones, the lost drive recorded as
+  `removed`, 45 of 45 holder links. The file was intact.
+- After `system.reboot`, `pool.post_import` assembled and mounted the pool
+  31 s after it began. The package's `transcendraid-assemble.service` then
+  found it already mounted, as after every boot. The holder links, the
+  export and the file were intact.
+- Web UI, signed in as the local administrator: Storage > TranscendRAID
+  listed `tpool` as `PROTECTED`, SDR, 8.86 GiB protected, 13 GiB raw,
+  4 drives, 16 zones (0 degraded, 0 missing), with the lost drive as
+  removed. The page offers Add Disk, Set Redundancy, Re-protect, Scrub and
+  Run Health Check; those actions were exercised earlier in a browser on a
+  geNASis VM with this web UI, not on this image.
 
-Not exercised: physical disks.
+The first build's ISO (TranscendRAID 0.1.1) passed the same kernel,
+package, create, NFS and reboot checks.
+
+Not exercised: physical disks, upgrades from an earlier installation, and
+power cuts.
