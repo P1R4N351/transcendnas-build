@@ -5,10 +5,13 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "402f4d37a443fda93ceabb3156c46f63b637d616"
-commit = "402f4d37a443fda93ceabb3156c46f63b637d616"
+branch = "5c78a3f8a30cfbe0107f16d817874ad4a3eb51f1"
+commit = "5c78a3f8a30cfbe0107f16d817874ad4a3eb51f1"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
+  "src/middlewared/middlewared/apps/webshell_app.py",
+  "src/middlewared/middlewared/utils/os.py",
+  "tests/api2/test_webshell_io.py",
   "src/middlewared/middlewared/plugins/apps_images/images.py",
   "src/freenas/usr/lib/netdata/python.d/third_party/lm_sensors.py",
   "src/freenas/usr/lib/netdata/python.d/cputemp.chart.py",
