@@ -477,6 +477,9 @@ sources:
 - name: truenas_pylibvirt
   repo: https://github.com/truenas/truenas_pylibvirt
   branch: eb5bf74121d20cae91f11800e3be928b5cc231f1
+  explicit_deps:
+    - truenas_pynetif
+    - truenas_pyos
 - name: truenas_pynetif
   repo: https://github.com/truenas/truenas_pynetif
   branch: 76a30b016b1e74eea944f44857e1e88e639471e3
@@ -542,6 +545,9 @@ sources:
 - name: truenas_connect_utils
   repo: https://github.com/truenas/truenas_connect_utils
   branch: de65762f08d7007da612ddcfb5aad6ecdb180111
+  explicit_deps:
+    - truenas_api_client
+    - truenas_crypto_utils
 - name: truenas_samba
   repo: https://github.com/truenas/samba
   # The 25.10.8 source expects libzfs6 from the selected OpenZFS 2.3.9 build.
