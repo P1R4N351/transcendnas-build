@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "9607edc459378b3436f7f7742f228b4d4ffeb553"
-commit = "9607edc459378b3436f7f7742f228b4d4ffeb553"
+branch = "ef9c515692918e47ee75be01ba81676eac09d531"
+commit = "ef9c515692918e47ee75be01ba81676eac09d531"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "README.md",
