@@ -67459,6 +67459,94 @@
       "match": "^truenas$",
       "line_text": "^,\\ locked\\ to\\ threadpermessage\\-deflate\\ \\(message\\ too\\ big\\)context\\.BackgroundSSH_FX_BAD_MESSAGEecdh\\-sha2\\-nistp256ecdh\\-sha2\\-nistp384ecdh\\-sha2\\-nistp521reflect\\.Value\\.Callreflect\\.Value\\.Elemreflect\\.Value\\.Sendreflect\\.Value\\.Typereflect:\\ Zero\\(nil\\)response\\ write:\\ %vresponse\\ flush:\\ %vfield\\ is\\ not\\ validuse\\ of\\ closed\\ fileCaucasian_Albanianunknown\\ flag:\\ \\-\\-%slen\\ of\\ nil\\ pointerauthorization_code/usr/share/truenasunexpected\\ messageexport\\ restriction\\(\\\\w\\+@\\\\w\\+\\\\\\.\\\\w\\{2,4\\}\\)truncatechars_htmltruncatewords_htmlfilter:urlizetruncArgument$",
       "context": "^lbanianunknown\\ flag:\\ \\-\\-%slen\\ of\\ nil\\ pointerauthorization_code/usr/share/truenasunexpected\\ messageexport\\ restriction\\(\\\\w\\+@\\\\w\\+\\\\\\.\\\\w\\{2,4\\}\\)truncatechars_html$"
+    },
+    {
+      "id": "generated-2616-5cd51bc32c7c118c",
+      "classification": "upstream_dependency",
+      "rationale": "Exact generated update squashfs containing the separately scanned rootfs. Only observed compressed kernel ABI substrings are covered.",
+      "path": "^TrueNAS\\-SCALE\\.update$",
+      "kind": "^content$",
+      "sha256": "^82a9895f5c69f82feedefd5a45725fc115916e47a70445be33f679776f3a9301$"
+    },
+    {
+      "id": "generated-2616-e3e28c7c06fb7100",
+      "classification": "upstream_dependency",
+      "rationale": "Exact compressed debug initrd unpacked to the same 2299 hits as the prior reviewed debug initrd. Compressed residuals are kernel ABI names.",
+      "path": "^boot/initrd\\.img\\-6\\.12\\.113\\-debug\\+truenas$",
+      "kind": "^content$",
+      "sha256": "^8ac05fc3147df8ac68dde718d01445d03bd468aea903f89cef08600d2c20a5ee$"
+    },
+    {
+      "id": "generated-2616-02d2bf1b79bc2fec",
+      "classification": "upstream_dependency",
+      "rationale": "Exact compressed production initrd. The installer image unpacked to 1733 classified dependency hits and zero unresolved; the payload image unpacked to the same 2294 hits as the prior reviewed payload initrd. Compressed residuals are kernel ABI names.",
+      "path": "^boot/initrd\\.img\\-6\\.12\\.113\\-production\\+truenas$",
+      "kind": "^content$",
+      "sha256": "^0127a780420bc918afa3ef5dd2fdd91bd528f2e9c747d9bf145835139e660970$"
+    },
+    {
+      "id": "generated-2616-4d4e74307af822fa",
+      "classification": "upstream_dependency",
+      "rationale": "Exact compressed production initrd. The installer image unpacked to 1733 classified dependency hits and zero unresolved; the payload image unpacked to the same 2294 hits as the prior reviewed payload initrd. Compressed residuals are kernel ABI names.",
+      "path": "^boot/initrd\\.img\\-6\\.12\\.113\\-production\\+truenas$",
+      "kind": "^content$",
+      "sha256": "^0cfde56bb43e8bf7c8095655137b996d56ea5de7b488f8031410b42012904344$"
+    },
+    {
+      "id": "generated-2616-d670a2335c284b00",
+      "classification": "upstream_dependency",
+      "rationale": "Installer symlink resolves to the exact reviewed installer production initrd, which unpacked to zero unresolved dependency hits.",
+      "path": "^initrd\\.img$",
+      "kind": "^content$",
+      "sha256": "^0cfde56bb43e8bf7c8095655137b996d56ea5de7b488f8031410b42012904344$"
+    },
+    {
+      "id": "generated-2616-992428a6b4cb680a",
+      "classification": "upstream_dependency",
+      "rationale": "Exact generated update manifest records internal installer module paths and the retained kernel ABI; all eleven observed hits were checked.",
+      "path": "^manifest\\.json$",
+      "kind": "^content$",
+      "sha256": "^68acfcdf50415d019adb9e9fcff31bc6459741fbe37458907392d1233199af1e$"
+    },
+    {
+      "id": "generated-2616-62cc30a875be8fa9",
+      "classification": "upstream_dependency",
+      "rationale": "Exact generated rootfs squashfs containing the separately scanned payload. Only observed compressed kernel ABI substrings are covered.",
+      "path": "^rootfs\\.squashfs$",
+      "kind": "^content$",
+      "sha256": "^90a49c565b63b892d78a428daebf5f016171087e6a9f4d27492f2e0f316539fa$"
+    },
+    {
+      "id": "generated-2616-8b275109d477260c",
+      "classification": "upstream_dependency",
+      "rationale": "Exact generated linker cache records two retained upstream shared-library sonames; this is internal dependency metadata.",
+      "path": "^var/cache/ldconfig/aux\\-cache$",
+      "kind": "^content$",
+      "sha256": "^a17b11608ebd9d0b90a79ff43081843cb836396d545f15df1ebdaa9f0723bcf4$"
+    },
+    {
+      "id": "generated-2616-0c52f49c77f8275d",
+      "classification": "upstream_dependency",
+      "rationale": "Exact generated manual index records three installed upstream command names; this is internal dependency metadata.",
+      "path": "^var/cache/man/index\\.db$",
+      "kind": "^content$",
+      "sha256": "^68c8a0e544d3b8882945a3b1ef779a459b2e640ae9f283f125e71102d146a444$"
+    },
+    {
+      "id": "generated-2616-5f5fc9e2a177928a",
+      "classification": "upstream_dependency",
+      "rationale": "Exact generated dpkg status records selected upstream package descriptions, homepage provenance, conffile names and kernel ABI; all 28 observed hits were checked.",
+      "path": "^var/lib/dpkg/status$",
+      "kind": "^content$",
+      "sha256": "^f6e2b74a467a0bf4273a4b662a2f8a8cddb393c95abfdb96e5099dec51012765$"
+    },
+    {
+      "id": "generated-2616-b6b8cc4b7c2016ca",
+      "classification": "upstream_dependency",
+      "rationale": "Exact prior generated dpkg status records the same selected upstream package descriptions, homepage provenance, conffile names and kernel ABI; all 28 observed hits were checked.",
+      "path": "^var/lib/dpkg/status\\-old$",
+      "kind": "^content$",
+      "sha256": "^12fd2fd2d12bc43c49928ec47e96cb4aa96a5b31569af80f2b60352e348923c8$"
     }
   ]
 }
