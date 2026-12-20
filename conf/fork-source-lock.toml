@@ -228,10 +228,11 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "fcf3c0e0193c9d5b00afb783d35c8e4dc272cf57"
-commit = "fcf3c0e0193c9d5b00afb783d35c8e4dc272cf57"
+branch = "6955e458a96a7644a255d2164c20e4be7218f49a"
+commit = "6955e458a96a7644a255d2164c20e4be7218f49a"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
+  "src/app/pages/system/update/components/train-card/train-card.component.spec.ts",
   "src/app/pages/system/general-settings/email/email-form/email-form.component.ts",
   "src/app/pages/system/general-settings/email/email-form/email-form.component.spec.ts",
   "src/app/constants/genasis-edition.ts",
