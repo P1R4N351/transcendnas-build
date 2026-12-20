@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "55853ad7b71251ea0842fb3f8cf543fca3e65321"
-commit = "55853ad7b71251ea0842fb3f8cf543fca3e65321"
+branch = "e31f9559c324d8d9f48a22b76ddcbfefad39ece1"
+commit = "e31f9559c324d8d9f48a22b76ddcbfefad39ece1"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "README.md",
@@ -30,6 +30,8 @@ modified_paths = [
   "src/freenas/usr/lib/netdata/python.d/cputemp.chart.py",
   "src/freenas/usr/lib/netdata/python.d/smart_log.chart.py",
   "src/freenas/usr/lib/netdata/python.d/third_party/lm_sensors.py",
+  "src/freenas/usr/local/bin/pkg_mgmt_disabled",
+  "src/freenas/usr/local/libexec/ipa_ctl.py",
   "src/freenas/usr/local/sbin/firmware_update.py",
   "src/freenas/usr/local/share/truenas/eula.html",
   "src/middlewared/debian/control",
@@ -107,6 +109,7 @@ modified_paths = [
   "src/middlewared/middlewared/etc_files/motd.mako",
   "src/middlewared/middlewared/etc_files/netdata/netdata.conf.mako",
   "src/middlewared/middlewared/etc_files/nfs.conf.mako",
+  "src/middlewared/middlewared/etc_files/proftpd/proftpd.motd.mako",
   "src/middlewared/middlewared/plugins/account.py",
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
   "src/middlewared/middlewared/plugins/activedirectory.py",
@@ -234,8 +237,10 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/update_/utils.py",
   "src/middlewared/middlewared/plugins/usage.py",
   "src/middlewared/middlewared/plugins/usage_/firstboot.py",
+  "src/middlewared/middlewared/plugins/virt/global.py",
   "src/middlewared/middlewared/plugins/virt/license.py",
   "src/middlewared/middlewared/plugins/vm/info.py",
+  "src/middlewared/middlewared/plugins/vmware.py",
   "src/middlewared/middlewared/plugins/webui/main_dashboard.py",
   "src/middlewared/middlewared/plugins/zfs_/pool.py",
   "src/middlewared/middlewared/pytest/unit/alert/source/test_jbof.py",
@@ -255,6 +260,7 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
   "src/middlewared/middlewared/pytest/unit/utils/test_genasis_supporter.py",
   "src/middlewared/middlewared/restful.py",
+  "src/middlewared/middlewared/utils/__init__.py",
   "src/middlewared/middlewared/utils/account/utmp.py",
   "src/middlewared/middlewared/utils/account/wtmpdb.py",
   "src/middlewared/middlewared/utils/directoryservices/krb5_conf.py",
@@ -279,13 +285,17 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "20b589e1b4f65b75a75bedc4d506ffa56029f1da"
-commit = "20b589e1b4f65b75a75bedc4d506ffa56029f1da"
+branch = "5d01344212a97b71edc1c6d13b8fde02e4d9f70f"
+commit = "5d01344212a97b71edc1c6d13b8fde02e4d9f70f"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "README.md",
   "debian/control",
+  "debian/rules",
+  "docker/start.sh",
+  "package.json",
   "scripts/ui/environment.ts.template",
+  "scripts/ui/ui.ts",
   "src/app/app.component.ts",
   "src/app/constants/explore-nas-enterprise-link.constant.ts",
   "src/app/constants/genasis-edition.ts",
@@ -581,19 +591,22 @@ modified_paths = ["debian/control", "debian/not-installed", "debian/rules"]
 
 [truenas_installer]
 repo = "https://github.com/pi0n00r/truenas-installer"
-branch = "5c9721e4a211f3810a0fbd2897da3e432678aec8"
-commit = "5c9721e4a211f3810a0fbd2897da3e432678aec8"
+branch = "881bc6997c235005a24bf8e557b7a1055e294afd"
+commit = "881bc6997c235005a24bf8e557b7a1055e294afd"
 baseline_commit = "390ee5aa69096cd35cbb11420dbc7b448595ca03"
 modified_paths = [
   "LICENSES/AGPL-3.0.txt",
   "README.md",
+  "debian/control",
   "debian/copyright",
+  "debian/truenas-installer.service",
+  "setup.py",
   "tests/test_profile.py",
   "truenas_installer/__main__.py",
   "truenas_installer/dialog.py",
   "truenas_installer/installer_menu.py",
   "truenas_installer/profile.py",
-  "truenas_installer/server/api/install.py"
+  "truenas_installer/server/api/install.py",
 ]
 
 [nfs4xdr_acl_tools]

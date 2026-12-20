@@ -606,7 +606,7 @@ sources:
   branch: bbf25266bf6ab5009b072444ebd18effeb49151a
 - name: truenas_installer
   repo: https://github.com/pi0n00r/truenas-installer
-  branch: 5c9721e4a211f3810a0fbd2897da3e432678aec8
+  branch: 881bc6997c235005a24bf8e557b7a1055e294afd
   explicit_deps:
     - ixhardware
     - licenselib
@@ -673,7 +673,7 @@ sources:
     - "yarn install --immutable --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: 20b589e1b4f65b75a75bedc4d506ffa56029f1da
+  branch: 5d01344212a97b71edc1c6d13b8fde02e4d9f70f
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil
@@ -726,7 +726,7 @@ sources:
   branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: 55853ad7b71251ea0842fb3f8cf543fca3e65321
+  branch: e31f9559c324d8d9f48a22b76ddcbfefad39ece1
   subdir: debian
   subpackages:
     - name: middlewared

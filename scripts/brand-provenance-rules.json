@@ -423,6 +423,197 @@
       "kind": "^content$",
       "path": "^truenas_webui/README\\.md$",
       "sha256": "^6bc0a7b0d302737dac6fcbc84507f657b797892731a7ba990ed4d34522a8d960$"
+    },
+    {
+      "id": "genasis-logo-art-truenas-logo-ce-color",
+      "classification": "upstream_dependency",
+      "rationale": "This exact SVG renders the geNASis wordmark and Genesis planet. The inherited filename and repository URL are internal source identities; XML inspection rejects old wordmark text or path artwork.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-ce\\-color\\.svg$",
+      "sha256": "^4aaf847aa8e81138cbc097cf2075becb2bfc21fab18fa3be77941d10e0681c63$"
+    },
+    {
+      "id": "genasis-logo-filename-truenas-logo-ce-color",
+      "classification": "upstream_dependency",
+      "rationale": "Internal SVG filename referenced by existing component symbols; exact SVG content has a separate hash-bound classification.",
+      "kind": "^path$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-ce\\-color\\.svg$",
+      "segment": "^truenas\\-logo\\-ce\\-color\\.svg$"
+    },
+    {
+      "id": "genasis-logo-art-truenas-logo-ce",
+      "classification": "upstream_dependency",
+      "rationale": "This exact SVG renders the geNASis wordmark and Genesis planet. The inherited filename and repository URL are internal source identities; XML inspection rejects old wordmark text or path artwork.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-ce\\.svg$",
+      "sha256": "^4aaf847aa8e81138cbc097cf2075becb2bfc21fab18fa3be77941d10e0681c63$"
+    },
+    {
+      "id": "genasis-logo-filename-truenas-logo-ce",
+      "classification": "upstream_dependency",
+      "rationale": "Internal SVG filename referenced by existing component symbols; exact SVG content has a separate hash-bound classification.",
+      "kind": "^path$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-ce\\.svg$",
+      "segment": "^truenas\\-logo\\-ce\\.svg$"
+    },
+    {
+      "id": "genasis-logo-art-truenas-logo-color",
+      "classification": "upstream_dependency",
+      "rationale": "This exact SVG renders the geNASis wordmark and Genesis planet. The inherited filename and repository URL are internal source identities; XML inspection rejects old wordmark text or path artwork.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-color\\.svg$",
+      "sha256": "^4aaf847aa8e81138cbc097cf2075becb2bfc21fab18fa3be77941d10e0681c63$"
+    },
+    {
+      "id": "genasis-logo-filename-truenas-logo-color",
+      "classification": "upstream_dependency",
+      "rationale": "Internal SVG filename referenced by existing component symbols; exact SVG content has a separate hash-bound classification.",
+      "kind": "^path$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-color\\.svg$",
+      "segment": "^truenas\\-logo\\-color\\.svg$"
+    },
+    {
+      "id": "genasis-logo-art-truenas-logo-enterprise-color",
+      "classification": "upstream_dependency",
+      "rationale": "This exact SVG renders the geNASis wordmark and Genesis planet. The inherited filename and repository URL are internal source identities; XML inspection rejects old wordmark text or path artwork.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-enterprise\\-color\\.svg$",
+      "sha256": "^4aaf847aa8e81138cbc097cf2075becb2bfc21fab18fa3be77941d10e0681c63$"
+    },
+    {
+      "id": "genasis-logo-filename-truenas-logo-enterprise-color",
+      "classification": "upstream_dependency",
+      "rationale": "Internal SVG filename referenced by existing component symbols; exact SVG content has a separate hash-bound classification.",
+      "kind": "^path$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-enterprise\\-color\\.svg$",
+      "segment": "^truenas\\-logo\\-enterprise\\-color\\.svg$"
+    },
+    {
+      "id": "genasis-logo-art-truenas-logo-enterprise",
+      "classification": "upstream_dependency",
+      "rationale": "This exact SVG renders the geNASis wordmark and Genesis planet. The inherited filename and repository URL are internal source identities; XML inspection rejects old wordmark text or path artwork.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-enterprise\\.svg$",
+      "sha256": "^4aaf847aa8e81138cbc097cf2075becb2bfc21fab18fa3be77941d10e0681c63$"
+    },
+    {
+      "id": "genasis-logo-filename-truenas-logo-enterprise",
+      "classification": "upstream_dependency",
+      "rationale": "Internal SVG filename referenced by existing component symbols; exact SVG content has a separate hash-bound classification.",
+      "kind": "^path$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-enterprise\\.svg$",
+      "segment": "^truenas\\-logo\\-enterprise\\.svg$"
+    },
+    {
+      "id": "genasis-logo-art-truenas-logo-mark-color",
+      "classification": "upstream_dependency",
+      "rationale": "This exact SVG renders the geNASis wordmark and Genesis planet. The inherited filename and repository URL are internal source identities; XML inspection rejects old wordmark text or path artwork.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-mark\\-color\\.svg$",
+      "sha256": "^15e0a3cee2a05abec7a706eb7e5bb3f2bfdcdce8e17abe00fe50366b6a1220af$"
+    },
+    {
+      "id": "genasis-logo-filename-truenas-logo-mark-color",
+      "classification": "upstream_dependency",
+      "rationale": "Internal SVG filename referenced by existing component symbols; exact SVG content has a separate hash-bound classification.",
+      "kind": "^path$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-mark\\-color\\.svg$",
+      "segment": "^truenas\\-logo\\-mark\\-color\\.svg$"
+    },
+    {
+      "id": "genasis-logo-art-truenas-logo-mark",
+      "classification": "upstream_dependency",
+      "rationale": "This exact SVG renders the geNASis wordmark and Genesis planet. The inherited filename and repository URL are internal source identities; XML inspection rejects old wordmark text or path artwork.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-mark\\.svg$",
+      "sha256": "^15e0a3cee2a05abec7a706eb7e5bb3f2bfdcdce8e17abe00fe50366b6a1220af$"
+    },
+    {
+      "id": "genasis-logo-filename-truenas-logo-mark",
+      "classification": "upstream_dependency",
+      "rationale": "Internal SVG filename referenced by existing component symbols; exact SVG content has a separate hash-bound classification.",
+      "kind": "^path$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-mark\\.svg$",
+      "segment": "^truenas\\-logo\\-mark\\.svg$"
+    },
+    {
+      "id": "genasis-logo-art-truenas-logo-type-color",
+      "classification": "upstream_dependency",
+      "rationale": "This exact SVG renders the geNASis wordmark and Genesis planet. The inherited filename and repository URL are internal source identities; XML inspection rejects old wordmark text or path artwork.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-type\\-color\\.svg$",
+      "sha256": "^7f9a13c9f8da62c06ce6290b0155cdb47b100073d8a7a11124d762ce58760ea8$"
+    },
+    {
+      "id": "genasis-logo-filename-truenas-logo-type-color",
+      "classification": "upstream_dependency",
+      "rationale": "Internal SVG filename referenced by existing component symbols; exact SVG content has a separate hash-bound classification.",
+      "kind": "^path$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-type\\-color\\.svg$",
+      "segment": "^truenas\\-logo\\-type\\-color\\.svg$"
+    },
+    {
+      "id": "genasis-logo-art-truenas-logo-type",
+      "classification": "upstream_dependency",
+      "rationale": "This exact SVG renders the geNASis wordmark and Genesis planet. The inherited filename and repository URL are internal source identities; XML inspection rejects old wordmark text or path artwork.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-type\\.svg$",
+      "sha256": "^7f9a13c9f8da62c06ce6290b0155cdb47b100073d8a7a11124d762ce58760ea8$"
+    },
+    {
+      "id": "genasis-logo-filename-truenas-logo-type",
+      "classification": "upstream_dependency",
+      "rationale": "Internal SVG filename referenced by existing component symbols; exact SVG content has a separate hash-bound classification.",
+      "kind": "^path$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\-type\\.svg$",
+      "segment": "^truenas\\-logo\\-type\\.svg$"
+    },
+    {
+      "id": "genasis-logo-art-truenas-logo",
+      "classification": "upstream_dependency",
+      "rationale": "This exact SVG renders the geNASis wordmark and Genesis planet. The inherited filename and repository URL are internal source identities; XML inspection rejects old wordmark text or path artwork.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\.svg$",
+      "sha256": "^4aaf847aa8e81138cbc097cf2075becb2bfc21fab18fa3be77941d10e0681c63$"
+    },
+    {
+      "id": "genasis-logo-filename-truenas-logo",
+      "classification": "upstream_dependency",
+      "rationale": "Internal SVG filename referenced by existing component symbols; exact SVG content has a separate hash-bound classification.",
+      "kind": "^path$",
+      "path": "^truenas_webui/src/assets/icons/custom/truenas\\-logo\\.svg$",
+      "segment": "^truenas\\-logo\\.svg$"
+    },
+    {
+      "id": "external-integration-module-paths",
+      "classification": "upstream_dependency",
+      "rationale": "Source module paths identify retained TrueCommand/Connect integrations and their API namespaces. Content is classified separately.",
+      "kind": "^path$",
+      "path": "^(?:truenas_webui/src/app/modules/(?:truecommand|truenas-connect)/|truenas/src/middlewared/middlewared/plugins/(?:truecommand|truenas_connect)/)"
+    },
+    {
+      "id": "topbar-import-identities",
+      "classification": "upstream_dependency",
+      "rationale": "Reviewed brand matches are TypeScript imports and class names for external service integrations and the internal logo component. Content changes invalidate this exception.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/app/modules/layout/topbar/topbar\\.component\\.ts$",
+      "sha256": "^5473c8968fefc8d8ef472ff18c68933a409693575fbb64f266206624e25e6082$"
+    },
+    {
+      "id": "logo-component-identities",
+      "classification": "upstream_dependency",
+      "rationale": "Reviewed matches are selector, template and SVG symbol identifiers. The referenced local wordmark SVGs render geNASis and the Genesis planet. Content changes invalidate this exception.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/app/modules/layout/topbar/truenas\\-logo/truenas\\-logo\\.component\\.ts$",
+      "sha256": "^19966f512796baebb2534db93bfdb2b5b111b8a3313b3d0eb209e3f8ad02de21$"
+    },
+    {
+      "id": "replication-key-location-contract",
+      "classification": "upstream_dependency",
+      "rationale": "Reviewed matches are the persisted replication key-location option and its TypeScript references. The existing $TrueNAS wire sentinel is required by the replication engine. Content changes invalidate this exception.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/app/pages/data\\-protection/replication/replication\\-form/sections/target\\-section/target\\-section\\.component\\.ts$",
+      "sha256": "^54064bfcb97fd4ea639f247c3863b74fb0156435d58299a94b66a47c0bd59bb5$"
     }
   ]
 }
