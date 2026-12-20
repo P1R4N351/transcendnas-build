@@ -5,11 +5,12 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "e31f9559c324d8d9f48a22b76ddcbfefad39ece1"
-commit = "e31f9559c324d8d9f48a22b76ddcbfefad39ece1"
+branch = "a4a521b794e7a2fc15d8fa30c8cb98c2a30ab04e"
+commit = "a4a521b794e7a2fc15d8fa30c8cb98c2a30ab04e"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "README.md",
+  "debian/README",
   "debian/debian/control",
   "debian/debian/ix-cgroups.service",
   "debian/debian/ix-etc.service",
@@ -272,6 +273,9 @@ modified_paths = [
   "src/middlewared/setup.py",
   "src/middlewared_docs/debian/control",
   "src/middlewared_docs/docs/conf.py",
+  "src/middlewared_docs/docs/jobs.rst",
+  "src/middlewared_docs/docs/jsonrpc.rst",
+  "src/middlewared_docs/docs/query_methods.rst",
   "src/middlewared_docs/requirements.txt",
   "tests/api2/test_webshell_io.py",
   "tests/unit/plugins/test_rsync_nextcloud_acl.py",
@@ -285,13 +289,16 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "5d01344212a97b71edc1c6d13b8fde02e4d9f70f"
-commit = "5d01344212a97b71edc1c6d13b8fde02e4d9f70f"
+branch = "14bd7c3989036d0026d1496e7abbc0715a67a7d3"
+commit = "14bd7c3989036d0026d1496e7abbc0715a67a7d3"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
+  "CONTRIBUTING.md",
   "README.md",
+  "TRANSLATING.md",
   "debian/control",
   "debian/rules",
+  "docker/nginx.conf",
   "docker/start.sh",
   "package.json",
   "scripts/ui/environment.ts.template",
@@ -721,3 +728,10 @@ repo = "https://github.com/truenas/zfs"
 branch = "592ca800dfcbd40b1f8e401fe1e76766110a4cb2"
 commit = "592ca800dfcbd40b1f8e401fe1e76766110a4cb2"
 version = "2.3.9"
+
+[midcli]
+repo = "https://github.com/pi0n00r/genasis-midcli"
+branch = "3c4a2a88a426a2d75b13d0e1b08a7a7222776dfa"
+commit = "3c4a2a88a426a2d75b13d0e1b08a7a7222776dfa"
+baseline_commit = "94cb9fe342fc4ef0af03e15c4e9438ad18fb673a"
+modified_paths = ["debian/control", "midcli/context.py", "midcli/menu/items.py"]

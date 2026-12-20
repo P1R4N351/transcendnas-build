@@ -673,7 +673,7 @@ sources:
     - "yarn install --immutable --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: 5d01344212a97b71edc1c6d13b8fde02e4d9f70f
+  branch: 14bd7c3989036d0026d1496e7abbc0715a67a7d3
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil
@@ -726,7 +726,7 @@ sources:
   branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: e31f9559c324d8d9f48a22b76ddcbfefad39ece1
+  branch: a4a521b794e7a2fc15d8fa30c8cb98c2a30ab04e
   subdir: debian
   subpackages:
     - name: middlewared
@@ -745,8 +745,8 @@ sources:
   repo: https://github.com/truenas/truenas_verify
   branch: 14f4a451a9c96a1e4fc50036c61ee221530df97b
 - name: midcli
-  repo: https://github.com/truenas/midcli
-  branch: 94cb9fe342fc4ef0af03e15c4e9438ad18fb673a
+  repo: https://github.com/pi0n00r/genasis-midcli
+  branch: 3c4a2a88a426a2d75b13d0e1b08a7a7222776dfa
   explicit_deps:
     - python_truenas_requirements
 - name: grub2
