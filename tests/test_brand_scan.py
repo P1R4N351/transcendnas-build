@@ -30,3 +30,20 @@ class BrandScanTest(unittest.TestCase):
             self.assertFalse(any("hidden" in hit["path"] for hit in hits))
             self.assertEqual(json.loads(result.stdout)["symlinks"], 3)
             self.assertEqual(json.loads(result.stdout)["unreadable"], 0)
+
+    def test_unreadable_directory_fails(self):
+        script = Path(__file__).resolve().parents[1] / "scripts/scan-brand-provenance.py"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "input"
+            source.mkdir()
+            denied = source / "denied"
+            denied.mkdir()
+            denied.chmod(0)
+            try:
+                result = subprocess.run(["python3", str(script), str(source), "--out", str(root / "hits")], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(json.loads(result.stdout)["unreadable"], 1)
+                self.assertEqual(json.loads((root / "hits").read_text())["kind"], "error")
+            finally:
+                denied.chmod(0o700)

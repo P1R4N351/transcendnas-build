@@ -7231,7 +7231,7 @@
     {
       "path": "^recipe/tests/test_brand_scan\\.py$",
       "kind": "^content$",
-      "sha256": "^821725323e5789954a79b50ae65e1a72a9016672a19129c8f7f9e4a3575dca58$",
+      "sha256": "^53cddd23af28fa4c868ae990dca438309b0cfb6994b2eae9e34a9bdb61ff2815$",
       "line_text": "^\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\(outside\\ /\\ \"hidden\"\\)\\.write_text\\(\"TrueNAS\"\\)$",
       "id": "recipe-reviewed-8e16df62ff27dc83",
       "classification": "upstream_dependency",
@@ -7240,7 +7240,7 @@
     {
       "path": "^recipe/tests/test_brand_scan\\.py$",
       "kind": "^content$",
-      "sha256": "^821725323e5789954a79b50ae65e1a72a9016672a19129c8f7f9e4a3575dca58$",
+      "sha256": "^53cddd23af28fa4c868ae990dca438309b0cfb6994b2eae9e34a9bdb61ff2815$",
       "line_text": "^\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\(source\\ /\\ \"truenas\\-broken\"\\)\\.symlink_to\\(\"missing\\-ixsystems\"\\)$",
       "id": "recipe-reviewed-6c2fc59ec05d53c0",
       "classification": "upstream_dependency",
@@ -7249,7 +7249,7 @@
     {
       "path": "^recipe/tests/test_brand_scan\\.py$",
       "kind": "^content$",
-      "sha256": "^821725323e5789954a79b50ae65e1a72a9016672a19129c8f7f9e4a3575dca58$",
+      "sha256": "^53cddd23af28fa4c868ae990dca438309b0cfb6994b2eae9e34a9bdb61ff2815$",
       "line_text": "^\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\(source\\ /\\ \"file\"\\)\\.symlink_to\\(\"TrueCommand\\-target\"\\)$",
       "id": "recipe-reviewed-dadfaa539b1bc816",
       "classification": "upstream_dependency",
@@ -7258,7 +7258,7 @@
     {
       "path": "^recipe/tests/test_brand_scan\\.py$",
       "kind": "^content$",
-      "sha256": "^821725323e5789954a79b50ae65e1a72a9016672a19129c8f7f9e4a3575dca58$",
+      "sha256": "^53cddd23af28fa4c868ae990dca438309b0cfb6994b2eae9e34a9bdb61ff2815$",
       "line_text": "^\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\(source\\ /\\ \"wide\"\\)\\.write_bytes\\(\"TrueNAS\"\\.encode\\(\"utf\\-16\\-le\"\\)\\)$",
       "id": "recipe-reviewed-f18eef10204c2f84",
       "classification": "upstream_dependency",
@@ -7456,7 +7456,7 @@
     {
       "path": "^recipe/scripts/scan\\-brand\\-provenance\\.py$",
       "kind": "^content$",
-      "sha256": "^8a8bced603afc357f1c3cf62d79263b9c63aa4688468345c015ce8eff9e205b7$",
+      "sha256": "^8c53af9b4a1d39c809db935b74f3d654d54b3ba5f7150254a0c44302d357bd46$",
       "line_text": "^RX\\ =\\ re\\.compile\\(rb\"truenas\\|ixsystems\\|truecommand\",\\ re\\.I\\)$",
       "id": "recipe-reviewed-a1d105f4f5f4a05a",
       "classification": "upstream_dependency",
@@ -7465,7 +7465,7 @@
     {
       "path": "^recipe/scripts/scan\\-brand\\-provenance\\.py$",
       "kind": "^content$",
-      "sha256": "^8a8bced603afc357f1c3cf62d79263b9c63aa4688468345c015ce8eff9e205b7$",
+      "sha256": "^8c53af9b4a1d39c809db935b74f3d654d54b3ba5f7150254a0c44302d357bd46$",
       "line_text": "^NAME\\ =\\ re\\.compile\\(r\"truenas\\|ixsystems\\|truecommand\",\\ re\\.I\\)$",
       "id": "recipe-reviewed-eaede5ee1e5f02ba",
       "classification": "upstream_dependency",
@@ -7474,7 +7474,7 @@
     {
       "path": "^recipe/scripts/scan\\-brand\\-provenance\\.py$",
       "kind": "^content$",
-      "sha256": "^8a8bced603afc357f1c3cf62d79263b9c63aa4688468345c015ce8eff9e205b7$",
+      "sha256": "^8c53af9b4a1d39c809db935b74f3d654d54b3ba5f7150254a0c44302d357bd46$",
       "line_text": "^\\ \\ \\ \\ if\\ not\\ any\\(brand\\.encode\\(codec\\)\\ in\\ data\\.lower\\(\\)\\ for\\ brand\\ in\\ \\(\"truenas\",\"ixsystems\",\"truecommand\"\\)\\):\\ continue$",
       "id": "recipe-reviewed-d9ad8ef9a4b06c41",
       "classification": "upstream_dependency",
@@ -7483,7 +7483,7 @@
     {
       "path": "^recipe/scripts/scan\\-brand\\-provenance\\.py$",
       "kind": "^content$",
-      "sha256": "^8a8bced603afc357f1c3cf62d79263b9c63aa4688468345c015ce8eff9e205b7$",
+      "sha256": "^8c53af9b4a1d39c809db935b74f3d654d54b3ba5f7150254a0c44302d357bd46$",
       "line_text": "^\\ \\ \\ \\ for\\ m\\ in\\ re\\.finditer\\(r\"truenas\\|ixsystems\\|truecommand\",decoded,re\\.I\\):$",
       "id": "recipe-reviewed-df63ea23937d48b3",
       "classification": "upstream_dependency",
@@ -7870,7 +7870,7 @@
     {
       "path": "^recipe/scripts/audit\\-iso\\-branding\\.sh$",
       "kind": "^content$",
-      "sha256": "^a5cced7a228b322efc961aa79b9faee8468331fa4880106512933e48d4714263$",
+      "sha256": "^ea0e368da2319b714ffad98a69bcb819f66226cf7a304653b46f17d3ef1b5558$",
       "line_text": "^sudo\\ \\-n\\ mount\\ \\-t\\ squashfs\\ \\-o\\ loop,ro\\ \"\\$work/disc/TrueNAS\\-SCALE\\.update\"\\ \"\\$work/update\"$",
       "id": "recipe-reviewed-77bbf0a3ba095c5c",
       "classification": "upstream_dependency",
@@ -7879,7 +7879,7 @@
     {
       "path": "^recipe/scripts/audit\\-iso\\-branding\\.sh$",
       "kind": "^content$",
-      "sha256": "^a5cced7a228b322efc961aa79b9faee8468331fa4880106512933e48d4714263$",
+      "sha256": "^ea0e368da2319b714ffad98a69bcb819f66226cf7a304653b46f17d3ef1b5558$",
       "line_text": "^python3\\ \"\\$repo/scripts/check\\-webui\\-brand\\-locales\\.py\"\\ \"\\$repo/sources/truenas_webui/src/assets/i18n\"\\ \"\\$work/payload/usr/share/truenas/webui/assets/i18n\"$",
       "id": "recipe-reviewed-05f7aea69d404974",
       "classification": "upstream_dependency",
@@ -7888,7 +7888,7 @@
     {
       "path": "^recipe/scripts/audit\\-iso\\-branding\\.sh$",
       "kind": "^content$",
-      "sha256": "^a5cced7a228b322efc961aa79b9faee8468331fa4880106512933e48d4714263$",
+      "sha256": "^ea0e368da2319b714ffad98a69bcb819f66226cf7a304653b46f17d3ef1b5558$",
       "line_text": "^sudo\\ \\-n\\ python3\\ \"\\$scan\"\\ \"\\$work/update/truenas_install\"\\ \\-\\-out\\ \"\\$report/update\\-installer\\.jsonl\"$",
       "id": "recipe-reviewed-425aeff088bc00c7",
       "classification": "upstream_dependency",
