@@ -6576,6 +6576,32 @@
       "path": "^truenas_webui/\\.github/workflows/docker_latest\\.yml$",
       "line_text": "^\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ tags:\\ ixsystems/truenas\\-webui:latest$",
       "sha256": "^9bdffe37b2b53d129308a69b95158388d0f5b1fdc9005f3c021a639fcd710a6c$"
+    },
+    {
+      "id": "reviewed-generated-genasis-sprite-367e680f2480",
+      "classification": "upstream_dependency",
+      "rationale": "Generated SVG inspected: all ten legacy icon identifiers contain only geNASis text and Genesis planet image references; vendor service logo symbols are absent.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/assets/icons/sprite\\.svg$",
+      "sha256": "^367e680f24807b6fbdcd5cec6e4840b1f47aeaaa6c0655c2e0bc0837eec32cfd$"
+    },
+    {
+      "id": "remote-system-compat-c2aadaefe621",
+      "classification": "upstream_dependency",
+      "rationale": "Explicitly names compatible remote TrueNAS systems alongside geNASis.",
+      "kind": "^content$",
+      "path": "^truenas/src/middlewared/middlewared/plugins/keychain\\.py$",
+      "line_text": "^\\ \\ \\ \\ \\ \\ \\ \\ Perform\\ semi\\-automatic\\ SSH\\ connection\\ setup\\ with\\ another\\ geNASis\\ or\\ compatible\\ TrueNAS\\ system\\.$",
+      "sha256": "^f8f5ec59a10c51d4282ed07e3d9fb8d9838d8bedadeec7269f30331c1b02dbb6$"
+    },
+    {
+      "id": "remote-system-compat-46e414961d4f",
+      "classification": "upstream_dependency",
+      "rationale": "Explicitly names compatible remote TrueNAS systems alongside geNASis.",
+      "kind": "^content$",
+      "path": "^truenas/src/middlewared/middlewared/plugins/keychain\\.py$",
+      "line_text": "^\\ \\ \\ \\ \\ \\ \\ \\ It\\ creates\\ an\\ `SSH_CREDENTIALS`\\ credential\\ with\\ specified\\ `name`\\ that\\ can\\ be\\ used\\ to\\ connect\\ to\\ a\\ geNASis\\ or\\ compatible\\ TrueNAS\\ system$",
+      "sha256": "^f8f5ec59a10c51d4282ed07e3d9fb8d9838d8bedadeec7269f30331c1b02dbb6$"
     }
   ]
 }
