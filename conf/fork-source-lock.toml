@@ -228,8 +228,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "17c5702e7c0b172e19bc30c9fc8017b18f00fac5"
-commit = "17c5702e7c0b172e19bc30c9fc8017b18f00fac5"
+branch = "3226fcd685d712c41f377c10c242703a80858ccd"
+commit = "3226fcd685d712c41f377c10c242703a80858ccd"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
