@@ -5,10 +5,11 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "5c78a3f8a30cfbe0107f16d817874ad4a3eb51f1"
-commit = "5c78a3f8a30cfbe0107f16d817874ad4a3eb51f1"
+branch = "72ec668222ae656f5064b483672dc6e8b151a2bd"
+commit = "72ec668222ae656f5064b483672dc6e8b151a2bd"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
+  "src/middlewared/middlewared/etc_files/motd.mako",
   "src/middlewared/middlewared/apps/webshell_app.py",
   "src/middlewared/middlewared/utils/os.py",
   "tests/api2/test_webshell_io.py",
@@ -227,8 +228,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "769bed2bfefc53a901d454417ba76c33aff139f4"
-commit = "769bed2bfefc53a901d454417ba76c33aff139f4"
+branch = "32b8af30c34b0b8ad7d6fbf2491a931453625d83"
+commit = "32b8af30c34b0b8ad7d6fbf2491a931453625d83"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/pages/system/general-settings/email/email-form/email-form.component.ts",
@@ -341,7 +342,12 @@ modified_paths = [
   "src/assets/i18n/fr.json",
   "src/assets/styles/mixins/loader.scss",
   "src/environments/environment.interface.ts",
-  "src/environments/environment.prod.ts"
+  "src/environments/environment.prod.ts",
+  "src/app/helptext/system/update.ts",
+  "src/app/interfaces/system-update.interface.ts",
+  "src/app/pages/system/update/components/train-card/train-card.component.html",
+  "src/app/pages/system/update/components/train-card/train-card.component.ts",
+  "src/app/pages/system/update/components/train-info-card/train-info-card.component.html",
 ]
 
 [truenas_pyos]
