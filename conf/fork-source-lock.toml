@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "a4a521b794e7a2fc15d8fa30c8cb98c2a30ab04e"
-commit = "a4a521b794e7a2fc15d8fa30c8cb98c2a30ab04e"
+branch = "73b1e86dd18c1c83a21f0c1c0d18b4e612a326bc"
+commit = "73b1e86dd18c1c83a21f0c1c0d18b4e612a326bc"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "README.md",
@@ -105,6 +105,7 @@ modified_paths = [
   "src/middlewared/middlewared/api/v25_04_2/webui_main_dashboard.py",
   "src/middlewared/middlewared/apps/webshell_app.py",
   "src/middlewared/middlewared/apps/websocket_app.py",
+  "src/middlewared/middlewared/auth.py",
   "src/middlewared/middlewared/etc_files/docker/daemon.json.py",
   "src/middlewared/middlewared/etc_files/local/ssh/sshd_config.mako",
   "src/middlewared/middlewared/etc_files/motd.mako",
@@ -112,20 +113,28 @@ modified_paths = [
   "src/middlewared/middlewared/etc_files/nfs.conf.mako",
   "src/middlewared/middlewared/etc_files/proftpd/proftpd.motd.mako",
   "src/middlewared/middlewared/plugins/account.py",
+  "src/middlewared/middlewared/plugins/account_/2fa.py",
+  "src/middlewared/middlewared/plugins/account_/privilege.py",
   "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/ovh.py",
+  "src/middlewared/middlewared/plugins/acme_protocol_/authenticators/route53.py",
   "src/middlewared/middlewared/plugins/activedirectory.py",
   "src/middlewared/middlewared/plugins/activedirectory_/dns.py",
   "src/middlewared/middlewared/plugins/alert.py",
   "src/middlewared/middlewared/plugins/apps/schema_normalization.py",
   "src/middlewared/middlewared/plugins/apps_images/images.py",
   "src/middlewared/middlewared/plugins/apps_images/update_alerts.py",
+  "src/middlewared/middlewared/plugins/audit/audit.py",
   "src/middlewared/middlewared/plugins/audit/backend.py",
+  "src/middlewared/middlewared/plugins/audit/utils.py",
   "src/middlewared/middlewared/plugins/auth.py",
   "src/middlewared/middlewared/plugins/auth_/authenticate.py",
   "src/middlewared/middlewared/plugins/catalog/apps_util.py",
   "src/middlewared/middlewared/plugins/catalog/update.py",
   "src/middlewared/middlewared/plugins/cloud_sync.py",
   "src/middlewared/middlewared/plugins/config.py",
+  "src/middlewared/middlewared/plugins/crypto_/default_certificate.py",
+  "src/middlewared/middlewared/plugins/crypto_/generate_self_signed.py",
+  "src/middlewared/middlewared/plugins/crypto_/renew_certs.py",
   "src/middlewared/middlewared/plugins/datastore/connection.py",
   "src/middlewared/middlewared/plugins/datastore/read.py",
   "src/middlewared/middlewared/plugins/datastore/util.py",
@@ -221,7 +230,10 @@ modified_paths = [
   "src/middlewared/middlewared/plugins/service_/services/iscsitarget.py",
   "src/middlewared/middlewared/plugins/service_/services/pseudo/misc.py",
   "src/middlewared/middlewared/plugins/smb.py",
+  "src/middlewared/middlewared/plugins/smb_/groupmap.py",
+  "src/middlewared/middlewared/plugins/smb_/util_net_conf.py",
   "src/middlewared/middlewared/plugins/smb_/util_passdb.py",
+  "src/middlewared/middlewared/plugins/smb_/util_sd.py",
   "src/middlewared/middlewared/plugins/smb_/util_smbconf.py",
   "src/middlewared/middlewared/plugins/supporter.py",
   "src/middlewared/middlewared/plugins/system/globalid.py",
@@ -279,6 +291,7 @@ modified_paths = [
   "src/middlewared_docs/requirements.txt",
   "tests/api2/test_webshell_io.py",
   "tests/unit/plugins/test_rsync_nextcloud_acl.py",
+  "tests/unit/test_default_certificate_identity.py",
   "tests/unit/test_krb5.py",
   "tests/unit/test_memory_ecc_health.py",
   "tests/unit/test_passdb.py",
@@ -289,8 +302,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "14bd7c3989036d0026d1496e7abbc0715a67a7d3"
-commit = "14bd7c3989036d0026d1496e7abbc0715a67a7d3"
+branch = "3d32041ae78280288de9221673cb5ef80df64ec2"
+commit = "3d32041ae78280288de9221673cb5ef80df64ec2"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "CONTRIBUTING.md",
@@ -359,6 +372,10 @@ modified_paths = [
   "src/app/modules/layout/topbar/user-menu/user-menu.component.html",
   "src/app/modules/layout/topbar/user-menu/user-menu.component.spec.ts",
   "src/app/modules/theme/theme.constants.ts",
+  "src/app/modules/truecommand/components/truecommand-status-modal/truecommand-status-modal.component.html",
+  "src/app/modules/truecommand/truecommand-button.component.html",
+  "src/app/modules/truenas-connect/components/truenas-connect-modal/truenas-connect-modal.component.html",
+  "src/app/modules/truenas-connect/truenas-connect-button.component.html",
   "src/app/modules/use-enterprise-marketing-link/use-enterprise-marketing-link.component.html",
   "src/app/modules/use-enterprise-marketing-link/use-enterprise-marketing-link.component.scss",
   "src/app/modules/use-enterprise-marketing-link/use-enterprise-marketing-link.component.spec.ts",
@@ -411,6 +428,7 @@ modified_paths = [
   "src/app/pages/sharing/smb/smb-form/smb-validator.service.ts",
   "src/app/pages/signin/disconnected-message/disconnected-message.component.html",
   "src/app/pages/signin/set-admin-password-form/set-admin-password-form.component.html",
+  "src/app/pages/signin/true-command-status/true-command-status.component.html",
   "src/app/pages/storage/modules/devices/components/hardware-disk-encryption/hardware-disk-encryption.component.html",
   "src/app/pages/storage/modules/devices/components/hardware-disk-encryption/hardware-disk-encryption.component.spec.ts",
   "src/app/pages/storage/modules/devices/components/hardware-disk-encryption/hardware-disk-encryption.component.ts",
@@ -555,8 +573,12 @@ modified_paths = [
   "src/assets/i18n/vi.json",
   "src/assets/i18n/zh-hans.json",
   "src/assets/i18n/zh-hant.json",
+  "src/assets/icons/custom/truecommand-logo-mark-color.svg",
+  "src/assets/icons/custom/truecommand-logo-mark.svg",
   "src/assets/icons/custom/truenas-ce-badge-color.svg",
   "src/assets/icons/custom/truenas-ce-badge.svg",
+  "src/assets/icons/custom/truenas-connect-logo-color.svg",
+  "src/assets/icons/custom/truenas-connect-logo.svg",
   "src/assets/icons/custom/truenas-enterprise-badge-color.svg",
   "src/assets/icons/custom/truenas-enterprise-badge.svg",
   "src/assets/icons/custom/truenas-logo-ce-color.svg",
@@ -598,8 +620,8 @@ modified_paths = ["debian/control", "debian/not-installed", "debian/rules"]
 
 [truenas_installer]
 repo = "https://github.com/pi0n00r/truenas-installer"
-branch = "881bc6997c235005a24bf8e557b7a1055e294afd"
-commit = "881bc6997c235005a24bf8e557b7a1055e294afd"
+branch = "6d6941659c2959203669e5707c45e70396e5ddcf"
+commit = "6d6941659c2959203669e5707c45e70396e5ddcf"
 baseline_commit = "390ee5aa69096cd35cbb11420dbc7b448595ca03"
 modified_paths = [
   "LICENSES/AGPL-3.0.txt",
@@ -731,7 +753,11 @@ version = "2.3.9"
 
 [midcli]
 repo = "https://github.com/pi0n00r/genasis-midcli"
-branch = "3c4a2a88a426a2d75b13d0e1b08a7a7222776dfa"
-commit = "3c4a2a88a426a2d75b13d0e1b08a7a7222776dfa"
+branch = "7bcf40d6972d206c9b4dc6f35296643f2393ea3e"
+commit = "7bcf40d6972d206c9b4dc6f35296643f2393ea3e"
 baseline_commit = "94cb9fe342fc4ef0af03e15c4e9438ad18fb673a"
-modified_paths = ["debian/control", "midcli/context.py", "midcli/menu/items.py"]
+modified_paths = [
+  "debian/control",
+  "midcli/context.py",
+  "midcli/menu/items.py",
+]

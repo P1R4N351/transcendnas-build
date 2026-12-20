@@ -606,7 +606,7 @@ sources:
   branch: bbf25266bf6ab5009b072444ebd18effeb49151a
 - name: truenas_installer
   repo: https://github.com/pi0n00r/truenas-installer
-  branch: 881bc6997c235005a24bf8e557b7a1055e294afd
+  branch: 6d6941659c2959203669e5707c45e70396e5ddcf
   explicit_deps:
     - ixhardware
     - licenselib
@@ -673,7 +673,7 @@ sources:
     - "yarn install --immutable --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: 14bd7c3989036d0026d1496e7abbc0715a67a7d3
+  branch: 3d32041ae78280288de9221673cb5ef80df64ec2
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil
@@ -726,7 +726,7 @@ sources:
   branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/pi0n00r/truenas-middleware
-  branch: a4a521b794e7a2fc15d8fa30c8cb98c2a30ab04e
+  branch: 73b1e86dd18c1c83a21f0c1c0d18b4e612a326bc
   subdir: debian
   subpackages:
     - name: middlewared
@@ -746,7 +746,7 @@ sources:
   branch: 14f4a451a9c96a1e4fc50036c61ee221530df97b
 - name: midcli
   repo: https://github.com/pi0n00r/genasis-midcli
-  branch: 3c4a2a88a426a2d75b13d0e1b08a7a7222776dfa
+  branch: 7bcf40d6972d206c9b4dc6f35296643f2393ea3e
   explicit_deps:
     - python_truenas_requirements
 - name: grub2
