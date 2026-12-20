@@ -228,8 +228,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "3226fcd685d712c41f377c10c242703a80858ccd"
-commit = "3226fcd685d712c41f377c10c242703a80858ccd"
+branch = "072595b460004a1f3a84a100e095190be129c5a4"
+commit = "072595b460004a1f3a84a100e095190be129c5a4"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "debian/control",
@@ -388,6 +388,16 @@ modified_paths = [
   "src/app/services/navigation/navigation.service.ts",
   "src/app/services/sentry.service.ts",
   "src/app/store/eula/eula.effects.ts",
+  "src/assets/favicons/android-chrome-192x192.png",
+  "src/assets/favicons/android-chrome-512x512.png",
+  "src/assets/favicons/apple-touch-icon.png",
+  "src/assets/favicons/browserconfig.xml",
+  "src/assets/favicons/favicon-16x16.png",
+  "src/assets/favicons/favicon-32x32.png",
+  "src/assets/favicons/favicon.ico",
+  "src/assets/favicons/mstile-150x150.png",
+  "src/assets/favicons/safari-pinned-tab.svg",
+  "src/assets/favicons/site.webmanifest",
   "src/assets/i18n/af.json",
   "src/assets/i18n/ar.json",
   "src/assets/i18n/ast.json",
@@ -476,6 +486,10 @@ modified_paths = [
   "src/assets/i18n/vi.json",
   "src/assets/i18n/zh-hans.json",
   "src/assets/i18n/zh-hant.json",
+  "src/assets/icons/custom/truenas-ce-badge-color.svg",
+  "src/assets/icons/custom/truenas-ce-badge.svg",
+  "src/assets/icons/custom/truenas-enterprise-badge-color.svg",
+  "src/assets/icons/custom/truenas-enterprise-badge.svg",
   "src/assets/icons/custom/truenas-logo-ce-color.svg",
   "src/assets/icons/custom/truenas-logo-ce.svg",
   "src/assets/icons/custom/truenas-logo-color.svg",
@@ -487,10 +501,15 @@ modified_paths = [
   "src/assets/icons/custom/truenas-logo-type.svg",
   "src/assets/icons/custom/truenas-logo.svg",
   "src/assets/images/genasis-planet-genesis.png",
+  "src/assets/images/genasis-planet-loader.png",
+  "src/assets/images/genasis-planet-loader.png.notice",
   "src/assets/images/supporter-badge-genesis.svg",
+  "src/assets/images/truenas_favicon.png",
+  "src/assets/images/truenas_ondark_favicon.png",
   "src/assets/styles/mixins/loader.scss",
   "src/environments/environment.interface.ts",
   "src/environments/environment.prod.ts",
+  "src/index.html",
 ]
 
 [truenas_pyos]

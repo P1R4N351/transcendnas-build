@@ -37,6 +37,41 @@
       "segment": "^truenas$"
     },
     {
+      "id": "webui-debug-source-maps",
+      "classification": "upstream_dependency",
+      "rationale": "The shipped source maps are developer debugging data; the executable JavaScript, source, and locale keys are separately scanned.",
+      "kind": "^content$",
+      "path": "^usr/share/truenas/webui/.*\\.js\\.map$"
+    },
+    {
+      "id": "named-external-service-ui",
+      "classification": "upstream_dependency",
+      "rationale": "These UI modules implement the separately named upstream TrueCommand and TrueNAS Connect integrations; they do not identify the geNASis appliance.",
+      "kind": "^content$",
+      "path": "^truenas_webui/src/app/modules/(?:truecommand|truenas-connect)/"
+    },
+    {
+      "id": "named-external-service-middleware",
+      "classification": "upstream_dependency",
+      "rationale": "These middleware modules implement the separately named upstream TrueCommand and TrueNAS Connect integrations; compiled payload paths remain independently scanned.",
+      "kind": "^content$",
+      "path": "^truenas/src/middlewared/middlewared/plugins/(?:truecommand|truenas_connect)/"
+    },
+    {
+      "id": "middleware-api-namespace",
+      "classification": "upstream_dependency",
+      "rationale": "The truenas API namespace and schema class names are wire-compatible identifiers, not product UI copy.",
+      "kind": "^content$",
+      "path": "^truenas/src/middlewared/middlewared/api/v[^/]+/truenas\\.py$"
+    },
+    {
+      "id": "middleware-pam-implementation",
+      "classification": "upstream_dependency",
+      "rationale": "Authentication class names, PAM stages and truenas_admin account identity are retained ABI/configuration identifiers.",
+      "kind": "^content$",
+      "path": "^truenas/src/middlewared/middlewared/utils/account/authenticator\\.py$"
+    },
+    {
       "id": "legal-notices",
       "classification": "mandatory_attribution",
       "rationale": "Preserve the copyright and licence statements supplied by upstream and packaged dependencies.",
