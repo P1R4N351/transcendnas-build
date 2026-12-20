@@ -5,13 +5,22 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "f502fae53d0f502ba1dfe1e943dbfaaf14d7af2b"
-commit = "f502fae53d0f502ba1dfe1e943dbfaaf14d7af2b"
+branch = "a231aee5b6eae45356b984d6d534cf8c0bc18161"
+commit = "a231aee5b6eae45356b984d6d534cf8c0bc18161"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "debian/debian/control",
+  "debian/debian/ix-cgroups.service",
+  "debian/debian/ix-etc.service",
+  "debian/debian/ix-netif.service",
+  "debian/debian/ix-postinit.service",
+  "debian/debian/ix-preinit.service",
+  "debian/debian/ix-reboot.service",
+  "debian/debian/ix-reporting.service",
+  "debian/debian/ix-shutdown.service",
   "debian/debian/postinst",
   "debian/debian/preinst",
+  "debian/debian/truenas.target",
   "src/freenas/debian/control",
   "src/freenas/debian/copyright",
   "src/freenas/debian/truenas-files.links",
@@ -24,6 +33,7 @@ modified_paths = [
   "src/freenas/usr/local/share/truenas/eula.html",
   "src/middlewared/debian/control",
   "src/middlewared/debian/copyright",
+  "src/middlewared/debian/middlewared.service",
   "src/middlewared/middlewared/alembic.ini",
   "src/middlewared/middlewared/alembic/initial.sql",
   "src/middlewared/middlewared/alembic/versions/26.1/2026-12-13_08-00_docker_registry_mirrors.py",
@@ -231,6 +241,7 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/update/test_download_integrity.py",
   "src/middlewared/middlewared/pytest/unit/plugins/virt/test_virt_license.py",
   "src/middlewared/middlewared/pytest/unit/utils/test_genasis_supporter.py",
+  "src/middlewared/middlewared/restful.py",
   "src/middlewared/middlewared/utils/account/utmp.py",
   "src/middlewared/middlewared/utils/account/wtmpdb.py",
   "src/middlewared/middlewared/utils/directoryservices/krb5_conf.py",
@@ -238,6 +249,10 @@ modified_paths = [
   "src/middlewared/middlewared/utils/network.py",
   "src/middlewared/middlewared/utils/os.py",
   "src/middlewared/middlewared/utils/security.py",
+  "src/middlewared/middlewared/validators.py",
+  "src/middlewared/setup.py",
+  "src/middlewared_docs/debian/control",
+  "src/middlewared_docs/docs/conf.py",
   "src/middlewared_docs/requirements.txt",
   "tests/api2/test_webshell_io.py",
   "tests/unit/plugins/test_rsync_nextcloud_acl.py",
