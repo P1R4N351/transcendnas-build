@@ -316,8 +316,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "3d32041ae78280288de9221673cb5ef80df64ec2"
-commit = "3d32041ae78280288de9221673cb5ef80df64ec2"
+branch = "4f2c1e7cfd27f84c211087250c3892c7cae1070e"
+commit = "4f2c1e7cfd27f84c211087250c3892c7cae1070e"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "CONTRIBUTING.md",
@@ -353,6 +353,7 @@ modified_paths = [
   "src/app/helptext/storage/disks/disks.ts",
   "src/app/helptext/storage/volumes/datasets/dataset-acl.ts",
   "src/app/helptext/storage/volumes/datasets/dataset-form.ts",
+  "src/app/helptext/storage/volumes/download-key.ts",
   "src/app/helptext/storage/volumes/manager/manager.ts",
   "src/app/helptext/storage/volumes/volume-list.ts",
   "src/app/helptext/system/failover.ts",
@@ -605,6 +606,7 @@ modified_paths = [
   "src/assets/icons/custom/truenas-logo-type-color.svg",
   "src/assets/icons/custom/truenas-logo-type.svg",
   "src/assets/icons/custom/truenas-logo.svg",
+  "src/assets/icons/sprite-config.json",
   "src/assets/icons/sprite.svg",
   "src/assets/images/genasis-planet-genesis.png",
   "src/assets/images/genasis-planet-loader.png",
