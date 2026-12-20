@@ -67415,6 +67415,50 @@
       "sha256": "^e2fdb012e0880be62e98db5d388823b2324102f1c2f9c359904e69d8cc92e3a4$",
       "match": "^TrueNAS$",
       "line_text": "^The\\ upstream\\ OS\\ detector\\ identifies\\ the\\ retained\\ `/usr/share/truenas`\\ compatibility\\ directory\\ as\\ TrueNAS\\ Scale\\.\\ The\\ downstream\\ patch\\ changes\\ only\\ its\\ reported\\ OS\\ name\\ to\\ geNASis\\.\\ Version\\ detection,\\ filesystem\\ layout\\ and\\ Debian\\ fixes\\ remain\\ intact\\.$"
+    },
+    {
+      "id": "incus-genasis-compat-cac8c717d2507236",
+      "classification": "upstream_dependency",
+      "rationale": "Exact rebuilt Debian Incus executable retains only the /usr/share/truenas filesystem compatibility detector. Package payload scan has no upstream OS display name; downstream source reports geNASis.",
+      "path": "^usr/libexec/incus/incusd$",
+      "kind": "^content$",
+      "sha256": "^213991fc74309c19da6efca477249663bdc5abfe63701a36abf727af26344fe0$",
+      "match": "^truenas$",
+      "line_text": "^Instance\\ not\\ foundUnknown\\ project\\ %qinline;filename=%sNil\\ value\\ providedresource\\ not\\ foundexceeded\\ max\\ depthin\\ numeric\\ literalserver\\ misbehavinginvalid\\ IP\\ address/etc/nsswitch\\.confinvalid\\ criteria:\\ http://unix\\.socketcertificate_update/cluster/groups/%s/images/aliases/%simage_copy_profile/images/%s/refreshinstance_pool_move%s/%s/snapshots/%s/networks/%s/peers/networks/%s/state/projects/%s/staterelation_not_foundundefined_endpointget_project_accessNo\\ raft\\ node\\ knownInvalid\\ serverCertRestarted\\ instanceinstance$",
+      "context": "^_l3onlynuma_cpu_placementagent_config_driveimage_import_alias/usr/share/truenasINCUS_INSECURE_TLSMigrating\\ instanceRestoring\\ snapshotvalue\\ out\\ of\\ range$"
+    },
+    {
+      "id": "incus-genasis-compat-8dd7978580db15d4",
+      "classification": "upstream_dependency",
+      "rationale": "Exact rebuilt Debian Incus executable retains only the /usr/share/truenas filesystem compatibility detector. Package payload scan has no upstream OS display name; downstream source reports geNASis.",
+      "path": "^usr/libexec/incus/incus\\-user$",
+      "kind": "^content$",
+      "sha256": "^62330b910f77f60c528df1e69021d184b3549c560d1467efb8dfd57d4eb007b8$",
+      "match": "^truenas$",
+      "line_text": "^,\\ locked\\ to\\ threadinput/output\\ errorno\\ child\\ processesfile\\ name\\ too\\ longno\\ locks\\ availableidentifier\\ removedmultihop\\ attemptedRFS\\ specific\\ errorstreams\\ pipe\\ erroroperation\\ canceledsegmentation\\ faultuse\\ of\\ closed\\ fileunknown\\ flag:\\ \\-\\-%slen\\ of\\ nil\\ pointerCaucasian_Albaniancontext\\.Background/usr/share/truenasexceeded\\ max\\ depthinvalid\\ character\\ in\\ numeric\\ literalunable\\ to\\ parse\\ IPnetip\\.ParsePrefix\\(RCodeServerFailurepermessage\\-deflate\\ \\(message\\ too\\ big\\)authorization_codebufio:\\ buffer\\ fullSSH_FX_BAD_MESSAGE\\(\\\\w\\+@\\\\w\\+$",
+      "context": "^g:\\ \\-\\-%slen\\ of\\ nil\\ pointerCaucasian_Albaniancontext\\.Background/usr/share/truenasexceeded\\ max\\ depthinvalid\\ character\\ in\\ numeric\\ literalunable\\ to\\ parse\\ IP$"
+    },
+    {
+      "id": "incus-genasis-compat-e11d6821d8f71836",
+      "classification": "upstream_dependency",
+      "rationale": "Exact rebuilt Debian Incus executable retains only the /usr/share/truenas filesystem compatibility detector. Package payload scan has no upstream OS display name; downstream source reports geNASis.",
+      "path": "^usr/libexec/incus/incus\\-agent$",
+      "kind": "^content$",
+      "sha256": "^ea995fa913d8ab1b87074ebefeef1152cb0bdd48fe61044bde4a28296083b0e3$",
+      "match": "^truenas$",
+      "line_text": "^sigaction\\ failedWww\\-Authenticateinvalid\\ encodingImperial_AramaicMeroitic_CursiveZanabazar_Squareoidc\\ locales:\\ %woidc:\\ %w\\ into\\ %Tid_token\\ missinginvalid\\ rune\\ %\\#Udivision\\ by\\ zeroinvalid\\ ip:port\\ invalid\\ AddrPortinvalid\\ dns\\ nameRCodeFormatErrorunpacking\\ headerfilter:pluralizeno\\ such\\ flag\\ \\-%vtemplate:\\ %s:\\ %sunknown\\ node:\\ %s%s\\ overflows\\ intInstRuneAnyNotNLGODEBUG:\\ value\\ \"TLSv1\\.3\\-SHA2\\-256TLSv1\\.2\\-SHA2\\-256length\\ too\\ largeldx\\ 4\\*\\(\\[%d\\]\\&0xf\\)bad\\ time\\ type\\ %Tendpoint\\ not\\ setMINIMIZE_LATENCYTYPE_NAME_STRINGTYPE_NAME_DOUBLE$",
+      "context": "^s/certsunimplemented\\ stubpacket\\ type\\ %v:\\ %wSSH_FX_BAD_MESSAGE/usr/share/truenastag:yaml\\.org,2002:cannot\\ be\\ negativereflect\\.Value\\.Callreflect\\.Value\\.Elem$"
+    },
+    {
+      "id": "incus-genasis-compat-e80a1cde64387fb6",
+      "classification": "upstream_dependency",
+      "rationale": "Exact rebuilt Debian Incus executable retains only the /usr/share/truenas filesystem compatibility detector. Package payload scan has no upstream OS display name; downstream source reports geNASis.",
+      "path": "^usr/bin/incus$",
+      "kind": "^content$",
+      "sha256": "^119456e4d9e99e1baa291d2e0d1b7eaf1bc507869ebf89b19fb4fa3bc964ec4c$",
+      "match": "^truenas$",
+      "line_text": "^,\\ locked\\ to\\ threadpermessage\\-deflate\\ \\(message\\ too\\ big\\)context\\.BackgroundSSH_FX_BAD_MESSAGEecdh\\-sha2\\-nistp256ecdh\\-sha2\\-nistp384ecdh\\-sha2\\-nistp521reflect\\.Value\\.Callreflect\\.Value\\.Elemreflect\\.Value\\.Sendreflect\\.Value\\.Typereflect:\\ Zero\\(nil\\)response\\ write:\\ %vresponse\\ flush:\\ %vfield\\ is\\ not\\ validuse\\ of\\ closed\\ fileCaucasian_Albanianunknown\\ flag:\\ \\-\\-%slen\\ of\\ nil\\ pointerauthorization_code/usr/share/truenasunexpected\\ messageexport\\ restriction\\(\\\\w\\+@\\\\w\\+\\\\\\.\\\\w\\{2,4\\}\\)truncatechars_htmltruncatewords_htmlfilter:urlizetruncArgument$",
+      "context": "^lbanianunknown\\ flag:\\ \\-\\-%slen\\ of\\ nil\\ pointerauthorization_code/usr/share/truenasunexpected\\ messageexport\\ restriction\\(\\\\w\\+@\\\\w\\+\\\\\\.\\\\w\\{2,4\\}\\)truncatechars_html$"
     }
   ]
 }
