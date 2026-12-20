@@ -5,10 +5,11 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "a231aee5b6eae45356b984d6d534cf8c0bc18161"
-commit = "a231aee5b6eae45356b984d6d534cf8c0bc18161"
+branch = "55853ad7b71251ea0842fb3f8cf543fca3e65321"
+commit = "55853ad7b71251ea0842fb3f8cf543fca3e65321"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
+  "README.md",
   "debian/debian/control",
   "debian/debian/ix-cgroups.service",
   "debian/debian/ix-etc.service",
@@ -69,23 +70,35 @@ modified_paths = [
   "src/middlewared/middlewared/api/base/server/ws_handler/rpc.py",
   "src/middlewared/middlewared/api/v25_04_0/__init__.py",
   "src/middlewared/middlewared/api/v25_04_0/app_image.py",
+  "src/middlewared/middlewared/api/v25_04_0/boot_environments.py",
   "src/middlewared/middlewared/api/v25_04_0/failover_reboot.py",
+  "src/middlewared/middlewared/api/v25_04_0/group.py",
   "src/middlewared/middlewared/api/v25_04_0/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_0/pool_snapshottask.py",
   "src/middlewared/middlewared/api/v25_04_0/reporting.py",
+  "src/middlewared/middlewared/api/v25_04_0/smb.py",
+  "src/middlewared/middlewared/api/v25_04_0/user.py",
   "src/middlewared/middlewared/api/v25_04_1/__init__.py",
   "src/middlewared/middlewared/api/v25_04_1/app_image.py",
+  "src/middlewared/middlewared/api/v25_04_1/boot_environments.py",
   "src/middlewared/middlewared/api/v25_04_1/failover_reboot.py",
+  "src/middlewared/middlewared/api/v25_04_1/group.py",
   "src/middlewared/middlewared/api/v25_04_1/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_1/pool_snapshottask.py",
   "src/middlewared/middlewared/api/v25_04_1/reporting.py",
+  "src/middlewared/middlewared/api/v25_04_1/smb.py",
+  "src/middlewared/middlewared/api/v25_04_1/user.py",
   "src/middlewared/middlewared/api/v25_04_2/__init__.py",
   "src/middlewared/middlewared/api/v25_04_2/app_image.py",
+  "src/middlewared/middlewared/api/v25_04_2/boot_environments.py",
   "src/middlewared/middlewared/api/v25_04_2/docker.py",
   "src/middlewared/middlewared/api/v25_04_2/failover_reboot.py",
+  "src/middlewared/middlewared/api/v25_04_2/group.py",
   "src/middlewared/middlewared/api/v25_04_2/k8s_to_docker.py",
   "src/middlewared/middlewared/api/v25_04_2/pool_snapshottask.py",
   "src/middlewared/middlewared/api/v25_04_2/reporting.py",
+  "src/middlewared/middlewared/api/v25_04_2/smb.py",
+  "src/middlewared/middlewared/api/v25_04_2/user.py",
   "src/middlewared/middlewared/api/v25_04_2/webui_main_dashboard.py",
   "src/middlewared/middlewared/apps/webshell_app.py",
   "src/middlewared/middlewared/apps/websocket_app.py",
@@ -266,10 +279,11 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "4dd735cd4b4f78df3ac6f2e6187784fbf3a4ce02"
-commit = "4dd735cd4b4f78df3ac6f2e6187784fbf3a4ce02"
+branch = "20b589e1b4f65b75a75bedc4d506ffa56029f1da"
+commit = "20b589e1b4f65b75a75bedc4d506ffa56029f1da"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
+  "README.md",
   "debian/control",
   "scripts/ui/environment.ts.template",
   "src/app/app.component.ts",
@@ -524,7 +538,6 @@ modified_paths = [
   "src/assets/i18n/vi.json",
   "src/assets/i18n/zh-hans.json",
   "src/assets/i18n/zh-hant.json",
-  "src/assets/icons/sprite.svg",
   "src/assets/icons/custom/truenas-ce-badge-color.svg",
   "src/assets/icons/custom/truenas-ce-badge.svg",
   "src/assets/icons/custom/truenas-enterprise-badge-color.svg",
@@ -539,6 +552,7 @@ modified_paths = [
   "src/assets/icons/custom/truenas-logo-type-color.svg",
   "src/assets/icons/custom/truenas-logo-type.svg",
   "src/assets/icons/custom/truenas-logo.svg",
+  "src/assets/icons/sprite.svg",
   "src/assets/images/genasis-planet-genesis.png",
   "src/assets/images/genasis-planet-loader.png",
   "src/assets/images/genasis-planet-loader.png.notice",
