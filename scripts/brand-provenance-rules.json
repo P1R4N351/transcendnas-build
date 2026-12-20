@@ -7816,7 +7816,7 @@
     {
       "path": "^recipe/scripts/check\\-25\\-04\\-surface\\-parity\\.py$",
       "kind": "^content$",
-      "sha256": "^a017993801dfed90054f4ddb62390fc19ab8556b3ce708f02865e0d70f2a6bf5$",
+      "sha256": "^1bfc942987e8b0a2b78bc28e4761d2308c2024fa107d990ab2eb036fe6a9d32f$",
       "line_text": "^\\#\\ AI\\-NOTICE:Project=truenas\\-scale\\-build$",
       "id": "recipe-reviewed-ca467f73134c02fb",
       "classification": "upstream_dependency",
@@ -7825,7 +7825,7 @@
     {
       "path": "^recipe/scripts/check\\-25\\-04\\-surface\\-parity\\.py$",
       "kind": "^content$",
-      "sha256": "^a017993801dfed90054f4ddb62390fc19ab8556b3ce708f02865e0d70f2a6bf5$",
+      "sha256": "^1bfc942987e8b0a2b78bc28e4761d2308c2024fa107d990ab2eb036fe6a9d32f$",
       "line_text": "^\\#\\ AI\\-NOTICE:Repository=https://github\\.com/pi0n00r/truenas\\-scale\\-build$",
       "id": "recipe-reviewed-839627dd96a4caef",
       "classification": "upstream_dependency",
@@ -7834,7 +7834,7 @@
     {
       "path": "^recipe/scripts/check\\-25\\-04\\-surface\\-parity\\.py$",
       "kind": "^content$",
-      "sha256": "^a017993801dfed90054f4ddb62390fc19ab8556b3ce708f02865e0d70f2a6bf5$",
+      "sha256": "^1bfc942987e8b0a2b78bc28e4761d2308c2024fa107d990ab2eb036fe6a9d32f$",
       "line_text": "^\\ \\ \\ \\ ui_lock\\ =\\ lock\\['truenas_webui'\\]$",
       "id": "recipe-reviewed-f0db0f18a968f7fc",
       "classification": "upstream_dependency",
@@ -7843,7 +7843,7 @@
     {
       "path": "^recipe/scripts/check\\-25\\-04\\-surface\\-parity\\.py$",
       "kind": "^content$",
-      "sha256": "^a017993801dfed90054f4ddb62390fc19ab8556b3ce708f02865e0d70f2a6bf5$",
+      "sha256": "^1bfc942987e8b0a2b78bc28e4761d2308c2024fa107d990ab2eb036fe6a9d32f$",
       "line_text": "^\\ \\ \\ \\ middleware_lock\\ =\\ lock\\['truenas'\\]$",
       "id": "recipe-reviewed-c6e9b56ed12bc82a",
       "classification": "upstream_dependency",
@@ -7852,7 +7852,7 @@
     {
       "path": "^recipe/scripts/check\\-25\\-04\\-surface\\-parity\\.py$",
       "kind": "^content$",
-      "sha256": "^a017993801dfed90054f4ddb62390fc19ab8556b3ce708f02865e0d70f2a6bf5$",
+      "sha256": "^1bfc942987e8b0a2b78bc28e4761d2308c2024fa107d990ab2eb036fe6a9d32f$",
       "line_text": "^\\ \\ \\ \\ parser\\.add_argument\\('\\-\\-middleware',\\ type=Path,\\ default=ROOT\\ /\\ 'sources/truenas'\\)$",
       "id": "recipe-reviewed-e0c60c97521a1fbf",
       "classification": "upstream_dependency",
@@ -7861,7 +7861,7 @@
     {
       "path": "^recipe/scripts/check\\-25\\-04\\-surface\\-parity\\.py$",
       "kind": "^content$",
-      "sha256": "^a017993801dfed90054f4ddb62390fc19ab8556b3ce708f02865e0d70f2a6bf5$",
+      "sha256": "^1bfc942987e8b0a2b78bc28e4761d2308c2024fa107d990ab2eb036fe6a9d32f$",
       "line_text": "^\\ \\ \\ \\ parser\\.add_argument\\('\\-\\-webui',\\ type=Path,\\ default=ROOT\\ /\\ 'sources/truenas_webui'\\)$",
       "id": "recipe-reviewed-1e18955853b11cd9",
       "classification": "upstream_dependency",
