@@ -43,20 +43,25 @@ check_middleware_notice_boundary:
 check_25_04_surface_parity:
 	@${PYTHON} scripts/check-25-04-surface-parity.py
 
-iso: check_middleware_notice_boundary check_25_04_surface_parity check verify_source_revisions
-	./scripts/preflight-iso-branding.sh
+preflight_branding:
+	@./scripts/preflight-iso-branding.sh
+
+check_version_package:
+	@${PYTHON} scripts/check-version-package.py "${TRUENAS_VERSION}" tmp/pkgdir
+
+iso: check_middleware_notice_boundary check_25_04_surface_parity check verify_source_revisions preflight_branding check_version_package
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build iso
 	@./scripts/audit-iso-branding.sh tmp/release/TrueNAS-SCALE-${TRUENAS_VERSION}-${TRUENAS_VENDOR}.iso
 verify_fork_payload: check
 	@./venv-${COMMIT_HASH}/bin/python3 scripts/verify-fork-payload.py
 
-packages: check_middleware_notice_boundary check_25_04_surface_parity check verify_fork_payload verify_source_revisions
+packages: check_middleware_notice_boundary check_25_04_surface_parity check verify_fork_payload verify_source_revisions preflight_branding
 ifeq ($(PACKAGES),"")
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build packages
 else
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build packages --packages ${PACKAGES}
 endif
-update: check_middleware_notice_boundary check verify_source_revisions
+update: check_middleware_notice_boundary check verify_source_revisions preflight_branding check_version_package
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build update
 validate_manifest: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build validate --no-validate-system_state

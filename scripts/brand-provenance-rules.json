@@ -67547,6 +67547,102 @@
       "path": "^var/lib/dpkg/status\\-old$",
       "kind": "^content$",
       "sha256": "^12fd2fd2d12bc43c49928ec47e96cb4aa96a5b31569af80f2b60352e348923c8$"
+    },
+    {
+      "id": "source-26161-technical-c2013b9f8ddd32f3",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 WebUI source file; 4 remaining hits are internal Angular names, icon identifiers, role/API constants, or component tags. No buyer-facing vendor wording in these hits. File SHA binds this exception to the reviewed bytes.",
+      "path": "^truenas_webui/angular\\.json$",
+      "sha256": "^a0a1e2961f11c6ee14e38029a2370ba4391a879be6fa60a051233d0d9cee96e9$",
+      "kind": "^content$"
+    },
+    {
+      "id": "source-26161-technical-03e7f9accf2e1f91",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 WebUI source file; 12 remaining hits are internal Angular names, icon identifiers, role/API constants, or component tags. No buyer-facing vendor wording in these hits. File SHA binds this exception to the reviewed bytes.",
+      "path": "^truenas_webui/src/app/enums/role\\.enum\\.ts$",
+      "sha256": "^d04ad3c9e1cd6388c42ef7541266c25764ecd67196927076eec63e0a6ad85da8$",
+      "kind": "^content$"
+    },
+    {
+      "id": "source-26161-technical-fe6576d473cf3ef2",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 WebUI source file; 2 remaining hits are internal Angular names, icon identifiers, role/API constants, or component tags. No buyer-facing vendor wording in these hits. File SHA binds this exception to the reviewed bytes.",
+      "path": "^truenas_webui/src/app/modules/layout/topbar/topbar\\.component\\.html$",
+      "sha256": "^319f76555c4c1c770c22d88a7756c39b29bc4a26814c8ab9504d71cbab7a9ced$",
+      "kind": "^content$"
+    },
+    {
+      "id": "source-26161-technical-d5e7de7fdc2553ed",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 WebUI source file; 4 remaining hits are internal Angular names, icon identifiers, role/API constants, or component tags. No buyer-facing vendor wording in these hits. File SHA binds this exception to the reviewed bytes.",
+      "path": "^truenas_webui/src/app/modules/layout/topbar/topbar\\.component\\.ts$",
+      "sha256": "^d30a7f27b289e022e8a61924235c9e5407064e09e8405fe808289a1ba8ca0168$",
+      "kind": "^content$"
+    },
+    {
+      "id": "source-26161-technical-588938de93b5bd5f",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 WebUI source file; 2 remaining hits are internal Angular names, icon identifiers, role/API constants, or component tags. No buyer-facing vendor wording in these hits. File SHA binds this exception to the reviewed bytes.",
+      "path": "^truenas_webui/src/app/pages/signin/signin\\.component\\.html$",
+      "sha256": "^87358b33eb1e86b86f7f212cba39cc1494a974e5d6f468720f016e06d9743136$",
+      "kind": "^content$"
+    },
+    {
+      "id": "source-26161-technical-2dfee37b00a53c9d",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 WebUI source file; 1 remaining hits are internal Angular names, icon identifiers, role/API constants, or component tags. No buyer-facing vendor wording in these hits. File SHA binds this exception to the reviewed bytes.",
+      "path": "^truenas_webui/src/app/pages/system/general\\-settings/support/support\\-card/support\\-card\\.component\\.html$",
+      "sha256": "^953518956585b3718e9d2d29c022e14789b3623042371b0a81302ff5b5ba6018$",
+      "kind": "^content$"
+    },
+    {
+      "id": "source-26161-technical-dd9b9da45c5eb34a",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 WebUI source file; 2 remaining hits are internal Angular names, icon identifiers, role/API constants, or component tags. No buyer-facing vendor wording in these hits. File SHA binds this exception to the reviewed bytes.",
+      "path": "^truenas_webui/src/app/pages/system/general\\-settings/support/support\\-card/support\\-card\\.component\\.ts$",
+      "sha256": "^fba381a42b35f6b5013c15b0dad5dfff35c0d72c30fb8a30f5c41a5373543892$",
+      "kind": "^content$"
+    },
+    {
+      "id": "recipe-26161-technical-c1b3da1d815faa2f",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 build recipe file; 6 hits are source package names, upstream source URLs, retained API identifiers, image naming, or branding scanner patterns. No buyer-facing vendor wording. File SHA binds this exception to reviewed bytes.",
+      "path": "^recipe/Makefile$",
+      "sha256": "^035c85ed5d643965628809bbaddf83e2e3e51e03c0429ff09bab968446237d78$",
+      "kind": "^content$"
+    },
+    {
+      "id": "recipe-26161-technical-3a3d19ddebe7d735",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 build recipe file; 148 hits are source package names, upstream source URLs, retained API identifiers, image naming, or branding scanner patterns. No buyer-facing vendor wording. File SHA binds this exception to reviewed bytes.",
+      "path": "^recipe/conf/build\\.manifest$",
+      "sha256": "^88284f9f8e31033048f1748113723c2e99d0c5502946113b8ff6853102ef7419$",
+      "kind": "^content$"
+    },
+    {
+      "id": "recipe-26161-technical-2e790f92ce964855",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 build recipe file; 136 hits are source package names, upstream source URLs, retained API identifiers, image naming, or branding scanner patterns. No buyer-facing vendor wording. File SHA binds this exception to reviewed bytes.",
+      "path": "^recipe/conf/fork\\-source\\-lock\\.toml$",
+      "sha256": "^f3c715cdd2d71f8bb272c2d1dd6d418be75a71157d51f6d82337b6ad78413464$",
+      "kind": "^content$"
+    },
+    {
+      "id": "recipe-26161-technical-ce28caf46edac2d2",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 build recipe file; 4 hits are source package names, upstream source URLs, retained API identifiers, image naming, or branding scanner patterns. No buyer-facing vendor wording. File SHA binds this exception to reviewed bytes.",
+      "path": "^recipe/scripts/check\\-version\\-package\\.py$",
+      "sha256": "^e222e6506aa602495bb9c7507c6eceb51d81fd0f860907b740b69923125be551$",
+      "kind": "^content$"
+    },
+    {
+      "id": "recipe-26161-technical-c99c15b3497554c5",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.6.1 build recipe file; 4 hits are source package names, upstream source URLs, retained API identifiers, image naming, or branding scanner patterns. No buyer-facing vendor wording. File SHA binds this exception to reviewed bytes.",
+      "path": "^recipe/scripts/check\\-webui\\-brand\\-locales\\.py$",
+      "sha256": "^46610a26dd090b378dda11bf41e046e7d228159fc02196d095597e2ad7cb2df5$",
+      "kind": "^content$"
     }
   ]
 }

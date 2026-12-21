@@ -327,8 +327,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "acc6820308b27bef675e5b43addba550a83fc7d7"
-commit = "acc6820308b27bef675e5b43addba550a83fc7d7"
+branch = "ed6e782a66c277e9b1dfacd63c610bf20eff399d"
+commit = "ed6e782a66c277e9b1dfacd63c610bf20eff399d"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "CONTRIBUTING.md",
@@ -673,6 +673,16 @@ modified_paths = [
   "src/app/modules/truenas-connect/truenas-connect-button.component.scss",
   "src/app/modules/truenas-connect/truenas-connect-button.component.spec.ts",
   "src/app/modules/truenas-connect/truenas-connect-button.component.ts",
+  "angular.json",
+  "src/app/enums/role.enum.ts",
+  "src/app/modules/layout/topbar/topbar.elements.ts",
+  "src/app/modules/page-header/header-badge/header-badge.component.html",
+  "src/app/modules/page-header/header-badge/header-badge.component.spec.ts",
+  "src/app/modules/page-header/header-badge/header-badge.component.ts",
+  "src/app/pages/signin/signin.component.html",
+  "src/app/pages/signin/signin.component.spec.ts",
+  "src/app/pages/signin/signin.component.ts",
+  "src/app/pages/system/general-settings/support/support-card/support-card.elements.ts",
 ]
 
 [truenas_pyos]
