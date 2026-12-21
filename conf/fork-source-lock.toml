@@ -327,8 +327,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/pi0n00r/truenas-webui"
-branch = "c77ebbf34653cdd64e791c0e604c363590233436"
-commit = "c77ebbf34653cdd64e791c0e604c363590233436"
+branch = "acc6820308b27bef675e5b43addba550a83fc7d7"
+commit = "acc6820308b27bef675e5b43addba550a83fc7d7"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "CONTRIBUTING.md",
@@ -645,6 +645,34 @@ modified_paths = [
   "src/environments/environment.interface.ts",
   "src/environments/environment.prod.ts",
   "src/index.html",
+  "src/app/modules/layout/topbar/topbar.component.html",
+  "src/app/modules/layout/topbar/topbar.component.spec.ts",
+  "src/app/modules/layout/topbar/topbar.component.ts",
+  "src/app/modules/truecommand/components/truecommand-connect-modal/truecommand-connect-modal.component.html",
+  "src/app/modules/truecommand/components/truecommand-connect-modal/truecommand-connect-modal.component.scss",
+  "src/app/modules/truecommand/components/truecommand-connect-modal/truecommand-connect-modal.component.spec.ts",
+  "src/app/modules/truecommand/components/truecommand-connect-modal/truecommand-connect-modal.component.ts",
+  "src/app/modules/truecommand/components/truecommand-signup-modal/truecommand-signup-modal.component.html",
+  "src/app/modules/truecommand/components/truecommand-signup-modal/truecommand-signup-modal.component.scss",
+  "src/app/modules/truecommand/components/truecommand-signup-modal/truecommand-signup-modal.component.spec.ts",
+  "src/app/modules/truecommand/components/truecommand-signup-modal/truecommand-signup-modal.component.ts",
+  "src/app/modules/truecommand/components/truecommand-status-modal/truecommand-status-modal.component.scss",
+  "src/app/modules/truecommand/components/truecommand-status-modal/truecommand-status-modal.component.ts",
+  "src/app/modules/truecommand/truecommand-button.component.scss",
+  "src/app/modules/truecommand/truecommand-button.component.spec.ts",
+  "src/app/modules/truecommand/truecommand-button.component.ts",
+  "src/app/modules/truecommand/truecommand-button.elements.ts",
+  "src/app/modules/truenas-connect/components/truenas-connect-modal/truenas-connect-modal.component.scss",
+  "src/app/modules/truenas-connect/components/truenas-connect-modal/truenas-connect-modal.component.spec.ts",
+  "src/app/modules/truenas-connect/components/truenas-connect-modal/truenas-connect-modal.component.ts",
+  "src/app/modules/truenas-connect/components/truenas-connect-status-modal/truenas-connect-status-modal.component.html",
+  "src/app/modules/truenas-connect/components/truenas-connect-status-modal/truenas-connect-status-modal.component.scss",
+  "src/app/modules/truenas-connect/components/truenas-connect-status-modal/truenas-connect-status-modal.component.spec.ts",
+  "src/app/modules/truenas-connect/components/truenas-connect-status-modal/truenas-connect-status-modal.component.ts",
+  "src/app/modules/truenas-connect/services/truenas-connect.service.ts",
+  "src/app/modules/truenas-connect/truenas-connect-button.component.scss",
+  "src/app/modules/truenas-connect/truenas-connect-button.component.spec.ts",
+  "src/app/modules/truenas-connect/truenas-connect-button.component.ts",
 ]
 
 [truenas_pyos]
