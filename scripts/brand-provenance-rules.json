@@ -67692,6 +67692,30 @@
       "path": "^usr/share/truenas/webui/main-[A-Z0-9]+\\.js$",
       "kind": "^content$",
       "token": "^truenas\\.(?:is_ix_hardware|get_eula|accept_eula|is_eula_accepted)$"
+    },
+    {
+      "id": "recipe-2617-technical-ed4efcf7dc230a12",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.7 recipe file; 6 retained technical identifier/source metadata matches. Delta from 1a78a9a is version, selected middleware revision, and FTP template modified-path registration only. No new product wording. SHA binds approval to these bytes.",
+      "path": "^recipe/Makefile$",
+      "sha256": "^ed4efcf7dc230a124e5e8f9a50851d696c180481da9579ca5514f418f57fd244$",
+      "kind": "^content$"
+    },
+    {
+      "id": "recipe-2617-technical-e31fa9b7a0fea3fa",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.7 recipe file; 148 retained technical identifier/source metadata matches. Delta from 1a78a9a is version, selected middleware revision, and FTP template modified-path registration only. No new product wording. SHA binds approval to these bytes.",
+      "path": "^recipe/conf/build\\.manifest$",
+      "sha256": "^e31fa9b7a0fea3fa5d2a90c3189109d46c6623ab195e738561ec7d74b684e9eb$",
+      "kind": "^content$"
+    },
+    {
+      "id": "recipe-2617-technical-41a1bd8ec4d6e0a1",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed 26.1.7 recipe file; 136 retained technical identifier/source metadata matches. Delta from 1a78a9a is version, selected middleware revision, and FTP template modified-path registration only. No new product wording. SHA binds approval to these bytes.",
+      "path": "^recipe/conf/fork\\-source\\-lock\\.toml$",
+      "sha256": "^41a1bd8ec4d6e0a18b58130f1849c32554fdd08537f5862ac4519dddb279104f$",
+      "kind": "^content$"
     }
   ]
 }
