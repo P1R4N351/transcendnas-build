@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "58109bc7cb4e95fff501c9f1512f143bfad906f2"
-commit = "58109bc7cb4e95fff501c9f1512f143bfad906f2"
+branch = "62eec802f306d4a488786440e8db2b2fb49174fa"
+commit = "62eec802f306d4a488786440e8db2b2fb49174fa"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "README.md",
@@ -120,6 +120,7 @@ modified_paths = [
   "src/middlewared/middlewared/etc_files/nfs.conf.mako",
   "src/middlewared/middlewared/etc_files/nscd.conf.mako",
   "src/middlewared/middlewared/etc_files/pam.d/common-password.mako",
+  "src/middlewared/middlewared/etc_files/proftpd/proftpd.conf.mako",
   "src/middlewared/middlewared/etc_files/proftpd/proftpd.motd.mako",
   "src/middlewared/middlewared/etc_files/syslog-ng/conf.d/tnfilters.conf.mako",
   "src/middlewared/middlewared/main.py",
