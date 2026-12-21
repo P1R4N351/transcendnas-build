@@ -746,7 +746,7 @@ sources:
   branch: 14f4a451a9c96a1e4fc50036c61ee221530df97b
 - name: midcli
   repo: https://github.com/pi0n00r/genasis-midcli
-  branch: 7bcf40d6972d206c9b4dc6f35296643f2393ea3e
+  branch: 7eadf03a0755b8d783d2e29f68e1f84353506493
   explicit_deps:
     - python_truenas_requirements
 - name: grub2

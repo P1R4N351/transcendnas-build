@@ -1,6 +1,22 @@
 {
   "rules": [
     {
+      "id": "reviewed-26161-midcli-2840f5a3a8ec8e70",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed source pin for the shared CLI administrator setup correction; historical package and repo identifiers remain build-only. SHA256 2840f5a3a8ec8e70787890b072e4fe58d173a7c2d34afdd6d355c3c30d4d53da.",
+      "path": "^recipe/conf/build\\.manifest$",
+      "kind": "^content$",
+      "sha256": "^2840f5a3a8ec8e70787890b072e4fe58d173a7c2d34afdd6d355c3c30d4d53da$"
+    },
+    {
+      "id": "reviewed-26161-midcli-25dd84e12ed537cc",
+      "classification": "upstream_dependency",
+      "rationale": "Exact reviewed source pin for the shared CLI administrator setup correction; historical package and repo identifiers remain build-only. SHA256 25dd84e12ed537ccdd1f8932a2d22c8c4d17f48037d1d0afacb091fe7026b31c.",
+      "path": "^recipe/conf/fork\\-source\\-lock\\.toml$",
+      "kind": "^content$",
+      "sha256": "^25dd84e12ed537ccdd1f8932a2d22c8c4d17f48037d1d0afacb091fe7026b31c$"
+    },
+    {
       "id": "payload-bytecode-9551150618249ae60143",
       "classification": "upstream_dependency",
       "rationale": "Exact bytecode code object equals recompilation of installed source SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matching reviewed selected source /home/debian/genasis-scale-build/sources/truenas_crypto_utils/truenas_acme_utils/__init__.py. Compiled identifiers/literals retain that reviewed provenance.",

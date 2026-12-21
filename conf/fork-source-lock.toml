@@ -834,8 +834,8 @@ version = "2.3.9"
 
 [midcli]
 repo = "https://github.com/pi0n00r/genasis-midcli"
-branch = "7bcf40d6972d206c9b4dc6f35296643f2393ea3e"
-commit = "7bcf40d6972d206c9b4dc6f35296643f2393ea3e"
+branch = "7eadf03a0755b8d783d2e29f68e1f84353506493"
+commit = "7eadf03a0755b8d783d2e29f68e1f84353506493"
 baseline_commit = "94cb9fe342fc4ef0af03e15c4e9438ad18fb673a"
 modified_paths = [
   "debian/control",
