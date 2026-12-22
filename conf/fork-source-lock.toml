@@ -5,10 +5,11 @@
 
 [truenas]
 repo = "https://github.com/pi0n00r/truenas-middleware"
-branch = "62eec802f306d4a488786440e8db2b2fb49174fa"
-commit = "62eec802f306d4a488786440e8db2b2fb49174fa"
+branch = "916c6abc1777c18c29b32b35b604365e3411cab6"
+commit = "916c6abc1777c18c29b32b35b604365e3411cab6"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
+  "src/freenas/debian/rules",
   "README.md",
   "debian/README",
   "debian/debian/control",
