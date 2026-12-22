@@ -67696,25 +67696,25 @@
     {
       "id": "recipe-2617-technical-ed4efcf7dc230a12",
       "classification": "upstream_dependency",
-      "rationale": "Exact reviewed 26.1.7 recipe file; 6 retained technical identifier/source metadata matches. Delta from 1a78a9a is version, selected middleware revision, and FTP template modified-path registration only. No new product wording. SHA binds approval to these bytes.",
+      "rationale": "Exact reviewed 26.1.7.1 recipe file. Changes from the preceding recipe are the hotfix version, selected logrotate-repair middleware revision and, where needed, packaging-rules modified-path registration. Retained matches are build variables, upstream package/repository identifiers and compatibility paths, not new product wording. Approval is bound to these exact bytes.",
       "path": "^recipe/Makefile$",
-      "sha256": "^ed4efcf7dc230a124e5e8f9a50851d696c180481da9579ca5514f418f57fd244$",
+      "sha256": "^5f7dcf7a0839ee8f7f5fdb057ceb76a4e4cc0d430e30c39a7cd2739e99289a68$",
       "kind": "^content$"
     },
     {
       "id": "recipe-2617-technical-e31fa9b7a0fea3fa",
       "classification": "upstream_dependency",
-      "rationale": "Exact reviewed 26.1.7 recipe file; 148 retained technical identifier/source metadata matches. Delta from 1a78a9a is version, selected middleware revision, and FTP template modified-path registration only. No new product wording. SHA binds approval to these bytes.",
+      "rationale": "Exact reviewed 26.1.7.1 recipe file. Changes from the preceding recipe are the hotfix version, selected logrotate-repair middleware revision and, where needed, packaging-rules modified-path registration. Retained matches are build variables, upstream package/repository identifiers and compatibility paths, not new product wording. Approval is bound to these exact bytes.",
       "path": "^recipe/conf/build\\.manifest$",
-      "sha256": "^e31fa9b7a0fea3fa5d2a90c3189109d46c6623ab195e738561ec7d74b684e9eb$",
+      "sha256": "^9d9114b8c23107dd18aea601bc001e95d70331eda92cc047b05df833eedaf30e$",
       "kind": "^content$"
     },
     {
       "id": "recipe-2617-technical-41a1bd8ec4d6e0a1",
       "classification": "upstream_dependency",
-      "rationale": "Exact reviewed 26.1.7 recipe file; 136 retained technical identifier/source metadata matches. Delta from 1a78a9a is version, selected middleware revision, and FTP template modified-path registration only. No new product wording. SHA binds approval to these bytes.",
+      "rationale": "Exact reviewed 26.1.7.1 recipe file. Changes from the preceding recipe are the hotfix version, selected logrotate-repair middleware revision and, where needed, packaging-rules modified-path registration. Retained matches are build variables, upstream package/repository identifiers and compatibility paths, not new product wording. Approval is bound to these exact bytes.",
       "path": "^recipe/conf/fork\\-source\\-lock\\.toml$",
-      "sha256": "^41a1bd8ec4d6e0a18b58130f1849c32554fdd08537f5862ac4519dddb279104f$",
+      "sha256": "^8c2e788e118fb428afaf123d71de5470ab171484c955eb7b0e510be788af79a4$",
       "kind": "^content$"
     }
   ]
