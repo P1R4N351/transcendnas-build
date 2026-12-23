@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/P1R4N351/transcendnas-middleware"
-branch = "6a1ed6475097868fdeb228d54d8da6fa3de0a6ac"
-commit = "6a1ed6475097868fdeb228d54d8da6fa3de0a6ac"
+branch = "f64bc9eed4ea4fb87cb0150b1b069ff02e2e50a1"
+commit = "f64bc9eed4ea4fb87cb0150b1b069ff02e2e50a1"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "src/middlewared/middlewared/plugins/apps_images/images.py",
@@ -26,6 +26,7 @@ modified_paths = [
   "src/middlewared/middlewared/pytest/unit/plugins/transcendraid/test_transcendraid_api.py",
   "src/middlewared/middlewared/pytest/unit/plugins/transcendraid/test_transcendraid_cli.py",
   "src/middlewared/middlewared/pytest/unit/plugins/transcendraid/test_transcendraid_membership.py",
+  "src/middlewared/middlewared/pytest/unit/plugins/transcendraid/test_transcendraid_pool_ops.py",
   "src/middlewared/middlewared/utils/__init__.py",
   "src/freenas/usr/lib/netdata/python.d/third_party/lm_sensors.py",
   "src/freenas/usr/lib/netdata/python.d/cputemp.chart.py",
@@ -241,8 +242,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/P1R4N351/transcendnas-webui"
-branch = "3f49eccda3278a714f458ece3e8b971bbfe29bfa"
-commit = "3f49eccda3278a714f458ece3e8b971bbfe29bfa"
+branch = "ecd1bc475e6e08a6937ae56f68161288f80f27e5"
+commit = "ecd1bc475e6e08a6937ae56f68161288f80f27e5"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "src/app/pages/system/general-settings/email/email-form/email-form.component.ts",
