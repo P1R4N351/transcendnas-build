@@ -80,8 +80,8 @@ def check_transcendraid_contracts(root: Path, middleware: Path, webui: Path, loc
     """Enforce cross-repository TranscendRAID invariants before package or ISO builds."""
     assert root and middleware and webui, 'paths required'
     build_py = (root / 'scale_build/packages/build.py').read_text()
-    if "self.name == 'transcend_raid'" not in build_py or 'dch -l +transcendnas' not in build_py:
-        raise SystemExit('build.py must preserve transcend_raid commit suffix via dch -l +transcendnas')
+    if "self.name == 'transcend_raid'" not in build_py or 'dch -M -l +transcendnas' not in build_py:
+        raise SystemExit('build.py must preserve transcend_raid commit suffix via dch -M -l +transcendnas')
 
     mw_base = middleware / 'src/middlewared/middlewared'
     cli_py = (mw_base / 'plugins/transcendraid_/cli.py').read_text()
