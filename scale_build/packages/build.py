@@ -92,16 +92,22 @@ class BuildPackageMixin:
                 f'cd {self.package_source} && {prebuild_command}', 'Failed to execute prebuildcmd command'
             )
 
-        # Make a programmatically generated version for this build
-        generate_version_flags = ''
-        if self.generate_version:
-            generate_version_flags = f' -v {datetime.today().strftime("%Y%m%d%H%M%S")}~truenas+1 '
+        # Preserve the upstream commit suffix on transcend_raid instead of letting dch -b increment it.
+        if self.name == 'transcend_raid' and not self.generate_version:
+            dch_cmd = (
+                f'cd {self.package_source} && dch -M -l +transcendnas --force-distribution '
+                "--distribution bullseye-truenas-unstable 'TranscendNAS build'"
+            )
+        else:
+            generate_version_flags = ''
+            if self.generate_version:
+                generate_version_flags = f' -v {datetime.today().strftime("%Y%m%d%H%M%S")}~truenas+1 '
+            dch_cmd = (
+                f'cd {self.package_source} && dch -b -M {generate_version_flags}--force-distribution '
+                "--distribution bullseye-truenas-unstable 'Tagged from truenas-build'"
+            )
 
-        self.run_in_chroot(
-            f'cd {self.package_source} && dch -b -M {generate_version_flags}--force-distribution '
-            '--distribution bullseye-truenas-unstable \'Tagged from truenas-build\'',
-            'Failed dch changelog'
-        )
+        self.run_in_chroot(dch_cmd, 'Failed dch changelog')
 
         for command in self.build_command:
             self.logger.debug('Running build command: %r', command)

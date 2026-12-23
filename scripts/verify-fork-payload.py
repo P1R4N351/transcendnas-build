@@ -76,6 +76,46 @@ def check_upstream_patch(name: str, commit: str) -> None:
         raise SystemExit(f'{name}: upstream patch {commit} does not apply')
 
 
+def check_transcendraid_contracts(root: Path, middleware: Path, webui: Path, lock: dict) -> None:
+    """Enforce cross-repository TranscendRAID invariants before package or ISO builds."""
+    assert root and middleware and webui, 'paths required'
+    build_py = (root / 'scale_build/packages/build.py').read_text()
+    if "self.name == 'transcend_raid'" not in build_py or 'dch -l +transcendnas' not in build_py:
+        raise SystemExit('build.py must preserve transcend_raid commit suffix via dch -l +transcendnas')
+
+    mw_base = middleware / 'src/middlewared/middlewared'
+    cli_py = (mw_base / 'plugins/transcendraid_/cli.py').read_text()
+    if 'except (OSError, ValueError):' not in cli_py:
+        raise SystemExit('middleware cli.read_state must catch (OSError, ValueError)')
+    for key in (
+        'pending_remove', 'pending_reclaim', 'pending_replace',
+        'pending_reprotect', 'pending_add', 'pending_relayout', 'pending_conversion',
+    ):
+        if f"'{key}'" not in cli_py:
+            raise SystemExit(f'middleware cli.retired_drive_ids missing pending key guard: {key}')
+    alert_py = (mw_base / 'alert/source/transcendraid.py').read_text()
+    if "pool['state'] == 'CRITICAL'" not in alert_py:
+        raise SystemExit('middleware alert source must gate critical missing-zones alert on state == CRITICAL')
+    pool_py = (mw_base / 'plugins/transcendraid_/pool.py').read_text()
+    if "'--pipe'" in pool_py:
+        raise SystemExit('middleware pool.run_operation must not attach --pipe to transient systemd units')
+    for method in ('async def relayout(', 'async def destroy('):
+        if method not in pool_py:
+            raise SystemExit(f'middleware pool.py missing required method: {method}')
+
+    store_ts = (webui / 'src/app/pages/storage/modules/transcendraid/stores/transcendraid-pools.store.ts').read_text()
+    for token in ("'transcendraid.pool.relayout'", "'transcendraid.pool.destroy'", 'without_missing'):
+        if token not in store_ts:
+            raise SystemExit(f'webui TranscendRaidPoolsStore missing contract token: {token}')
+
+    tr_src = root / 'sources/transcend_raid/debian/changelog'
+    if tr_src.is_file():
+        expected = f"transcend-raid ({lock['transcend_raid']['version']})"
+        first_line = tr_src.read_text().splitlines()[0]
+        if not first_line.startswith(expected):
+            raise SystemExit(f'transcend_raid changelog {first_line!r} does not match lock {expected!r}')
+
+
 middleware = check_commit('truenas')
 webui = check_commit('truenas_webui')
 installer = check_commit('truenas_installer')
@@ -287,4 +327,5 @@ for field in ('servers_auto', 'protocols', 'allow_nonroot', 'mountd_port',
     if f'formControlName="{field}"' not in html:
         raise SystemExit(f'NFS {field} control missing from UI')
 
+check_transcendraid_contracts(ROOT, middleware, webui, LOCK)
 print('Fork source and factory payload checks passed')
