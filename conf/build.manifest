@@ -684,7 +684,7 @@ sources:
     - "yarn install --immutable --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: ced0147c31b82d88b0a335fd0d068d017e10e7f3
+  branch: adc478f111bd1dc2b38b8fdead6e6238039617da
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil
@@ -751,7 +751,7 @@ sources:
       subdir: src/freenas
 - name: transcend_raid
   repo: https://github.com/P1R4N351/transcend-raid
-  branch: a78e3b39d23e17d58528c914ccb70881d9af7809
+  branch: d7a0754c2e86de6c7164f14675a343f71cbfa0a0
   generate_version: false
 - name: truenas_api_client
   repo: https://github.com/truenas/api_client

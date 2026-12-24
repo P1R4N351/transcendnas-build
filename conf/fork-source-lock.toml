@@ -345,8 +345,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/P1R4N351/transcendnas-webui"
-branch = "ced0147c31b82d88b0a335fd0d068d017e10e7f3"
-commit = "ced0147c31b82d88b0a335fd0d068d017e10e7f3"
+branch = "adc478f111bd1dc2b38b8fdead6e6238039617da"
+commit = "adc478f111bd1dc2b38b8fdead6e6238039617da"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "CONTRIBUTING.md",
@@ -916,9 +916,9 @@ baseline_commit = "bbf25266bf6ab5009b072444ebd18effeb49151a"
 modified_paths = ["zettarepl/transport/encryption_context.py"]
 
 [transcend_raid]
-# TranscendRAID engine, packaged for the base system: 0.2.0 beta 1 (tag v0.2.0-beta.1).
+# TranscendRAID engine, packaged for the base system: 0.2.0 beta 2 (tag v0.2.0-beta.2).
 # A TranscendNAS source, not a fork.
 repo = "https://github.com/P1R4N351/transcend-raid"
-branch = "a78e3b39d23e17d58528c914ccb70881d9af7809"
-commit = "a78e3b39d23e17d58528c914ccb70881d9af7809"
-version = "0.2.0~beta1+1be51a34"
+branch = "d7a0754c2e86de6c7164f14675a343f71cbfa0a0"
+commit = "d7a0754c2e86de6c7164f14675a343f71cbfa0a0"
+version = "0.2.0~beta2+71a55988"
