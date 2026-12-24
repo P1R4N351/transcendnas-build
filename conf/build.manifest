@@ -751,7 +751,7 @@ sources:
       subdir: src/freenas
 - name: transcend_raid
   repo: https://github.com/P1R4N351/transcend-raid
-  branch: d7a0754c2e86de6c7164f14675a343f71cbfa0a0
+  branch: 3d21ce871290389e074ded8f164988786fade6ce
   generate_version: false
 - name: truenas_api_client
   repo: https://github.com/truenas/api_client

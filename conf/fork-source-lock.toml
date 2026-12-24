@@ -916,9 +916,9 @@ baseline_commit = "bbf25266bf6ab5009b072444ebd18effeb49151a"
 modified_paths = ["zettarepl/transport/encryption_context.py"]
 
 [transcend_raid]
-# TranscendRAID engine, packaged for the base system: 0.2.0 beta 2 (tag v0.2.0-beta.2).
+# TranscendRAID engine, packaged for the base system: 0.2.0 beta 3 (tag v0.2.0-beta.3).
 # A TranscendNAS source, not a fork.
 repo = "https://github.com/P1R4N351/transcend-raid"
-branch = "d7a0754c2e86de6c7164f14675a343f71cbfa0a0"
-commit = "d7a0754c2e86de6c7164f14675a343f71cbfa0a0"
-version = "0.2.0~beta2+71a55988"
+branch = "3d21ce871290389e074ded8f164988786fade6ce"
+commit = "3d21ce871290389e074ded8f164988786fade6ce"
+version = "0.2.0~beta3+49b98ac1"
