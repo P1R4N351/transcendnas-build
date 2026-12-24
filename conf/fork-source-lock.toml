@@ -5,8 +5,8 @@
 
 [truenas]
 repo = "https://github.com/P1R4N351/transcendnas-middleware"
-branch = "38517ac1470fe30d997b87f4efaf99db61cd9d45"
-commit = "38517ac1470fe30d997b87f4efaf99db61cd9d45"
+branch = "f453c47170f9cef3230eacb5fd585de361ef757a"
+commit = "f453c47170f9cef3230eacb5fd585de361ef757a"
 baseline_commit = "244b717370fe35fb9eefc3096acfbc25f12b57b6"
 modified_paths = [
   "LICENSE.IX",
@@ -345,8 +345,8 @@ modified_paths = [
 
 [truenas_webui]
 repo = "https://github.com/P1R4N351/transcendnas-webui"
-branch = "21a57ece6acb80838a6dcbb1e3c7a0d4d2bcbe18"
-commit = "21a57ece6acb80838a6dcbb1e3c7a0d4d2bcbe18"
+branch = "ced0147c31b82d88b0a335fd0d068d017e10e7f3"
+commit = "ced0147c31b82d88b0a335fd0d068d017e10e7f3"
 baseline_commit = "c3992c3c3ea5339ce1caf10862a15735f9d03502"
 modified_paths = [
   "CONTRIBUTING.md",
