@@ -7,7 +7,7 @@ AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-build
 
 # TranscendNAS build record
 
-TranscendNAS builds on the geNASis Golden Gate 26.1.2 recipe (TrueNAS
+TranscendNAS builds on the geNASis Golden Gate 26.1.7.1 recipe (TrueNAS
 Community Edition 25.04.2.6 source lineage) and adds TranscendRAID pools:
 drives of any size, cut into zones, each zone a Linux md RAID array, one
 Btrfs filesystem across them, managed by the middleware.
@@ -20,13 +20,17 @@ Btrfs filesystem across them, managed by the middleware.
 | Middleware from the TranscendNAS fork, with its changed paths in the source lock. | `conf/build.manifest`, `conf/fork-source-lock.toml` |
 | Web UI from the TranscendNAS fork: Storage > TranscendRAID (pools, creation with a zone plan preview, disk and maintenance jobs, alerts; TranscendRAID members marked in the disk lists) and TranscendNAS as the product name, logos and favicons. | `conf/build.manifest`, `conf/fork-source-lock.toml` |
 | Installer from the TranscendNAS fork: its last hard-coded product strings (the boot pool warning and its title, the package description) name the build vendor. | `conf/build.manifest`, `conf/fork-source-lock.toml` |
-| Version `26.1.2-TranscendNAS`, vendor `TranscendNAS`, ISO named `TranscendNAS-<version>.iso`. | `Makefile`, `scale_build/image/iso.py`, `scale_build/image/manifest.py` |
+| Version `26.1.7.1-TranscendNAS`, vendor `TranscendNAS`, ISO named `TranscendNAS-<version>.iso`. | `Makefile`, `scale_build/image/iso.py`, `scale_build/image/manifest.py` |
+| geNASis's branding preflight and ISO branding audit are not build prerequisites: their rules match geNASis's exact source and image bytes, so every file TranscendNAS changes is unresolved. Both remain as `make` targets. | `Makefile` |
+| Incus is Debian's package. geNASis pins its own `+genasis1` build, which reports the host as geNASis and comes from no configured repository. | `conf/build.manifest` |
 
 TranscendRAID keeps pool state in `/data/subsystems/transcendraid`. The
 installer copies `/data` into each new boot environment, so pools survive
 upgrades without further changes to `truenas_install`.
 
-## Verification done for this revision
+## Verification done for alpha 1
+
+This section and the ones after it record the 26.1.2 revision that alpha 1 was built from. No image has been built from the 26.1.7.1 merge.
 
 - The kernel and kernel-dbg configuration commands, run as scale-build runs
   them (`/bin/bash -c "<entry>"` through a shell) on the pinned kernel source,

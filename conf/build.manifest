@@ -8,7 +8,7 @@ debian_release: "trixie"
 identity_file_path_default: "~/.ssh/id_rsa"
 #
 # List of apt repositories that are used and setup inside the build environment
-# for TrueNAS SCALE. These are used to pull additional packages or depend packages
+# for TranscendNAS. These are used to pull additional packages or depend packages
 # into the build chroots, or the final system images.
 ############################################################################
 apt-repos:
@@ -39,7 +39,7 @@ apt-repos:
     key: keys/docker.gpg
 
 #
-# Packages which are installed into the base TrueNAS SCALE System by default
+# Packages which are installed into the base TranscendNAS system by default
 # NOTE: Installed in the order listed
 ############################################################################
 base-packages:
@@ -208,7 +208,7 @@ base-packages:
   install_recommends: false
 
 #
-# Packages which are removed from the base TrueNAS SCALE System by default
+# Packages which are removed from the base TranscendNAS system by default
 # since sometimes optional packages are added as depends, which cause bloat
 # NOTE: Removed in the order listed
 ############################################################################
@@ -276,7 +276,7 @@ apt_preferences:
   Pin: "release n=trixie-security"
   Pin-Priority: 1000
 #
-# List of additional packages installed into TrueNAS SCALE, along with link
+# List of additional packages installed into TranscendNAS, along with link
 # to the ticket specifying the reason for requesting
 # NOTE: Installed in the order listed
 ############################################################################
@@ -349,7 +349,7 @@ additional-packages:
   install_recommends: false
 
 #
-# List of additional packages installed into TrueNAS SCALE ISO file
+# List of additional packages installed into TranscendNAS ISO file
 # NOTE: Installed in the order listed
 ############################################################################
 iso-packages:
@@ -488,6 +488,9 @@ sources:
 - name: truenas_pylibvirt
   repo: https://github.com/truenas/truenas_pylibvirt
   branch: eb5bf74121d20cae91f11800e3be928b5cc231f1
+  explicit_deps:
+    - truenas_pynetif
+    - truenas_pyos
 - name: truenas_pynetif
   repo: https://github.com/truenas/truenas_pynetif
   branch: 76a30b016b1e74eea944f44857e1e88e639471e3
@@ -550,9 +553,14 @@ sources:
 - name: truenas_crypto_utils
   repo: https://github.com/truenas/truenas_crypto_utils
   branch: 5553836fbf0320b62a8d8088177a45f5fe8bfcb5
+  explicit_deps:
+    - python_truenas_requirements
 - name: truenas_connect_utils
   repo: https://github.com/truenas/truenas_connect_utils
   branch: de65762f08d7007da612ddcfb5aad6ecdb180111
+  explicit_deps:
+    - truenas_api_client
+    - truenas_crypto_utils
 - name: truenas_samba
   repo: https://github.com/truenas/samba
   # The 25.10.8 source expects libzfs6 from the selected OpenZFS 2.3.9 build.
@@ -576,6 +584,7 @@ sources:
   explicit_deps:
     - openzfs
     - truenas_samba
+    - nfs_utils
 - name: truenas_ipaclient
   repo: https://github.com/pi0n00r/truenas-freeipa
   branch: 4a77043a6b18c31ab61494ab0209009965b715dd
@@ -604,11 +613,15 @@ sources:
   explicit_deps:
     - openzfs
 - name: zettarepl
-  repo: https://github.com/truenas/zettarepl
-  branch: bbf25266bf6ab5009b072444ebd18effeb49151a
+  repo: https://github.com/pi0n00r/genasis-zettarepl
+  branch: 0dd2b71853cec83c9933eeec4328ee6e3047e504
 - name: truenas_installer
   repo: https://github.com/P1R4N351/transcendnas-installer
-  branch: 8c37aa1637aeb99b4bed2d1e0407f5da1520dd0d
+  branch: ac9d5da45e0e0e32cf7814bc30aa3c00c669e51d
+  explicit_deps:
+    - ixhardware
+    - licenselib
+    - python_truenas_requirements
 - name: ipmctl
   repo: https://github.com/kilobyte/ipmctl
   branch: 7f59ecdc77d358c675b01b832fed46870359e123
@@ -631,7 +644,7 @@ sources:
   buildcmd:
     - "make 2perf"
     - "make scst-dist-gzip"
-    - "make dpkg DEBEMAIL=no-reply@ixsystems.com DEBFULLNAME=TrueNAS"
+    - "make dpkg DEBEMAIL=no-reply@transcendspectrum.com DEBFULLNAME='Transcend Spectrum Inc.'"
   explicit_deps:
     - kernel
     - kernel-dbg
@@ -652,7 +665,7 @@ sources:
       buildcmd:
         - "make 2debug"
         - "make scst-dist-gzip"
-        - "make dpkg DEBEMAIL=no-reply@ixsystems.com DEBFULLNAME=TrueNAS"
+        - "make dpkg DEBEMAIL=no-reply@transcendspectrum.com DEBFULLNAME='Transcend Spectrum Inc.'"
       explicit_deps:
         - kernel
         - kernel-dbg
@@ -671,7 +684,7 @@ sources:
     - "yarn install --immutable --network-timeout 100000"
     - "tar cvzf node_files.tgz node_modules/"
     - "rm -rf node_modules"
-  branch: ecd1bc475e6e08a6937ae56f68161288f80f27e5
+  branch: 21a57ece6acb80838a6dcbb1e3c7a0d4d2bcbe18
 
 - name: sedutil
   repo: https://github.com/truenas/sedutil
@@ -716,12 +729,15 @@ sources:
 - name: py_fenced
   repo: https://github.com/truenas/py-fenced
   branch: e3aa3743c40e345598459f5b0dd3c854214cc4e0
+  explicit_deps:
+    - py_nvme
+    - py_sgio
 - name: py_nvme
   repo: https://github.com/truenas/py-nvme
   branch: 7cbf629fd078a930633176d408de36e4dd8afc59
 - name: truenas
   repo: https://github.com/P1R4N351/transcendnas-middleware
-  branch: f64bc9eed4ea4fb87cb0150b1b069ff02e2e50a1
+  branch: 38517ac1470fe30d997b87f4efaf99db61cd9d45
   subdir: debian
   subpackages:
     - name: middlewared
@@ -744,8 +760,10 @@ sources:
   repo: https://github.com/truenas/truenas_verify
   branch: 14f4a451a9c96a1e4fc50036c61ee221530df97b
 - name: midcli
-  repo: https://github.com/truenas/midcli
-  branch: 94cb9fe342fc4ef0af03e15c4e9438ad18fb673a
+  repo: https://github.com/pi0n00r/genasis-midcli
+  branch: 7eadf03a0755b8d783d2e29f68e1f84353506493
+  explicit_deps:
+    - python_truenas_requirements
 - name: grub2
   repo: https://github.com/pi0n00r/grub2
   branch: d1f5c43c9c8b548e2d3c740f2ecdb98f1a0e77ba

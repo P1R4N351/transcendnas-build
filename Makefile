@@ -7,7 +7,7 @@
 # Makefile for building: TranscendNAS
 #############################################################################
 PYTHON?=/usr/bin/python3
-export TRUENAS_VERSION ?= 26.1.2-TranscendNAS
+export TRUENAS_VERSION ?= 26.1.7.1-TranscendNAS
 export TRUENAS_VENDOR ?= TranscendNAS
 COMMIT_HASH=$(shell git rev-parse --short HEAD)
 PACKAGES?=""
@@ -43,7 +43,14 @@ check_middleware_notice_boundary:
 check_25_04_surface_parity:
 	@${PYTHON} scripts/check-25-04-surface-parity.py
 
-iso: check_middleware_notice_boundary check_25_04_surface_parity check verify_source_revisions
+# Not a build prerequisite here: its rules match geNASis's exact source bytes.
+preflight_branding:
+	@./scripts/preflight-iso-branding.sh
+
+check_version_package:
+	@${PYTHON} scripts/check-version-package.py "${TRUENAS_VERSION}" tmp/pkgdir
+
+iso: check_middleware_notice_boundary check_25_04_surface_parity check verify_source_revisions check_version_package
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build iso
 verify_fork_payload: check
 	@./venv-${COMMIT_HASH}/bin/python3 scripts/verify-fork-payload.py
@@ -54,7 +61,7 @@ ifeq ($(PACKAGES),"")
 else
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build packages --packages ${PACKAGES}
 endif
-update: check_middleware_notice_boundary check verify_source_revisions
+update: check_middleware_notice_boundary check verify_source_revisions check_version_package
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build update
 validate_manifest: check
 	. ./venv-${COMMIT_HASH}/bin/activate && scale_build validate --no-validate-system_state

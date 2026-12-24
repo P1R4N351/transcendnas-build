@@ -140,7 +140,12 @@ def check(middleware: Path, webui: Path, lock_path: Path) -> None:
     if retained_enterprise:
         raise SystemExit(f'Upstream Enterprise-noticed paths remain: {sorted(retained_enterprise)}')
 
-    missing_routes = ui_routes(webui, ui_lock['baseline_commit']) - ui_routes(webui, ui_lock['commit'])
+    # KMIP backend and database are excluded; its orphaned page must not be exposed.
+    retired_routes = {('src/app/pages/credentials/credentials.routes.ts', 'kmip')}
+    selected_routes = ui_routes(webui, ui_lock['commit'])
+    if retired_routes & selected_routes:
+        raise SystemExit('Orphaned KMIP UI route remains without its backend')
+    missing_routes = ui_routes(webui, ui_lock['baseline_commit']) - selected_routes - retired_routes
     if missing_routes:
         raise SystemExit(f'25.04 UI route entries disappeared: {sorted(missing_routes)}')
 
